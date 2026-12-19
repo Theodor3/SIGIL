@@ -14,3 +14,10 @@ web/dist/
 .swarm/.queue-board.lock
 .swarm/.queue-board-backup-*.json
 .swarm/.queue-board-*.tmp
+
+# MCP server config (local; contains no secrets but not shared)
+.mcp.json
+
+# SQLite WAL sidecars
+*.db-shm
+*.db-wal

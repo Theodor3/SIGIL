@@ -2,6 +2,7 @@ import { formatSavedScore, scoreStatusLabel } from "../lib/savedScores";
 import { useEffect, useState } from "react";
 import { useDashboard } from "../hooks/useDashboard";
 import { dashboardProvenance } from "../lib/dashboardProvenance";
+import PrivatePortfolios, { isPrivateHost } from "../components/PrivatePortfolios";
 
 function StatCard({
   label,
@@ -145,6 +146,10 @@ export default function Overview() {
         />
       </div>
 
+      {isPrivateHost(window.location.hostname) && (
+        <PrivatePortfolios alpaca={data.portfolio} exposure={data.regime.exposure} />
+      )}
+
       {/* Regime Section */}
       <div className="rounded-xl border border-sigil-border bg-sigil-surface p-5">
         <div className="flex items-center justify-between mb-4">
@@ -184,7 +189,7 @@ export default function Overview() {
               {(data.regime.confidence * 100).toFixed(0)}% confidence
             </div>
             <div className="text-xs text-sigil-muted">
-              Gross exposure: <span className="text-sigil-text font-semibold">{((data.regime.exposure || 0.75) * 100).toFixed(0)}%</span>
+              Gross exposure: <span className="text-sigil-text font-semibold">{Number.isFinite(data.regime.exposure) ? (data.regime.exposure * 100).toFixed(0) + "%" : "Unknown"}</span>
             </div>
           </div>
 

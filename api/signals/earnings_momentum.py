@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from api.signals.base import Signal, SignalOutput
+from api.data.recommendations import comparable_ratings
 
 if TYPE_CHECKING:
     from api.data.context import PipelineContext
@@ -16,7 +17,7 @@ class EarningsMomentumSignal(Signal):
 
     @property
     def version(self) -> str:
-        return "1.0"
+        return "1.1"
 
     @property
     def default_weight(self) -> float:
@@ -78,23 +79,13 @@ class EarningsMomentumSignal(Signal):
 
             # --- Analyst revision trajectory ---
             if analyst:
-                buy = analyst.get("buy", 0) + analyst.get("strong_buy", 0)
-                sell = analyst.get("sell", 0) + analyst.get("strong_sell", 0)
-                hold = analyst.get("hold", 0)
-                total = buy + sell + hold
-                prev_buy = analyst.get("prev_buy", 0)
-                prev_sell = analyst.get("prev_sell", 0)
-                prev_hold = analyst.get("prev_hold", 0)
-                prev_total = prev_buy + prev_sell + prev_hold
-
-                if total > 0:
-                    buy_ratio = buy / total
-                    # Revision direction: are buy ratings increasing?
-                    if prev_total > 0:
-                        prev_buy_ratio = prev_buy / prev_total
-                        revision_delta = buy_ratio - prev_buy_ratio
-                    else:
-                        revision_delta = 0
+                ratings = comparable_ratings(analyst, ctx.as_of_date)
+                if ratings is None:
+                    meta["analyst_status"] = "incomparable_ratings"
+                else:
+                    total = ratings.total
+                    buy_ratio = ratings.share
+                    revision_delta = ratings.delta
 
                     # Score: current sentiment + direction of change
                     sentiment_component = buy_ratio

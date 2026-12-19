@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from api.signals.base import Signal, SignalOutput
+from api.data.recommendations import comparable_ratings
 
 if TYPE_CHECKING:
     from api.data.context import PipelineContext
@@ -16,7 +17,7 @@ class AnalystRevisionSignal(Signal):
 
     @property
     def version(self) -> str:
-        return "1.0"
+        return "1.1"
 
     @property
     def default_weight(self) -> float:
@@ -28,7 +29,7 @@ class AnalystRevisionSignal(Signal):
 
     @property
     def description(self) -> str:
-        return "Tracks analyst recommendation changes — upgrades and estimate revisions are reliable alpha signals"
+        return "Compares positive recommendation shares across two reported periods"
 
     @property
     def tags(self) -> list[str]:
@@ -42,24 +43,14 @@ class AnalystRevisionSignal(Signal):
                 results.append(SignalOutput(ticker, 0.5, 0.0, {"reason": "no_data"}))
                 continue
 
-            buy = estimates.get("buy", 0) + estimates.get("strong_buy", 0)
-            hold = estimates.get("hold", 0)
-            sell = estimates.get("sell", 0) + estimates.get("strong_sell", 0)
-            total = buy + hold + sell
-
-            prev_buy = estimates.get("prev_buy", 0)
-            prev_hold = estimates.get("prev_hold", 0)
-            prev_sell = estimates.get("prev_sell", 0)
-            prev_total = prev_buy + prev_hold + prev_sell
-
-            if total == 0:
-                results.append(SignalOutput(ticker, 0.5, 0.1, {"reason": "no_analysts"}))
+            ratings = comparable_ratings(estimates, ctx.as_of_date)
+            if ratings is None:
+                results.append(SignalOutput(ticker, 0.5, 0.0, {"reason": "incomparable_ratings"}))
                 continue
-
-            current_sentiment = buy / total
-            prev_sentiment = prev_buy / prev_total if prev_total > 0 else 0.5
-
-            revision_delta = current_sentiment - prev_sentiment
+            buy, hold, sell, total = ratings.buy, ratings.hold, ratings.sell, ratings.total
+            current_sentiment = ratings.share
+            prev_sentiment = ratings.prior_share
+            revision_delta = ratings.delta
             score = max(current_sentiment * 0.6 + max(revision_delta, 0) * 2.0 * 0.4, 0)
 
             confidence = min(0.3 + 0.05 * total, 0.9)
@@ -73,6 +64,7 @@ class AnalystRevisionSignal(Signal):
                     "hold": hold,
                     "sell": sell,
                     "total_analysts": total,
+                    "previous_total_analysts": ratings.prior_total,
                     "current_sentiment": round(current_sentiment, 3),
                     "prev_sentiment": round(prev_sentiment, 3),
                     "revision_delta": round(revision_delta, 3),
