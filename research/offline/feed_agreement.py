@@ -26,6 +26,10 @@ class Report:
             "FIX", "2026-09-30", "quarter", "GAAP", "USD", "million")
 
 
+def _clean_id(value):
+    return type(value) is str and bool(value.strip()) and value == value.strip()
+
+
 def check(reports, ms):
     """Return the status as of ms. Replays preserve rejected rows in the caller's tape."""
     versions = {}
@@ -36,7 +40,9 @@ def check(reports, ms):
         if not row.matches():
             rejected += 1
             continue
-        if (not row.source.strip() or not row.uid.strip() or type(row.revision) is not int
+        # Identities are grouped exactly as given, so a padded copy ("A ") would
+        # count as a second origin. Reject padding instead of guessing a match.
+        if (not _clean_id(row.source) or not _clean_id(row.uid) or type(row.revision) is not int
                 or row.revision < 1 or type(row.sales) is not int
                 or not 0 <= row.published <= row.received):
             raise ValueError("Invalid report identity, value or time")

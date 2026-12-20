@@ -1,7 +1,7 @@
 import { formatSavedScore, scoreStatusLabel } from "../lib/savedScores";
 import { useEffect, useState } from "react";
 import { useDashboard } from "../hooks/useDashboard";
-import { dashboardProvenance } from "../lib/dashboardProvenance";
+import { completedRunExposure, dashboardProvenance } from "../lib/dashboardProvenance";
 import PrivatePortfolios, { isPrivateHost } from "../components/PrivatePortfolios";
 
 function StatCard({
@@ -147,7 +147,7 @@ export default function Overview() {
       </div>
 
       {isPrivateHost(window.location.hostname) && (
-        <PrivatePortfolios alpaca={data.portfolio} exposure={data.regime.exposure} />
+        <PrivatePortfolios alpaca={data.portfolio} exposure={completedRunExposure(data)} />
       )}
 
       {/* Regime Section */}

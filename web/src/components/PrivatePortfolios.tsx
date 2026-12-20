@@ -31,7 +31,7 @@ export default function PrivatePortfolios({alpaca,saved,exposure}:Props) {
         <h3>Robinhood {rh && "•"+rh.suffix} <span>Claude review</span></h3>
         <strong>{rh?.desk ?? "No connection here"}</strong>
         <p>{rh ? rh.buys+" buy records · "+rh.sells+" sell records. Last trade "+rh.lastActivity+"." : "A Sigil target cannot confirm a fill or a cash balance."}</p>
-        <details><summary>Check the handoff</summary>{rh ? rh.through+" by settlement date. Records may be incomplete. Three November runs rejected prior-day targets. The active brief is separate." : "Compare the decision date, Claude review and broker confirmation separately."}</details>
+        <details><summary>Check the handoff</summary>{rh ? rh.through+" by settlement date. Records may be incomplete. A saved target is not proof it was accepted. The active brief is separate." : "Compare the decision date, Claude review and broker confirmation separately."}</details>
       </article>
       <article>
         <h3>Sigil <span>Model only</span></h3>

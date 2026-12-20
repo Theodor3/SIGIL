@@ -40,3 +40,18 @@ class EarningsFixture(unittest.TestCase):
             compare([a, a])
         b = replace(a, fiscal_end="2026-06-30", estimated_end="2026-06-30")
         self.assertEqual(compare([a,b])["paired_delta_usd"], -600)
+
+    def test_one_issuer_quarter_counts_once_across_bases(self):
+        a = examples()[0]
+        gaap = replace(a, basis="GAAP", estimated_basis="GAAP")
+        # The GAAP copy would otherwise double one event: -300 becomes -600.
+        for rows in ([a, gaap], [gaap, a]):
+            with self.assertRaisesRegex(ValueError, "Duplicate issuer-quarter"):
+                compare(rows)
+        self.assertEqual(compare([a])["paired_delta_usd"], -300)
+        self.assertEqual(len(compare([gaap])["events"]), 1)
+        # Distinct issuers in the same quarter, and one issuer in distinct quarters, stay separate.
+        other_issuer = replace(a, ticker="ZZZ", basis="GAAP", estimated_basis="GAAP")
+        self.assertEqual(len(compare([a, other_issuer])["events"]), 2)
+        other_quarter = replace(gaap, fiscal_end="2026-06-30", estimated_end="2026-06-30")
+        self.assertEqual(len(compare([a, other_quarter])["events"]), 2)

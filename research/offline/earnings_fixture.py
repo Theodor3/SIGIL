@@ -86,9 +86,12 @@ def compare(rows):
     paired_unknown = 0
     for e in rows:
         event = (e.ticker, e.fiscal_end, e.basis)
-        if event in ids:
-            raise ValueError("Duplicate issuer / quarter / basis")
-        ids.add(event)
+        # One cash slot per issuer-quarter, as in study_freeze.py: an adjusted and a
+        # GAAP copy of the same report are one event, not two.
+        issuer_quarter = (e.ticker, e.fiscal_end)
+        if issuer_quarter in ids:
+            raise ValueError("Duplicate issuer-quarter")
+        ids.add(issuer_quarter)
         a, b = outcome(e, False), outcome(e, True)
         # Equal positions cancel in the comparison even when both marks are missing.
         # The absolute P&L remains unknown for each portfolio until that exit resolves.

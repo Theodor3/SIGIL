@@ -35,6 +35,23 @@ class FeedAgreement(unittest.TestCase):
         a = self.tape[0]
         self.assertEqual(check([a, a, replace(a, uid="mirror")], 68000)["state"], "single")
 
+    def test_padded_identity_cannot_confirm_its_own_origin(self):
+        a = self.tape[0]
+        for padded in [replace(a, source="A "), replace(a, source=" A"), replace(a, source="A\t"),
+                       replace(a, uid="A1 "), replace(a, source="A ", uid="A1 ")]:
+            with self.assertRaises(ValueError):
+                check([a, padded], 68000)
+            # Rejected even alone: a padded row is never a vote.
+            with self.assertRaises(ValueError):
+                check([padded], 68000)
+        # The padded copy is still ignored before it arrives.
+        late = replace(a, source="A ", received=69000)
+        self.assertEqual(check([a, late], 68000)["state"], "single")
+        # A genuinely independent source with the same value still confirms.
+        confirmed = check([a, replace(a, source="B", uid="B1")], 68000)
+        self.assertEqual((confirmed["state"], confirmed["confirmed"]), ("confirmed", 123))
+        self.assertEqual(confirmed["votes"], [("A", 123), ("B", 123)])
+
     def test_rewritten_id_preserves_both_claims_without_confirming(self):
         before = check(self.tape, 105999)
         after = check(self.tape, 106000)
