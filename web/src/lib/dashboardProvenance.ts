@@ -4,6 +4,30 @@ interface ProvenanceInput {
   pipeline?: { run_id?: string | null; last_run?: string | null; status?: string };
 }
 
+// The regimes api/regime/detector.py can assign and regime_policy.json prices.
+const RECOGNIZED_REGIMES = new Set(["risk_off", "high_vol", "risk_on", "trend_growth"]);
+
+interface RegimeInput {
+  pipeline?: { run_id?: string | null; last_run?: string | null };
+  regime?: { regime_id?: string | null; exposure?: number | null };
+}
+
+/** The API supplies completed-run ID and time even when a newer run is in progress. */
+export function completedRunRegimeId(data: RegimeInput): string | undefined {
+  const run = data.pipeline;
+  if (!run?.run_id || !run.last_run || !Number.isFinite(Date.parse(run.last_run))) return undefined;
+  const regimeId = data.regime?.regime_id;
+  return regimeId && RECOGNIZED_REGIMES.has(regimeId) ? regimeId : undefined;
+}
+
+/** Target exposure requires a recognized, completed-run regime. Keep a genuine zero. */
+export function completedRunExposure(data: RegimeInput): number | undefined {
+  if (!completedRunRegimeId(data)) return undefined;
+  const exposure = data.regime?.exposure;
+  if (typeof exposure !== "number" || !Number.isFinite(exposure) || exposure < 0 || exposure > 1) return undefined;
+  return exposure;
+}
+
 /** Display metadata only. Does not determine trading eligibility or alter data. */
 export function dashboardProvenance(data: ProvenanceInput, now = Date.now()) {
   const demo = data.portfolio?.is_demo;

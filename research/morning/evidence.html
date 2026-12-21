@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a gain turns into a loss · Sigil</title>
+<style>
+:root{--ink:#182e28;--green:#106348;--rust:#ad4417;--line:#c8cec2;--paper:#f7f6f0}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5vw 40px;max-width:1420px;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.tag{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+header,footer{padding:20px 0}header{border-bottom:1px solid var(--ink)}
+a{color:var(--green);text-underline-offset:4px}
+h1,h2,strong{font-family:Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(38px,5vw,77px);letter-spacing:-.04em;margin:.62em 0 .18em}
+.intro{margin:0 0 36px;max-width:72ch;font-size:18px}
+main{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--ink)}
+section{min-width:0;padding:28px 3vw 26px 0}
+section+section{padding:28px 0 26px 3vw;border-left:1px solid var(--line)}
+.tag{color:var(--rust)}h2{font-size:clamp(28px,2.7vw,44px);letter-spacing:-.025em;margin:12px 0}
+p{margin:10px 0 18px}small,details{font-size:14px;color:#44564d}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+label,button,output{font:600 14px system-ui,sans-serif}
+input{accent-color:var(--green);width:100%;margin:8px 0 0;cursor:pointer}
+output{color:var(--green);font-size:18px}
+figure{margin:20px 0}
+.spanbar{position:relative;height:64px;margin:0 4%;background:linear-gradient(to right,transparent calc(50% - .5px),#75837b 0 calc(50% + .5px), transparent 0)}
+.track{position:absolute;inset:27px 0 auto;background:#e1e4da;height:10px;border-radius:6px}
+#span{position:absolute;top:0;height:100%;background:var(--green);border-radius:5px}
+.ticks{display:flex;justify-content:space-between;font:13px Consolas,monospace;color:#44564d;margin:0 1.5%}
+.choices{display:flex;gap:2px;margin:22px 0 16px}
+button{flex:1;background:transparent;color:var(--green);border:1px solid var(--green);cursor:pointer;padding:10px 6px}
+button[aria-pressed=true]{color:white;background:var(--green)}
+button:hover{box-shadow:inset 0 0 0 2px #89aa91}
+.weights{display:flex;gap:3px;height:46px}
+.weights div{display:grid;place-items:center;text-align:center;background:var(--rust);color:white;font-size:clamp(11px,2.8vw,13px);font-weight:600}
+.weights div:first-child{background:var(--green)}
+.key{font-size:13px;margin-top:8px}
+.result{border-block:1px solid var(--line);padding:16px 0;margin:22px 0}
+strong{display:block;font-size:clamp(29px,3vw,46px);margin-top:6px;letter-spacing:-.025em;color:var(--green)}
+.negative{color:var(--rust)}
+.result p,details p{margin-bottom:0}
+@media(max-width:850px){main{display:block}section,section+section{padding:24px 0;border:0}section+section{border-top:1px solid var(--ink)}}
+</style>
+<header><a href="./index.html">← Sigil &nbsp; / &nbsp; Morning briefing</a><span>15 Dec 2026 &nbsp; · &nbsp; Synthetic data</span></header>
+<h1>How a gain turns into a loss</h1>
+<p class="intro">Two fictional studies show how missing returns and a single widely shared shock can change the sign of a result. Try changing one assumption at a time.</p>
+<main>
+<section>
+<div class="tag">01 &nbsp; / &nbsp; Missing returns</div>
+<h2>Who dropped out?</h2>
+<p>The 64 companies we can measure earned an average of <b>+1.3125%</b>. The other 36 would erase that gain if they averaged about <b>−2.33%</b>.</p>
+<div class="row"><label for="limit">Assumed limit on each missing return</label><output id="cap" for="limit"></output></div>
+<input type="range" min="0" max="10" value="5" step=".25" id="limit">
+<figure aria-label="Possible mean return for all 100 companies, from minus five to plus five percent">
+<div class="spanbar"><div class="track"><div id="span"></div></div></div>
+<div class="ticks"><span>−5%</span><span>0%</span><span>+5%</span></div>
+</figure>
+<div class="result" aria-live="polite"><small>Possible mean across all 100 companies</small>
+<strong id="bounds"></strong><p id="take"></p></div>
+<details><summary>Where the range comes from</summary>
+<p>We observed 54 of 60 large companies at a +1% average and 10 of 40 small companies at +3%. At each endpoint, add the 64 observed returns to 36 copies of the assumed extreme and divide by 100. This range depends on the limit you choose. It has no confidence level.</p>
+<p>Assuming missing companies match their own group’s average gives +1.80%. Only a quarter of the small companies have observations, so that assumption matters.</p>
+<p>Source · <code>coverage_bounds.py</code> in <code>research/offline</code></p></details>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; Shared shocks</div>
+<h2>What gets one vote?</h2>
+<p>Eight companies gained <b>0.50%</b> each from shock A. Two others lost <b>1.00%</b> each, one from shock B and one from C. The same ten returns answer two questions.</p>
+<div class="choices" role="group" aria-label="Weighting method">
+<button id="event" aria-pressed="true">Equal per company</button>
+<button id="shock" aria-pressed="false">Equal per shock</button></div>
+<figure><div class="weights" id="weights"></div>
+<figcaption class="key">Share of total weight assigned to each shock</figcaption></figure>
+<div class="result" aria-live="polite"><small id="question"></small>
+<strong id="mean"></strong><p id="why"></p></div>
+<details><summary>How to choose a weighting rule</summary>
+<p>For the average company, add all ten returns and divide by ten. For the average shock, first average returns within each shock, then average the three results equally.</p>
+<p>Choose the question and define which events share a shock before checking returns. Three shocks provide too little evidence to establish a repeatable edge.</p>
+<p>Source · <code>cluster_weights.py</code> in <code>research/offline</code></p></details>
+</section>
+</main>
+<footer><span>Sigil &nbsp; / &nbsp; Research methods</span><a href="./index.html">Back to briefing ↑</a></footer>
+<script>
+const el = id => document.getElementById(id)
+const pct = v => (v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(2)+'%'
+function coverage(){
+  const limit=Number(el('limit').value)
+  const observed=54*1+10*3
+  const lo=(observed-36*limit)/100, hi=(observed+36*limit)/100
+  el('cap').textContent='±'+limit.toFixed(2)+'%'
+  el('limit').setAttribute('aria-valuetext',el('cap').textContent)
+  const bar=el('span'), cut=100*Math.max(0,-lo)/(hi-lo||1)
+  bar.style.left=(lo+5)*10+'%'
+  bar.style.width='max(2px,'+((hi-lo)*10)+'%)'
+  bar.style.background='linear-gradient(to right,var(--rust) '+cut+'%,var(--green) '+cut+'%)'
+  el('bounds').innerHTML=lo===hi?pct(lo):'<span class="'+(lo<0?'negative':'')+'">'+pct(lo)+'</span> to '+pct(hi)
+  el('take').textContent=lo<0?'A loss is possible. Lower the limit to ±2.25% to see when the gain survives.':'Even if every missing company hits the lower limit, the mean stays positive.'
+}
+function compare(equalShock){
+  const groups=[8,1,1], returns=[.5,-1,-1]
+  const w=groups.map(n=>equalShock?1/3:n/10)
+  const mean=w.reduce((sum,v,i)=>sum+v*returns[i],0)
+  el('event').setAttribute('aria-pressed',String(!equalShock))
+  el('shock').setAttribute('aria-pressed',String(equalShock))
+  el('weights').innerHTML=w.map((v,i)=>'<div style="flex:'+v+'">'+ 'ABC'[i]+' '+(equalShock?'⅓':v*100+'%')+'</div>').join('')
+  el('question').textContent=equalShock?'Mean excess return per shock':'Mean excess return per company'
+  el('mean').className=mean<0?'negative':''
+  el('mean').textContent=pct(mean)
+  el('why').textContent=equalShock?'Two of three shocks lost money. The eight winners now share one third of the weight.':'Shock A carries 80% of the weight. Switch to equal weight per shock to see the reversal.'
+}
+el('limit').oninput=coverage
+el('event').onclick=()=>compare(false)
+el('shock').onclick=()=>compare(true)
+coverage()
+compare(false)
+</script>
+</html>

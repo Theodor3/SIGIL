@@ -8,6 +8,7 @@ import httpx
 
 from api.config.settings import settings
 from api.data.base import DataProvider
+from api.data.recommendations import recommendation_pair
 
 
 class FinnhubProvider(DataProvider):
@@ -160,6 +161,8 @@ class FinnhubProvider(DataProvider):
                                 "prev_hold": previous.get("hold", 0),
                                 "prev_sell": previous.get("sell", 0),
                                 "period": current.get("period", ""),
+                                # Keep existing consumers' input fields unchanged.
+                                "comparable_ratings": recommendation_pair(recs, ticker),
                             }
                     elif resp.status_code == 429:
                         await asyncio.sleep(3)

@@ -51,3 +51,35 @@ test('age uses pipeline time, and future or ambiguous dates cannot imply freshne
  assert.match(dashboardProvenance(snapshot('2024-08-18T10:59:32Z'),now).pipeline,/in the future/);
  assert.match(dashboardProvenance(snapshot('2024-08-15T10:59:32'),now).pipeline,/Age unavailable/);
 });
+
+// Model target exposure is shown only when a completed run backs the regime.
+const { completedRunExposure } = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
+const backed = (regime_id, exposure, pipeline = {run_id:'fixture-run',last_run:'2024-08-15T10:59:32Z'}) => ({pipeline, regime:{regime_id, exposure}});
+
+test('no completed run: the API default regime and policy exposure are not a model target', () => {
+ // What /api/dashboard-data returns before any completed run: run_id and last_run null, risk_on at 0.75.
+ assert.equal(completedRunExposure(backed('risk_on', 0.75, {run_id:null,last_run:null})), undefined);
+ assert.equal(completedRunExposure({regime:{regime_id:'risk_on',exposure:0.75}}), undefined);
+ assert.equal(completedRunExposure(backed('risk_on', 0.75, {run_id:'fixture-run',last_run:null})), undefined);
+ assert.equal(completedRunExposure(backed('risk_on', 0.75, {run_id:null,last_run:'2024-08-15T10:59:32Z'})), undefined);
+});
+test('a malformed run timestamp withholds the target', () => {
+ assert.equal(completedRunExposure(backed('risk_on', 0.75, {run_id:'fixture-run',last_run:'garbage'})), undefined);
+});
+test('an unrecognized or missing regime withholds the target', () => {
+ for (const regime_id of ['', 'unknown', 'RISK_ON', null, undefined]) assert.equal(completedRunExposure(backed(regime_id, 0.75)), undefined, String(regime_id));
+});
+test('out-of-range or non-numeric exposure withholds the target', () => {
+ for (const exposure of [-0.1, 1.5, Number.NaN, Infinity, null, undefined, '0.75']) assert.equal(completedRunExposure(backed('risk_on', exposure)), undefined, String(exposure));
+});
+test('a backed regime keeps its exposure, and a genuine zero stays zero', () => {
+ assert.equal(completedRunExposure(backed('risk_on', 0.75)), 0.75);
+ assert.equal(completedRunExposure(backed('trend_growth', 0.9)), 0.9);
+ assert.equal(completedRunExposure(backed('risk_off', 0)), 0);
+ assert.equal(completedRunExposure(backed('high_vol', 1)), 1);
+});
+test('Overview passes only the completed-run exposure to the portfolio panel', () => {
+ const overview = readFileSync(new URL('../src/pages/Overview.tsx', import.meta.url), 'utf8');
+ assert.match(overview, /exposure=\{completedRunExposure\(data\)\}/);
+ assert.doesNotMatch(overview, /exposure=\{data\.regime\.exposure\}/);
+});

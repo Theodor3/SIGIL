@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sigil / Event replay</title>
+<style>
+:root{color-scheme:dark;--fg:#f2f4ef;--bg:#0a141d;--panel:#101e29;--border:#2c414f;--muted:#aac0cb;--up:#8ae7c1;--down:#ffb183;--sky:#a8ceff;--mono:Consolas,"Courier New",monospace;font:15px/1.48 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}main{width:min(1260px,94%);margin:auto;padding:20px 0 38px}button,select{line-height:1.25;font-family:inherit;font-size:14px;font-weight:600;border:1px solid #385363;background:#162936;color:var(--fg);padding:9px 14px;border-radius:7px;cursor:pointer}
+button:disabled{cursor:default;opacity:.42}button:enabled:hover,select:hover{border-color:var(--up)}button[aria-pressed=true],.primary{background:var(--up);color:#0c2b21;border-color:var(--up)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px}small,p{font-size:14px;color:var(--muted)}a{color:var(--sky)}
+.wrap,.stack,.badge,.ident,.controls,.set{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.wrap{justify-content:space-between}.stack{gap:19px}.ident{letter-spacing:3px;font-size:18px;font-weight:700}.ident svg{width:30px;color:var(--up)}
+.label,.badge,code{font:600 12px/1.4 var(--mono);letter-spacing:1px;color:var(--muted)}.badge{border:1px solid #345c57;color:var(--up);border-radius:5px;padding:5px 9px}.badge:before{content:"";width:7px;height:7px;background:var(--up);border-radius:50%}
+header{border-bottom:1px solid var(--border);padding-bottom:15px}.intro{padding:23px 0 19px}h1{font:clamp(31px,3.5vw,47px)/1.18 Georgia,serif;letter-spacing:-.7px;margin-bottom:7px}
+.time{font:500 clamp(28px,3vw,43px)/1.1 var(--mono);color:var(--up);letter-spacing:-1.3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(310px,1fr);gap:15px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;min-width:0;padding:18px 20px}.chart{padding-bottom:14px}
+h2{font-size:18px;font-weight:600}.mainquote{font:600 27px/1.2 var(--mono)}#price{display:inline-block;min-width:100px}.above{margin-top:3px;font-size:13px}
+.set{gap:3px;background:#0c1822;padding:3px;border-radius:8px}.set button{font-size:13px;padding:7px 12px;border:1px solid transparent;background:none;color:var(--muted)}.set button[aria-pressed=true]{background:#244456;color:#ecf6fd;border-color:#40657c}
+#figure{height:265px;position:relative;margin:14px -5px 6px;min-width:0}#plot,#backup{position:absolute;inset:0;width:100%;height:100%}#backup svg{display:block;width:100%;height:100%}#empty{position:absolute;top:40%;left:15%;width:70%;text-align:center;pointer-events:none;background:#122130e6;border-radius:8px;padding:10px;z-index:2}
+.note{font-size:13px;line-height:1.45}.metric{font:500 clamp(33px,4vw,46px)/1.25 var(--mono);margin:8px 0;letter-spacing:-1.4px}.up{color:var(--up)}.down{color:var(--down)}.subtle{color:var(--muted)}.evidence{display:flex;flex-direction:column}.compare{padding:14px 0;border-bottom:1px solid var(--border);border-top:1px solid var(--border);margin:16px 0 10px}
+#direction{font-size:18px;font-weight:550}.timeline{list-style:none;margin:4px 0 12px;padding:0}.timeline li{display:flex;align-items:baseline;gap:12px;padding:5px 0;font-size:14px}.timeline time{color:var(--up);font:14px var(--mono)}.timeline li small{font-size:13px}
+.evidence button{width:100%;margin-top:auto}.evidence button[aria-pressed=true]{background:#412c23;color:var(--down);border-color:#9b6441}#warning{border-left:2px solid var(--down);padding-left:12px;color:#ffd2b4;margin-top:12px}
+.transport{margin-top:15px;padding:15px 20px 16px}.controls{gap:7px}.controls button{min-width:50px}#play{min-width:100px}input[type=range]{display:block;width:100%;margin:10px 0 0;padding:0;accent-color:var(--up);height:26px;cursor:pointer}
+.marks{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.jump button{background:transparent;font-weight:500;font-size:13px;padding:7px 11px}.jump button[aria-pressed=true]{border-color:var(--up);color:var(--up)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:15px;padding:15px 0 14px}.stats div{padding:0 18px;border-left:1px solid var(--border)}.stats div:first-child{border:0}.stats b{font:600 24px var(--mono);display:block;margin-top:4px}
+details{margin-top:16px}summary{cursor:pointer;color:var(--sky)}details p{margin:10px 0}footer{margin-top:18px;padding-top:13px;border-top:1px solid var(--border)}footer,footer p{font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}@media(max-width:930px){.grid{grid-template-columns:1fr}.panel{padding:15px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));padding:0}.stats div{padding:12px;border:0}.stats .label{font-size:11px}.evidence{display:block}.set button{padding:7px 9px}}
+@media(max-width:550px){.intro{padding:14px 0}.stack{gap:11px}.ident{font-size:15px}.label,.badge{font-size:11px}main{padding-top:12px}.intro .label{display:none}.controls{gap:4px}.controls button,select{padding:9px}.time{font-size:26px}#figure{height:210px}.jump{gap:6px}.jump button{font-size:12px;padding:6px}.stats div{padding:9px}.stats b{font-size:20px}.stats .label{letter-spacing:0}.marks{font-size:11px}}
+#licence{font-size:12px}#licence pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+#crosscheck{margin-top:15px;border-left:3px solid var(--sky);padding-block:15px}
+#crosscheck h2{font-size:16px}#crosscheck p{margin-top:4px}#checkValues{font:14px var(--mono)}
+</style>
+</head>
+<body>
+<main>
+<header class="wrap"><div class="stack"><div class="ident"><svg viewBox="0 0 32 30" aria-hidden="true"><path stroke="currentColor" stroke-width="3.5" fill="none" d="M2 24 13 5M10 24 21 5M18 24 29 5"/></svg>SIGIL</div><span class="label">RESEARCH / REPLAY 01</span></div><span class="badge">OFFLINE · SYNTHETIC</span></header>
+<div class="wrap intro"><div><h1>What did Sigil know?</h1><p>Start at 16:01:37. Step forward one second and watch the sales figure.</p></div><div><div class="label">DEC 15, 2026 &nbsp; / &nbsp; NEW YORK</div><div class="time"><span id="clock">16:01:37</span> <small>ET</small></div></div></div>
+<noscript><p>Open this downloaded HTML file in a browser with JavaScript enabled to replay the offline data.</p></noscript>
+<div class="grid">
+<section class="panel chart">
+ <div class="wrap"><div><div class="stack"><h2>FIX <small>· fictional</small></h2><span id="price" class="mainquote"></span></div><p class="above" id="age"></p></div>
+ <div class="set" aria-label="Candle interval" id="intervals"><button data-step="1">1s</button><button data-step="5">5s</button><button data-step="15">15s</button><button data-step="60">60s</button></div></div>
+ <figure id="figure" aria-label="Quote midpoint candles, data only through the selected second"><div id="plot"></div><div id="backup" hidden></div><p id="empty" hidden></p></figure>
+ <div class="wrap"><p class="note" id="chartNote"></p><span id="engine" class="label"></span></div>
+</section>
+<section class="panel evidence">
+ <div class="wrap"><h2>Quarterly sales <small>· Feed A</small></h2><span id="version" class="label"></span></div>
+ <div class="metric" id="sales"></div><p>Frozen forecast &nbsp; <b>$130 million</b></p>
+ <div class="compare"><div id="direction"></div><p class="note" id="explain"></p></div>
+ <span class="label">RECEIPTS AVAILABLE NOW</span>
+ <ul class="timeline" id="ledger"></ul>
+ <button id="compare" aria-pressed="false">Show the look-ahead error</button>
+ <p class="note" id="warning" hidden></p>
+</section>
+</div>
+<section class="panel transport">
+ <div class="wrap">
+ <div class="controls"><button class="primary" id="play">Play</button><button id="minus" aria-label="Back one second">−1s</button><button id="plus" aria-label="Forward one second">+1s</button><select aria-label="Playback speed" id="speed"><option value="1">1×</option><option selected value="4">4×</option><option value="12">12×</option></select></div>
+ <button id="download">Save snapshot CSV</button></div>
+ <input type="range" aria-label="Replay second" id="cursor" min="0" max="180" value="97" step="1">
+ <div class="marks"><span>16:00:00</span><span>16:01:00</span><span>16:02:00</span><span>16:03:00</span></div>
+ <div class="jump" id="jumps"><button data-t="62">Before release</button><button data-t="68">First receipt</button><button data-t="85">Quote gap</button><button data-t="97">Before correction</button><button data-t="98">Correction</button><button data-t="180">End</button></div>
+</section>
+<section class="panel" id="crosscheck" aria-label="Feed agreement at the selected second">
+ <div class="wrap"><h2>Do the feeds agree? &nbsp;<span id="checkState"></span></h2><span id="checkValues"></span></div>
+ <p id="checkReason"></p>
+ <div class="jump"><button data-t="73">Disagreement</button><button data-t="100">Confirmation</button><button data-t="106">Changed record</button></div>
+</section>
+<section class="panel stats" aria-label="Quality checks up to the selected time">
+ <div><span class="label">MESSAGES IN</span><b id="messageCount"></b></div>
+ <div><span class="label">DUPLICATES</span><b id="duplicateCount"></b></div>
+ <div><span class="label">CROSSED</span><b id="badCount"></b></div>
+ <div><span class="label">LATE FOR BAR</span><b id="lateCount"></b></div>
+ <div><span class="label">EMPTY BARS</span><b id="gapCount"></b></div>
+</section>
+<details><summary>How the clock and chart work</summary>
+<p>The entire tape and both disclosures are invented. The prices illustrate a sequence and cannot show what caused a move. DuckDB computed 181 snapshots before export. The browser reads the bundled results locally.</p>
+<p>The headline price is the latest valid bid–ask midpoint received by the selected second, including that exact instant. After two seconds without a recent quote, the price disappears. The chart uses closed intervals and excludes a message received at or after its interval ends. Incomplete bars stay hidden. A wider interval can include messages too late for a shorter one.</p>
+<p>Changing the interval never changes when a disclosure became available. The receipts list uses the first arrival of each version. The look-ahead example shows a deliberate mistake separately. Each CSV bar shows what was known at its close. A separate decision row records the selected second. Neither includes the comparison.</p>
+<p>The sales card and CSV follow feed A. The separate cross-check compares feeds at the newest received issuer revision. At least two distinct sources must agree for confirmation. A conflicting value blocks confirmation. The example assumes independent sources and a shared revision number. A copy, an older revision and a different currency cannot add a vote.</p>
+<p>The session clock is fixed to New York for this fictional December date. FIX is a test label. The file contains no actual trades, prices or company information.</p>
+</details>
+<footer class="wrap"><p>DuckDB <span id="duck"></span> · Local event study · No live connections</p><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™ · Copyright (с) 2025 TradingView, Inc.</a></footer>
+<!--__LICENSE__-->
+</main>
+<script type="application/json" id="packet">__DATA__</script>
+<script>/*__LIGHTWEIGHT__*/</script>
+<script>/*__VIEW__*/</script>
+</body></html>

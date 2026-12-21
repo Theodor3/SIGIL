@@ -1,7 +1,8 @@
 import { formatSavedScore, scoreStatusLabel } from "../lib/savedScores";
 import { useEffect, useState } from "react";
 import { useDashboard } from "../hooks/useDashboard";
-import { dashboardProvenance } from "../lib/dashboardProvenance";
+import { completedRunExposure, completedRunRegimeId, dashboardProvenance } from "../lib/dashboardProvenance";
+import PrivatePortfolios, { isPrivateHost } from "../components/PrivatePortfolios";
 
 function StatCard({
   label,
@@ -82,6 +83,14 @@ export default function Overview() {
   if (!data) return null;
 
   const provenance = dashboardProvenance(data);
+  const regimeId = completedRunRegimeId(data);
+  const targetExposure = completedRunExposure(data);
+  const factorTilts = regimeId ? Object.entries(data.regime.factor_tilts ?? {}) : [];
+  const confidence = data.regime.confidence;
+  const confidenceLabel = regimeId && typeof confidence === "number" &&
+    Number.isFinite(confidence) && confidence >= 0 && confidence <= 1
+    ? `${(confidence * 100).toFixed(0)}% confidence`
+    : "Confidence unavailable";
   const duration = data.pipeline.duration;
   const isRunning = pipelineRunning || data.pipeline.status === "running";
 
@@ -145,6 +154,10 @@ export default function Overview() {
         />
       </div>
 
+      {isPrivateHost(window.location.hostname) && (
+        <PrivatePortfolios alpaca={data.portfolio} exposure={completedRunExposure(data)} />
+      )}
+
       {/* Regime Section */}
       <div className="rounded-xl border border-sigil-border bg-sigil-surface p-5">
         <div className="flex items-center justify-between mb-4">
@@ -173,18 +186,18 @@ export default function Overview() {
           {/* Regime ID + Confidence */}
           <div className="lg:col-span-3">
             <div className={`text-3xl font-bold mb-1 ${
-              data.regime.regime_id === "risk_off" ? "text-red-400" :
-              data.regime.regime_id === "high_vol" ? "text-yellow-400" :
-              data.regime.regime_id === "trend_growth" ? "text-emerald-400" :
-              "text-sigil-accent"
+              regimeId === "risk_off" ? "text-red-400" :
+              regimeId === "high_vol" ? "text-yellow-400" :
+              regimeId === "trend_growth" ? "text-emerald-400" :
+              regimeId ? "text-sigil-accent" : "text-sigil-muted"
             }`}>
-              {data.regime.regime_id.replace("_", " ").toUpperCase()}
+              {regimeId ? regimeId.replace("_", " ").toUpperCase() : "Regime unavailable"}
             </div>
             <div className="text-sigil-muted text-sm mb-3">
-              {(data.regime.confidence * 100).toFixed(0)}% confidence
+              {confidenceLabel}
             </div>
             <div className="text-xs text-sigil-muted">
-              Gross exposure: <span className="text-sigil-text font-semibold">{((data.regime.exposure || 0.75) * 100).toFixed(0)}%</span>
+              Gross exposure: <span className="text-sigil-text font-semibold">{targetExposure === undefined ? "Unknown" : (targetExposure * 100).toFixed(0) + "%"}</span>
             </div>
           </div>
 
@@ -215,7 +228,8 @@ export default function Overview() {
           <div className="lg:col-span-3">
             <div className="text-xs text-sigil-muted uppercase tracking-wider mb-2">Factor Tilts</div>
             <div className="space-y-1.5">
-              {data.regime.factor_tilts && Object.entries(data.regime.factor_tilts).map(([factor, tilt]) => (
+              {!regimeId && <div className="text-xs text-sigil-muted">Factor tilts unavailable</div>}
+              {factorTilts.map(([factor, tilt]) => (
                 <div key={factor} className="flex items-center gap-2 text-xs">
                   <span className="text-sigil-muted w-24 truncate">{factor}</span>
                   <div className="flex-1 h-1.5 bg-sigil-border rounded-full overflow-hidden relative">

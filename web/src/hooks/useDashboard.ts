@@ -36,8 +36,8 @@ interface DashboardData {
   status: string;
   signals: SignalInfo[];
   regime: {
-    regime_id: string;
-    confidence: number;
+    regime_id: string | null;
+    confidence: number | null;
     exposure: number;
     factor_tilts: Record<string, number>;
     vol_state: string;
