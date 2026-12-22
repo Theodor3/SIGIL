@@ -1,0 +1,58 @@
+.sigil-db {
+  --db-muted: #a3b3c6;
+  --db-line: #293847;
+  --db-mint: #7ce4c1;
+  color-scheme: dark;
+  background: #0b111a;
+  color: #edf2f8;
+  font: 14px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: clamp(14px, 3vw, 36px);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.sigil-db :is(header, .db-controls) { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sigil-db header { justify-content: space-between; position: static; background: none; padding: 0; height: auto; }
+.sigil-db h1 { font-size: 32px; line-height: 1.2; letter-spacing: -.045em; margin: 4px 0; }
+.sigil-db h2 { font-size: 19px; letter-spacing: -.02em; margin: 0; }
+.sigil-db p { margin: 9px 0; color: var(--db-muted); }
+.sigil-db :is(small, .db-head) { font: 600 11px/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; color: var(--db-muted); }
+.sigil-db :is(button, input, select, .db-import) {
+  font: inherit; padding: 8px 12px; background: #162332; border: 1px solid #38495d;
+  border-radius: 7px; color: inherit; cursor: pointer; max-width: 100%; box-sizing: border-box;
+}
+.sigil-db :is(button:hover, button[aria-pressed=true]) { color: var(--db-mint); border-color: currentColor; }
+.sigil-db .db-controls input { flex: 1; cursor: text; min-width: min(200px, 100%); }
+.sigil-db .db-import { position: relative; color: #0b211b; font-weight: 700; background: var(--db-mint); overflow: hidden; }
+.sigil-db .db-import:focus-within { outline: 2px solid white; }
+.sigil-db .db-import input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.sigil-db .db-panel { padding: clamp(12px, 2vw, 24px); border: 1px solid var(--db-line); background: #101a26; border-radius: 12px; margin-top: 20px; }
+.sigil-db pre { white-space: pre-wrap; padding: 14px; background: #0b111a; border-radius: 8px; }
+.sigil-db :is(pre, code, .db-review, header small) { color: var(--db-mint); }
+.sigil-db article { display: grid; grid-template-columns: 2fr 1fr 3fr; gap: 16px; border-top: 1px solid var(--db-line); padding: 13px 0; }
+.sigil-db article strong { display: block; }
+.sigil-db article p { font-size: 12px; margin: 2px 0 0; }
+.sigil-db .db-row { display: grid; grid-template-columns: 2fr 1.4fr 1.4fr 1fr; align-items: center; gap: 16px; border-top: 1px solid var(--db-line); }
+.sigil-db .db-head { padding: 12px 0; }
+.sigil-db summary { cursor: pointer; padding: 14px 0; }
+.sigil-db summary:hover { background: #172433; }
+.sigil-db summary small { display: none; }
+.sigil-db summary.db-row > div:first-child::before { content: "› "; color: var(--db-mint); }
+.sigil-db details[open] summary.db-row > div:first-child::before { content: "⌄ "; }
+.sigil-db .db-bar { display: grid; grid-template-columns: 1fr 7ch; text-align: right; font: 13px/1.5 ui-monospace, monospace; align-items: center; gap: 4px; }
+.sigil-db .db-bar span { height: 8px; position: relative; background: #223346; }
+.sigil-db .db-bar span::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 1px solid #90a5ba; }
+.sigil-db .db-bar i { position: absolute; height: 100%; background: var(--db-mint); }
+.sigil-db .db-train i { background: #88abf7; }
+.sigil-db .db-rejected { color: #f7a494; }
+.sigil-db .db-insufficient { color: #e1c287; }
+.sigil-db .db-detail { padding: 14px; border-left: 2px solid #51708a; background: #152232; margin-bottom: 10px; }
+@container (max-width: 690px) {
+  .sigil-db article { grid-template-columns: 1fr; gap: 4px; }
+  .sigil-db .db-head { display: none; }
+  .sigil-db summary.db-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sigil-db summary.db-row > div:first-child { grid-column: 1 / -1; }
+  .sigil-db summary small { display: block; }
+  .sigil-db .db-bar { font-size: 11px; }
+}

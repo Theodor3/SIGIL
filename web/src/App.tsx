@@ -10,6 +10,7 @@ import Compare from "./pages/Compare";
 import Data from "./pages/Data";
 import Performance from "./pages/Performance";
 import Lab from "./pages/Lab";
+import DevBoard from "./pages/DevBoard";
 import System from "./pages/System";
 import Experiments from "./pages/Experiments";
 import RippleLab from "./pages/RippleLab";
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="experiments/freight-strategy" element={<StrategyLab />} />
           <Route path="experiments/ripple-lab" element={<RippleLab />} />
           <Route path="experiments/:experimentId" element={<Experiments />} />
+          <Route path="dev-board" element={<DevBoard />} />
           <Route path="system" element={<System />} />
         </Route>
       </Routes>
