@@ -15,6 +15,8 @@ RUN pip install --no-cache-dir numpy pandas && \
     pip install --no-cache-dir -r requirements.txt
 
 COPY api/ ./api/
+COPY .swarm/board.json ./.swarm/board.json
+COPY research/dev_board/ ./research/dev_board/
 COPY alembic.ini ./
 COPY start.sh ./
 COPY --from=frontend /build/dist ./web/dist/
