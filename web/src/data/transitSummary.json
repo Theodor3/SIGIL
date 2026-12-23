@@ -1,0 +1,62 @@
+{
+  "status": "Retrospective weather adjustment only",
+  "receipts": {
+    "subway.csv": {
+      "url": "https://data.ny.gov/resource/sayj-mze2.csv?%24where=mode%3D%27Subway%27+AND+date+%3E%3D+%272023-01-01T00%3A00%3A00%27+AND+date+%3C+%272026-01-01T00%3A00%3A00%27&%24order=date&%24limit=1500",
+      "sha256": "554ea80160f119c1ae29f0a0077930f8d4b04f187aed12083ed02f5342fbbc0f",
+      "bytes": 49342,
+      "received_utc": "2026-12-22T08:18:24.013577+00:00",
+      "historical_first_public_utc": null
+    },
+    "weather.csv": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2023-01-01&endDate=2025-12-31&dataTypes=PRCP&units=metric&format=csv",
+      "sha256": "51a39fa3a0f0defcfe920db7c9f3518052a44dd25c1110651898e439fbb8ad50",
+      "bytes": 36310,
+      "received_utc": "2026-12-22T08:18:24.882203+00:00",
+      "historical_first_public_utc": null
+    }
+  },
+  "subway_rows": 1096,
+  "weather_rows": 1096,
+  "matched_days": 1096,
+  "warmup": 56,
+  "train": {
+    "other": {
+      "days": 600,
+      "median_gap_pct": 0.9081
+    },
+    "wet": {
+      "days": 75,
+      "median_gap_pct": -5.8458
+    }
+  },
+  "test_2025": {
+    "all": {
+      "days": 365,
+      "mae_rides": {
+        "baseline": 236427.69,
+        "calendar_only": 236020.86,
+        "with_precip": 238227.14
+      },
+      "mae_improvement_pct": -0.935
+    },
+    "other": {
+      "days": 329,
+      "mae_rides": {
+        "baseline": 242106.59,
+        "calendar_only": 241066.73,
+        "with_precip": 240251.71
+      },
+      "mae_improvement_pct": 0.338
+    },
+    "wet": {
+      "days": 36,
+      "mae_rides": {
+        "baseline": 184528.88,
+        "calendar_only": 189907.23,
+        "with_precip": 219724.8
+      },
+      "mae_improvement_pct": -15.701
+    }
+  }
+}

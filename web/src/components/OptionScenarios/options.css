@@ -1,0 +1,20 @@
+.os-lab{min-width:0;max-width:100%;margin:24px 0;padding:clamp(16px,2.5vw,28px);color:#e8f3eb;background:#101f20;border:1px solid #3c5752;border-radius:13px;font:14px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.os-lab .os-kicker{color:#97dcbc;font-weight:700;font-size:10px;letter-spacing:.16em}
+.os-lab h2{margin:6px 0 10px;color:#f2faf2;font:normal clamp(24px,3vw,36px)/1.16 Georgia,serif}
+.os-lab p{margin:8px 0;color:#b9cec8;line-height:1.6;font-size:13px}
+.os-lab p[role=alert]{color:#ffc6a7}.os-lab details{margin:16px 0;font-size:13px}.os-lab summary{cursor:pointer;color:#b9d2ca}.os-lab pre,.os-lab code{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 monospace;color:#c3e7dc}
+.os-actions,.os-controls,.os-mark{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:18px 0}
+.os-lab .os-actions a,.os-lab .os-actions label,.os-controls select{padding:9px 12px;border-radius:7px;border:1px solid #43665d;background:#1b3731;color:#e1f3e5;text-decoration:none;font:600 13px/1.5 system-ui,sans-serif;max-width:100%;cursor:pointer}
+.os-lab .os-actions a{background:#c1ecb5;color:#142a1f}
+.os-lab input[type=file]{font-size:12px;display:block;width:100%;max-width:100%;color:#bfd2cf}
+.os-lab input::file-selector-button{border:0;background:#b8dfd2;color:#143024;border-radius:4px;padding:4px 9px;margin-right:7px;cursor:pointer}
+.os-controls label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:#c5d7d0}
+.os-lab .os-results,.os-lab .os-foot{border-top:1px solid #355049;padding-top:16px;margin-top:16px}.os-caption{color:#9fc2b8;margin-bottom:5px}.os-caption strong{color:#fff4d9;font-size:18px}
+.os-heat{overflow-x:auto;max-width:100%}.os-lab .os-heat table{min-width:0;width:100%;border-collapse:separate;border-spacing:3px;text-align:right;font:13px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.os-lab .os-heat caption{color:#a4c3bb;text-align:left;padding:0 0 8px;font-size:12px;white-space:normal}
+.os-lab .os-heat th,.os-lab .os-heat td{border:0;padding:0;text-align:right;white-space:nowrap}.os-lab .os-heat th{color:#aecac3;font-size:12px;padding:7px}
+.os-heat td button{display:block;width:100%;min-width:80px;padding:12px 9px;border-radius:5px;color:#f4f8f5;cursor:pointer;text-align:right}.os-heat td button[aria-pressed=true]{outline:2px solid #ffe3a9;outline-offset:-2px}
+.os-lab :focus-visible{outline:2px solid #a4f1ea;outline-offset:-2px}.os-mark{font-size:14px;justify-content:space-between}
+.os-greeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin:12px 0}.os-greeks div{display:grid;gap:6px;padding:13px;background:#172e2c;border-radius:7px}
+.os-greeks strong{text-transform:capitalize;color:#c1ecb5}.os-greeks span{font-size:13px}.os-greeks small{color:#aeccc3}
+@media(max-width:640px){.os-lab .os-actions label{width:100%}.os-lab .os-controls select{font-size:16px}.os-lab .os-heat th:first-child{position:sticky;left:0;background:#101f20;z-index:1}}

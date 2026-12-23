@@ -31,7 +31,7 @@ routing around them.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import select
@@ -40,7 +40,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from api import cache
 from api.config.settings import settings
 from api.db import get_db
-from api.db.models import PipelineRun, SignalPrediction
+from api.db.models import PipelineRun
+from api.model.portfolio_inputs import (
+    PortfolioInputs, UnsafePortfolioRun, latest_run as read_latest_run,
+    load_run_inputs, require_fresh, still_current, strict_watchlist,
+)
 
 router = APIRouter(prefix="/api/agent", tags=["agent"])
 
@@ -48,25 +52,10 @@ router = APIRouter(prefix="/api/agent", tags=["agent"])
 # keeps its meaning, so an existing consumer reads a v2 payload unchanged.
 SCHEMA_VERSION = 2
 
-# The scoring pass reads every prediction from the last run and rescores the
-# universe. The underlying run only changes on the pipeline's own cadence, so a
-# short TTL costs nothing in freshness and stops a polling consumer from paying
-# for that work on every call. Kept well under a minute so the market-hours block
-# does not go noticeably stale.
-CACHE_KEY = "agent_book"
-CACHE_TTL = 45
-
-
 @router.get("/book")
 async def get_book(db: AsyncSession = Depends(get_db)):
-    """The intended portfolio as target weights, plus whether to act on it."""
-    cached = cache.get(CACHE_KEY)
-    if cached is not None:
-        return cached
-
-    payload = await _build_book(db)
-    cache.set(CACHE_KEY, payload, ttl=CACHE_TTL)
-    return payload
+    """An actionable book must reflect the latest run and watchlist on every call."""
+    return await _build_book(db)
 
 
 @dataclass
@@ -78,6 +67,7 @@ class _Constructed:
     regime_confidence: float
     exposure: float
     sector_lookup_failed: bool
+    inputs: PortfolioInputs
 
 
 async def _construct(db: AsyncSession, run: PipelineRun,
@@ -92,43 +82,10 @@ async def _construct(db: AsyncSession, run: PipelineRun,
     """
     from api.data.sectors import sectors_for_construction
     from api.model.portfolio import target_weights
-    from api.model.scorer import score_universe
-    from api.regime.detector import policy_for
-    from api.regime.models import RegimeSnapshot
-    from api.signals.base import SignalOutput
-    from api.signals.registry import get_registry
-
-    preds_q = await db.execute(
-        select(SignalPrediction).where(SignalPrediction.run_id == run.id)
-    )
-    signal_outputs: dict[str, list[SignalOutput]] = {}
-    for p in preds_q.scalars().all():
-        signal_outputs.setdefault(p.signal_name, []).append(
-            SignalOutput(ticker=p.ticker, score=p.score, confidence=p.confidence,
-                         metadata=p.metadata_ or {})
-        )
-
-    regime_id = run.regime_id or "risk_on"
-    exposure, tilts = policy_for(regime_id)
-    regime = RegimeSnapshot(
-        as_of_date=date.today(),
-        regime_id=regime_id,
-        confidence=run.regime_confidence or 0.5,
-        recommended_gross_exposure=exposure,
-        factor_tilts=tilts,
-    )
-
-    # Identical to the rebalance path: same scorer, same weights source, same
-    # watchlist exclusion. Any divergence here would mean publishing a book SIGIL
-    # would not itself trade.
-    signals = get_registry()
-    weights = {s.name: s.default_weight for s in signals.values()}
-    scored = score_universe(signal_outputs, weights, regime)
-
-    if watch:
-        scored = [s for s in scored if s.ticker not in watch]
-
-    eligible_tickers = [s.ticker for s in scored[:20] if s.eligible]
+    inputs = await load_run_inputs(db, run, watch)
+    scored, eligible_tickers = inputs.scored, inputs.candidates
+    regime_id = inputs.regime.regime_id
+    exposure = inputs.regime.recommended_gross_exposure
     sector_lookup_failed = False
     try:
         construction_sectors = await sectors_for_construction(db, eligible_tickers)
@@ -137,8 +94,12 @@ async def _construct(db: AsyncSession, run: PipelineRun,
         construction_sectors = {}
         sector_lookup_failed = True
 
+    book = target_weights(scored, construction_sectors)
+    if not book:
+        raise UnsafePortfolioRun("Construction produced no positions")
     return _Constructed(
-        book=target_weights(scored, construction_sectors),
+        inputs=inputs,
+        book=book,
         scored=scored,
         regime_id=regime_id,
         regime_confidence=run.regime_confidence or 0.5,
@@ -147,22 +108,30 @@ async def _construct(db: AsyncSession, run: PipelineRun,
     )
 
 
+def _blocked_book(now, run, reason):
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "generated_at": _iso(now),
+        "source": {"run_id": run.id},
+        "actionable": False,
+        "blocks": [_block("unsafe_targets", reason)],
+        "regime": None,
+        "targets": [],
+        "target_cash_weight": None,
+        "changes": None,
+        "changes_unavailable_reason": reason,
+    }
+
+
 async def _build_book(db: AsyncSession) -> dict:
     from api.data.sectors import load_sector_map
     from api.model.portfolio import PortfolioConstraints
     from api.routes.portfolio import _broker
-    from api.routes.watchlist import get_watchlist_tickers
 
     now = datetime.utcnow()
     blocks: list[dict] = []
 
-    run_q = await db.execute(
-        select(PipelineRun)
-        .where(PipelineRun.status == "completed")
-        .order_by(PipelineRun.started_at.desc())
-        .limit(1)
-    )
-    latest_run = run_q.scalar_one_or_none()
+    latest_run = await read_latest_run(db)
 
     if latest_run is None:
         # Nothing has ever completed. There is no book to publish, and saying so
@@ -182,16 +151,12 @@ async def _build_book(db: AsyncSession) -> dict:
         }
 
     completed_at = latest_run.finished_at or latest_run.started_at
-    age_hours = (now - completed_at).total_seconds() / 3600
-    if age_hours > settings.agent_stale_after_hours:
-        blocks.append(_block(
-            "stale_targets",
-            f"Last completed run is {age_hours:.1f}h old, past the "
-            f"{settings.agent_stale_after_hours:.0f}h bound.",
-        ))
-
-    watch = set(await get_watchlist_tickers(db))
-    current = await _construct(db, latest_run, watch)
+    try:
+        age_hours = require_fresh(latest_run)
+        watch = await strict_watchlist(db)
+        current = await _construct(db, latest_run, watch)
+    except UnsafePortfolioRun as exc:
+        return _blocked_book(now, latest_run, str(exc))
     scored, book = current.scored, current.book
     regime_id, exposure = current.regime_id, current.exposure
 
@@ -204,12 +169,6 @@ async def _build_book(db: AsyncSession) -> dict:
             "sector_data_unavailable",
             "Sector data could not be read while the sector cap is enforced; "
             "these weights are not sector-capped.",
-        ))
-
-    if not book:
-        blocks.append(_block(
-            "empty_book",
-            "Construction produced no positions from the last run.",
         ))
 
     # Reported separately from the sectors construction saw: with
@@ -252,9 +211,7 @@ async def _build_book(db: AsyncSession) -> dict:
             "sector": real_sectors.get(ticker),
         })
 
-    # Diffing costs a second scoring pass over an older run's predictions. It is
-    # behind the same 45s cache as the book, and a failure here must not cost the
-    # consumer its targets -- so it degrades to a stated reason, never an error.
+    # A comparison failure must not cost the consumer its current targets.
     changes: dict | None = None
     no_diff_reason: str | None = None
     prev_run, fell_back = await _pick_comparison_run(db, latest_run)
@@ -268,6 +225,9 @@ async def _build_book(db: AsyncSession) -> dict:
         except Exception as e:
             print(f"[agent] Diff against run {prev_run.id} failed: {e}")
             no_diff_reason = f"comparison against run {prev_run.id} failed"
+
+    if not await still_current(db, current.inputs):
+        return _blocked_book(now, latest_run, "Run or watchlist changed during construction")
 
     constraints = PortfolioConstraints()
     invested = sum(t["target_weight"] for t in targets)

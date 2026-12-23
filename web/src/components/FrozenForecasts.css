@@ -1,0 +1,19 @@
+.frz{margin:24px 0 14px;padding:clamp(14px,2vw,24px);background:#15241e;border:1px solid #385146;color:#dfebe4;border-radius:12px}
+.frz h2{font:normal clamp(22px,3vw,31px)/1.25 Georgia,serif;margin:6px 0}
+.frz-head,.frz-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.frz-head span{font:600 10px system-ui;text-transform:uppercase;letter-spacing:.12em;color:#c0e198}
+.frz p,.frz-controls{font-size:13px;line-height:1.6;color:#b8cbbf;margin:13px 0}
+.frz input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+.frz-head label,.frz select,.frz button{position:relative;font:13px system-ui;color:#e0efe2;background:#1f342b;border:1px solid #3d5b4c;border-radius:7px;padding:8px 12px;cursor:pointer}
+.frz label:focus-within,.frz button:focus-visible{outline:2px solid #f9d195;outline-offset:3px}
+.frz-days,.frz-list{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.frz-list{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+.frz button{text-align:left;display:grid;gap:5px}.frz button[aria-pressed=true],.frz button:hover{border-color:#b4e799;background:#264d39}
+.frz strong{font:500 clamp(18px,2.4vw,30px)/1.1 system-ui;color:#bcf0ce}.frz small{font-size:11px;color:#bdd0bf}.frz-list button{grid-template-columns:auto auto;gap:3px;padding:8px;font-size:11px}.frz-list small{grid-column:span 2}.frz-list b{text-align:right}
+@media(max-width:530px){.frz-days button{padding:8px 5px;font-size:11px}.frz small{font-size:10px}.frz-controls span{display:none}}
+
+.frz-outcome{margin:16px 0;padding:14px;border:1px solid #3d5949;border-radius:8px;background:#101f19;font-size:13px}
+.frz-outcome h3{font-size:14px;font-weight:600;color:#e1ece5}
+.frz-outcome summary,.frz-outcome a{cursor:pointer;color:#c0e198;text-decoration:underline;text-underline-offset:3px}
+.frz-scores{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.frz-scores b{display:block;font-variant-numeric:tabular-nums;font-size:18px;color:#d0eca6}

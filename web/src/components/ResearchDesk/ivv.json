@@ -1,0 +1,4084 @@
+{
+  "schema": "sigil.nport.v1",
+  "asOf": "2024-05-29T13:30:00Z",
+  "seriesId": "S000004310",
+  "fundName": "iShares Core S&P 500 ETF",
+  "snapshots": [
+    {
+      "accession": "0001752724-24-043113",
+      "reportDate": "2023-12-31",
+      "availableAt": "2024-02-28T14:30:00Z",
+      "sha256": "4d47d697e263ed791a2a70b632114f8d298fb2837a9e81b2f422e1290f9d5912",
+      "positions": 506,
+      "equityClasses": 503,
+      "weightPct": 99.72676008589
+    },
+    {
+      "accession": "0001752724-24-123331",
+      "reportDate": "2024-03-31",
+      "availableAt": "2024-05-29T13:30:00Z",
+      "sha256": "e4104c457615c0c24b14c1d3697976cdccf222f017ceca50933bcdbc05ee4cc7",
+      "positions": 506,
+      "equityClasses": 503,
+      "weightPct": 99.761531827775
+    }
+  ],
+  "changes": [
+    {
+      "name": "NVIDIA Corp.",
+      "ticker": null,
+      "oldPct": 3.046744256901,
+      "newPct": 5.051270495155,
+      "deltaPp": 2.004526238254,
+      "status": "retained"
+    },
+    {
+      "name": "Apple, Inc.",
+      "ticker": null,
+      "oldPct": 7.010987776379,
+      "newPct": 5.63367586916,
+      "deltaPp": -1.377311907219,
+      "status": "retained"
+    },
+    {
+      "name": "Tesla, Inc.",
+      "ticker": null,
+      "oldPct": 1.711723669348,
+      "newPct": 1.10240496901,
+      "deltaPp": -0.609318700338,
+      "status": "retained"
+    },
+    {
+      "name": "Meta Platforms, Inc.",
+      "ticker": null,
+      "oldPct": 1.9569489601,
+      "newPct": 2.417947418465,
+      "deltaPp": 0.460998458365,
+      "status": "retained"
+    },
+    {
+      "name": "Amazon.com, Inc.",
+      "ticker": null,
+      "oldPct": 3.441682863729,
+      "newPct": 3.731887172492,
+      "deltaPp": 0.290204308763,
+      "status": "retained"
+    },
+    {
+      "name": "Eli Lilly & Co.",
+      "ticker": null,
+      "oldPct": 1.157811366472,
+      "newPct": 1.404112453158,
+      "deltaPp": 0.246301086686,
+      "status": "retained"
+    },
+    {
+      "name": "UnitedHealth Group, Inc.",
+      "ticker": null,
+      "oldPct": 1.212908378724,
+      "newPct": 1.035638908378,
+      "deltaPp": -0.177269470346,
+      "status": "retained"
+    },
+    {
+      "name": "Adobe, Inc.",
+      "ticker": null,
+      "oldPct": 0.676615241719,
+      "newPct": 0.516216517843,
+      "deltaPp": -0.160398723876,
+      "status": "retained"
+    },
+    {
+      "name": "Boeing Co. (The)",
+      "ticker": null,
+      "oldPct": 0.369217570652,
+      "newPct": 0.250509203012,
+      "deltaPp": -0.11870836764,
+      "status": "retained"
+    },
+    {
+      "name": "Berkshire Hathaway, Inc.",
+      "ticker": null,
+      "oldPct": 1.61637326637,
+      "newPct": 1.73170578928,
+      "deltaPp": 0.11533252291,
+      "status": "retained"
+    },
+    {
+      "name": "Super Micro Computer, Inc.",
+      "ticker": null,
+      "oldPct": null,
+      "newPct": 0.115100873045,
+      "deltaPp": 0.115100873045,
+      "status": "added"
+    },
+    {
+      "name": "Microsoft Corp.",
+      "ticker": null,
+      "oldPct": 6.961475679202,
+      "newPct": 7.07549456122,
+      "deltaPp": 0.114018882018,
+      "status": "retained"
+    },
+    {
+      "name": "Intel Corp.",
+      "ticker": null,
+      "oldPct": 0.527696783867,
+      "newPct": 0.422681398807,
+      "deltaPp": -0.10501538506,
+      "status": "retained"
+    },
+    {
+      "name": "Broadcom, Inc.",
+      "ticker": null,
+      "oldPct": 1.220441764621,
+      "newPct": 1.320097965961,
+      "deltaPp": 0.09965620134,
+      "status": "retained"
+    },
+    {
+      "name": "Walt Disney Co. (The)",
+      "ticker": null,
+      "oldPct": 0.411514713422,
+      "newPct": 0.507997066136,
+      "deltaPp": 0.096482352714,
+      "status": "retained"
+    },
+    {
+      "name": "General Electric Co.",
+      "ticker": null,
+      "oldPct": 0.346002806471,
+      "newPct": 0.432380335834,
+      "deltaPp": 0.086377529363,
+      "status": "retained"
+    },
+    {
+      "name": "JPMorgan Chase & Co.",
+      "ticker": null,
+      "oldPct": 1.224900069559,
+      "newPct": 1.310630998849,
+      "deltaPp": 0.08573092929,
+      "status": "retained"
+    },
+    {
+      "name": "Johnson & Johnson",
+      "ticker": null,
+      "oldPct": 0.939831091837,
+      "newPct": 0.861897055779,
+      "deltaPp": -0.077934036058,
+      "status": "retained"
+    },
+    {
+      "name": "McDonald's Corp.",
+      "ticker": null,
+      "oldPct": 0.535698238706,
+      "newPct": 0.462883290284,
+      "deltaPp": -0.072814948422,
+      "status": "retained"
+    },
+    {
+      "name": "NIKE, Inc.",
+      "ticker": null,
+      "oldPct": 0.331014220868,
+      "newPct": 0.258918642849,
+      "deltaPp": -0.072095578019,
+      "status": "retained"
+    },
+    {
+      "name": "Merck & Co., Inc.",
+      "ticker": null,
+      "oldPct": 0.688123121866,
+      "newPct": 0.756788489374,
+      "deltaPp": 0.068665367508,
+      "status": "retained"
+    },
+    {
+      "name": "Advanced Micro Devices, Inc.",
+      "ticker": null,
+      "oldPct": 0.593241046861,
+      "newPct": 0.660068482372,
+      "deltaPp": 0.066827435511,
+      "status": "retained"
+    },
+    {
+      "name": "Netflix, Inc.",
+      "ticker": null,
+      "oldPct": 0.530777827939,
+      "newPct": 0.594897893744,
+      "deltaPp": 0.064120065805,
+      "status": "retained"
+    },
+    {
+      "name": "Micron Technology, Inc.",
+      "ticker": null,
+      "oldPct": 0.233408911711,
+      "newPct": 0.29454895517,
+      "deltaPp": 0.061140043459,
+      "status": "retained"
+    },
+    {
+      "name": "Accenture plc",
+      "ticker": null,
+      "oldPct": 0.548564616739,
+      "newPct": 0.49186432657,
+      "deltaPp": -0.056700290169,
+      "status": "retained"
+    },
+    {
+      "name": "Deckers Outdoor Corp.",
+      "ticker": null,
+      "oldPct": null,
+      "newPct": 0.054654743776,
+      "deltaPp": 0.054654743776,
+      "status": "added"
+    },
+    {
+      "name": "FleetCor Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.050829503041,
+      "newPct": null,
+      "deltaPp": -0.050829503041,
+      "status": "removed"
+    },
+    {
+      "name": "Cisco Systems, Inc.",
+      "ticker": null,
+      "oldPct": 0.509707416909,
+      "newPct": 0.459024279985,
+      "deltaPp": -0.050683136924,
+      "status": "retained"
+    },
+    {
+      "name": "Applied Materials, Inc.",
+      "ticker": null,
+      "oldPct": 0.337693103183,
+      "newPct": 0.388372877228,
+      "deltaPp": 0.050679774045,
+      "status": "retained"
+    },
+    {
+      "name": "Corpay, Inc.",
+      "ticker": null,
+      "oldPct": null,
+      "newPct": 0.050423129309,
+      "deltaPp": 0.050423129309,
+      "status": "added"
+    },
+    {
+      "name": "Pfizer, Inc.",
+      "ticker": null,
+      "oldPct": 0.404911220712,
+      "newPct": 0.354637581397,
+      "deltaPp": -0.050273639315,
+      "status": "retained"
+    },
+    {
+      "name": "Zoetis, Inc.",
+      "ticker": null,
+      "oldPct": 0.225709145499,
+      "newPct": 0.175825684433,
+      "deltaPp": -0.049883461066,
+      "status": "retained"
+    },
+    {
+      "name": "Comcast Corp.",
+      "ticker": null,
+      "oldPct": 0.438598248034,
+      "newPct": 0.388776525867,
+      "deltaPp": -0.049821722167,
+      "status": "retained"
+    },
+    {
+      "name": "Alphabet, Inc.",
+      "ticker": null,
+      "oldPct": 1.748407428126,
+      "newPct": 1.700257197407,
+      "deltaPp": -0.048150230719,
+      "status": "retained"
+    },
+    {
+      "name": "Exxon Mobil Corp.",
+      "ticker": null,
+      "oldPct": 0.997555732293,
+      "newPct": 1.04473488739,
+      "deltaPp": 0.047179155097,
+      "status": "retained"
+    },
+    {
+      "name": "Cooper Cos., Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.046661726601,
+      "newPct": null,
+      "deltaPp": -0.046661726601,
+      "status": "removed"
+    },
+    {
+      "name": "Caterpillar, Inc.",
+      "ticker": null,
+      "oldPct": 0.375692043542,
+      "newPct": 0.422210461497,
+      "deltaPp": 0.046518417955,
+      "status": "retained"
+    },
+    {
+      "name": "AbbVie, Inc.",
+      "ticker": null,
+      "oldPct": 0.681512994659,
+      "newPct": 0.727673987005,
+      "deltaPp": 0.046160992346,
+      "status": "retained"
+    },
+    {
+      "name": "S&P Global, Inc.",
+      "ticker": null,
+      "oldPct": 0.355534177536,
+      "newPct": 0.309378674201,
+      "deltaPp": -0.046155503335,
+      "status": "retained"
+    },
+    {
+      "name": "Alphabet, Inc.",
+      "ticker": null,
+      "oldPct": 2.059131083388,
+      "newPct": 2.013084514246,
+      "deltaPp": -0.046046569142,
+      "status": "retained"
+    },
+    {
+      "name": "Cooper Cos., Inc. (The)",
+      "ticker": null,
+      "oldPct": null,
+      "newPct": 0.045634802548,
+      "deltaPp": 0.045634802548,
+      "status": "added"
+    },
+    {
+      "name": "Lululemon Athletica, Inc.",
+      "ticker": null,
+      "oldPct": 0.146621070719,
+      "newPct": 0.101515915007,
+      "deltaPp": -0.045105155712,
+      "status": "retained"
+    },
+    {
+      "name": "Gilead Sciences, Inc.",
+      "ticker": null,
+      "oldPct": 0.251431808498,
+      "newPct": 0.206576263876,
+      "deltaPp": -0.044855544622,
+      "status": "retained"
+    },
+    {
+      "name": "Humana, Inc.",
+      "ticker": null,
+      "oldPct": 0.140375195632,
+      "newPct": 0.095924255547,
+      "deltaPp": -0.044450940085,
+      "status": "retained"
+    },
+    {
+      "name": "Eaton Corp. plc",
+      "ticker": null,
+      "oldPct": 0.239504998086,
+      "newPct": 0.282596838592,
+      "deltaPp": 0.043091840506,
+      "status": "retained"
+    },
+    {
+      "name": "Uber Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.315591175319,
+      "newPct": 0.358590975342,
+      "deltaPp": 0.042999800023,
+      "status": "retained"
+    },
+    {
+      "name": "American Tower Corp.",
+      "ticker": null,
+      "oldPct": 0.250662869141,
+      "newPct": 0.208486994228,
+      "deltaPp": -0.042175874913,
+      "status": "retained"
+    },
+    {
+      "name": "Philip Morris International, Inc.",
+      "ticker": null,
+      "oldPct": 0.363788364921,
+      "newPct": 0.321927107526,
+      "deltaPp": -0.041861257395,
+      "status": "retained"
+    },
+    {
+      "name": "Progressive Corp. (The)",
+      "ticker": null,
+      "oldPct": 0.232113016095,
+      "newPct": 0.273971993527,
+      "deltaPp": 0.041858977432,
+      "status": "retained"
+    },
+    {
+      "name": "Constellation Energy Corp.",
+      "ticker": null,
+      "oldPct": 0.09299121491,
+      "newPct": 0.133619607283,
+      "deltaPp": 0.040628392373,
+      "status": "retained"
+    },
+    {
+      "name": "United Parcel Service, Inc.",
+      "ticker": null,
+      "oldPct": 0.283252445844,
+      "newPct": 0.24331150851,
+      "deltaPp": -0.039940937334,
+      "status": "retained"
+    },
+    {
+      "name": "Amgen, Inc.",
+      "ticker": null,
+      "oldPct": 0.383935622662,
+      "newPct": 0.344264711235,
+      "deltaPp": -0.039670911427,
+      "status": "retained"
+    },
+    {
+      "name": "Starbucks Corp.",
+      "ticker": null,
+      "oldPct": 0.273243568249,
+      "newPct": 0.234192039522,
+      "deltaPp": -0.039051528727,
+      "status": "retained"
+    },
+    {
+      "name": "Honeywell International, Inc.",
+      "ticker": null,
+      "oldPct": 0.344363842336,
+      "newPct": 0.306244616794,
+      "deltaPp": -0.038119225542,
+      "status": "retained"
+    },
+    {
+      "name": "PepsiCo, Inc.",
+      "ticker": null,
+      "oldPct": 0.581619141519,
+      "newPct": 0.544417343716,
+      "deltaPp": -0.037201797803,
+      "status": "retained"
+    },
+    {
+      "name": "Oracle Corp.",
+      "ticker": null,
+      "oldPct": 0.417248340423,
+      "newPct": 0.453276347252,
+      "deltaPp": 0.036028006829,
+      "status": "retained"
+    },
+    {
+      "name": "Visa, Inc.",
+      "ticker": null,
+      "oldPct": 1.033702726459,
+      "newPct": 0.999032964291,
+      "deltaPp": -0.034669762168,
+      "status": "retained"
+    },
+    {
+      "name": "Prologis, Inc.",
+      "ticker": null,
+      "oldPct": 0.306779343274,
+      "newPct": 0.2723233646,
+      "deltaPp": -0.034455978674,
+      "status": "retained"
+    },
+    {
+      "name": "Union Pacific Corp.",
+      "ticker": null,
+      "oldPct": 0.372937772093,
+      "newPct": 0.339417047927,
+      "deltaPp": -0.033520724166,
+      "status": "retained"
+    },
+    {
+      "name": "Chevron Corp.",
+      "ticker": null,
+      "oldPct": 0.652270926947,
+      "newPct": 0.619241009609,
+      "deltaPp": -0.033029917338,
+      "status": "retained"
+    },
+    {
+      "name": "Charter Communications, Inc.",
+      "ticker": null,
+      "oldPct": 0.097390772023,
+      "newPct": 0.06496627389,
+      "deltaPp": -0.032424498133,
+      "status": "retained"
+    },
+    {
+      "name": "Coca-Cola Co. (The)",
+      "ticker": null,
+      "oldPct": 0.571148468473,
+      "newPct": 0.538799446448,
+      "deltaPp": -0.032349022025,
+      "status": "retained"
+    },
+    {
+      "name": "Mondelez International, Inc.",
+      "ticker": null,
+      "oldPct": 0.245436621312,
+      "newPct": 0.213331224683,
+      "deltaPp": -0.032105396629,
+      "status": "retained"
+    },
+    {
+      "name": "Lam Research Corp.",
+      "ticker": null,
+      "oldPct": 0.257087605646,
+      "newPct": 0.288291604791,
+      "deltaPp": 0.031203999145,
+      "status": "retained"
+    },
+    {
+      "name": "Air Products & Chemicals, Inc.",
+      "ticker": null,
+      "oldPct": 0.151501343788,
+      "newPct": 0.121886758369,
+      "deltaPp": -0.029614585419,
+      "status": "retained"
+    },
+    {
+      "name": "Abbott Laboratories",
+      "ticker": null,
+      "oldPct": 0.475780964156,
+      "newPct": 0.44661027363,
+      "deltaPp": -0.029170690526,
+      "status": "retained"
+    },
+    {
+      "name": "Lockheed Martin Corp.",
+      "ticker": null,
+      "oldPct": 0.24926474895,
+      "newPct": 0.221412091067,
+      "deltaPp": -0.027852657883,
+      "status": "retained"
+    },
+    {
+      "name": "Marathon Petroleum Corp.",
+      "ticker": null,
+      "oldPct": 0.140318536302,
+      "newPct": 0.16782939717,
+      "deltaPp": 0.027510860868,
+      "status": "retained"
+    },
+    {
+      "name": "Citigroup, Inc.",
+      "ticker": null,
+      "oldPct": 0.245224042966,
+      "newPct": 0.272398611,
+      "deltaPp": 0.027174568034,
+      "status": "retained"
+    },
+    {
+      "name": "Texas Instruments, Inc.",
+      "ticker": null,
+      "oldPct": 0.385613586772,
+      "newPct": 0.358523350124,
+      "deltaPp": -0.027090236648,
+      "status": "retained"
+    },
+    {
+      "name": "Wells Fargo & Co.",
+      "ticker": null,
+      "oldPct": 0.445234767866,
+      "newPct": 0.472108066625,
+      "deltaPp": 0.026873298759,
+      "status": "retained"
+    },
+    {
+      "name": "QUALCOMM, Inc.",
+      "ticker": null,
+      "oldPct": 0.400963272668,
+      "newPct": 0.427626682545,
+      "deltaPp": 0.026663409877,
+      "status": "retained"
+    },
+    {
+      "name": "Morgan Stanley",
+      "ticker": null,
+      "oldPct": 0.293541388885,
+      "newPct": 0.266992314614,
+      "deltaPp": -0.026549074271,
+      "status": "retained"
+    },
+    {
+      "name": "American Express Co.",
+      "ticker": null,
+      "oldPct": 0.268638738295,
+      "newPct": 0.294690675706,
+      "deltaPp": 0.026051937411,
+      "status": "retained"
+    },
+    {
+      "name": "Palo Alto Networks, Inc.",
+      "ticker": null,
+      "oldPct": 0.228302141826,
+      "newPct": 0.202774510071,
+      "deltaPp": -0.025527631755,
+      "status": "retained"
+    },
+    {
+      "name": "CVS Health Corp.",
+      "ticker": null,
+      "oldPct": 0.252615124127,
+      "newPct": 0.227179443366,
+      "deltaPp": -0.025435680761,
+      "status": "retained"
+    },
+    {
+      "name": "Newmont Corp.",
+      "ticker": null,
+      "oldPct": 0.118816023316,
+      "newPct": 0.093487777228,
+      "deltaPp": -0.025328246088,
+      "status": "retained"
+    },
+    {
+      "name": "Deere & Co.",
+      "ticker": null,
+      "oldPct": 0.266760292411,
+      "newPct": 0.242071751276,
+      "deltaPp": -0.024688541135,
+      "status": "retained"
+    },
+    {
+      "name": "Intuit, Inc.",
+      "ticker": null,
+      "oldPct": 0.436350638687,
+      "newPct": 0.411861078811,
+      "deltaPp": -0.024489559876,
+      "status": "retained"
+    },
+    {
+      "name": "Analog Devices, Inc.",
+      "ticker": null,
+      "oldPct": 0.246449528137,
+      "newPct": 0.221967105893,
+      "deltaPp": -0.024482422244,
+      "status": "retained"
+    },
+    {
+      "name": "Chipotle Mexican Grill, Inc.",
+      "ticker": null,
+      "oldPct": 0.156243202367,
+      "newPct": 0.180302374574,
+      "deltaPp": 0.024059172207,
+      "status": "retained"
+    },
+    {
+      "name": "International Business Machines Corp.",
+      "ticker": null,
+      "oldPct": 0.371985747127,
+      "newPct": 0.395483038683,
+      "deltaPp": 0.023497291556,
+      "status": "retained"
+    },
+    {
+      "name": "Walmart, Inc.",
+      "ticker": null,
+      "oldPct": 0.560167579723,
+      "newPct": 0.58295994156,
+      "deltaPp": 0.022792361837,
+      "status": "retained"
+    },
+    {
+      "name": "Biogen, Inc.",
+      "ticker": null,
+      "oldPct": 0.093390067433,
+      "newPct": 0.070710990689,
+      "deltaPp": -0.022679076744,
+      "status": "retained"
+    },
+    {
+      "name": "Intuitive Surgical, Inc.",
+      "ticker": null,
+      "oldPct": 0.295835352054,
+      "newPct": 0.318260896894,
+      "deltaPp": 0.02242554484,
+      "status": "retained"
+    },
+    {
+      "name": "Cigna Group (The)",
+      "ticker": null,
+      "oldPct": 0.218261166314,
+      "newPct": 0.240438945398,
+      "deltaPp": 0.022177779084,
+      "status": "retained"
+    },
+    {
+      "name": "Salesforce, Inc.",
+      "ticker": null,
+      "oldPct": 0.637726049503,
+      "newPct": 0.659851213198,
+      "deltaPp": 0.022125163695,
+      "status": "retained"
+    },
+    {
+      "name": "Booking Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.308391263312,
+      "newPct": 0.286578149437,
+      "deltaPp": -0.021813113875,
+      "status": "retained"
+    },
+    {
+      "name": "Stryker Corp.",
+      "ticker": null,
+      "oldPct": 0.252195353992,
+      "newPct": 0.27387890703,
+      "deltaPp": 0.021683553038,
+      "status": "retained"
+    },
+    {
+      "name": "Target Corp.",
+      "ticker": null,
+      "oldPct": 0.163744218434,
+      "newPct": 0.18516970783,
+      "deltaPp": 0.021425489396,
+      "status": "retained"
+    },
+    {
+      "name": "Valero Energy Corp.",
+      "ticker": null,
+      "oldPct": 0.110234780741,
+      "newPct": 0.131533929412,
+      "deltaPp": 0.021299148671,
+      "status": "retained"
+    },
+    {
+      "name": "Crown Castle, Inc.",
+      "ticker": null,
+      "oldPct": 0.12452268517,
+      "newPct": 0.103879154764,
+      "deltaPp": -0.020643530406,
+      "status": "retained"
+    },
+    {
+      "name": "Archer-Daniels-Midland Co.",
+      "ticker": null,
+      "oldPct": 0.095947892949,
+      "newPct": 0.075829355067,
+      "deltaPp": -0.020118537882,
+      "status": "retained"
+    },
+    {
+      "name": "Mastercard, Inc.",
+      "ticker": null,
+      "oldPct": 0.879717227063,
+      "newPct": 0.899238910688,
+      "deltaPp": 0.019521683625,
+      "status": "retained"
+    },
+    {
+      "name": "PACCAR, Inc.",
+      "ticker": null,
+      "oldPct": 0.127228070163,
+      "newPct": 0.146668136994,
+      "deltaPp": 0.019440066831,
+      "status": "retained"
+    },
+    {
+      "name": "Warner Bros Discovery, Inc.",
+      "ticker": null,
+      "oldPct": 0.062901383867,
+      "newPct": 0.04384702365,
+      "deltaPp": -0.019054360217,
+      "status": "retained"
+    },
+    {
+      "name": "BlackRock, Inc.",
+      "ticker": null,
+      "oldPct": 0.282742371934,
+      "newPct": 0.263837926965,
+      "deltaPp": -0.018904444969,
+      "status": "retained"
+    },
+    {
+      "name": "Fiserv, Inc.",
+      "ticker": null,
+      "oldPct": 0.198594088345,
+      "newPct": 0.21709875886,
+      "deltaPp": 0.018504670515,
+      "status": "retained"
+    },
+    {
+      "name": "ON Semiconductor Corp.",
+      "ticker": null,
+      "oldPct": 0.089610185174,
+      "newPct": 0.071133752511,
+      "deltaPp": -0.018476432663,
+      "status": "retained"
+    },
+    {
+      "name": "Xcel Energy, Inc.",
+      "ticker": null,
+      "oldPct": 0.085093666991,
+      "newPct": 0.067134250521,
+      "deltaPp": -0.01795941647,
+      "status": "retained"
+    },
+    {
+      "name": "Blackstone, Inc.",
+      "ticker": null,
+      "oldPct": 0.231701551782,
+      "newPct": 0.213886599796,
+      "deltaPp": -0.017814951986,
+      "status": "retained"
+    },
+    {
+      "name": "3M Co.",
+      "ticker": null,
+      "oldPct": 0.15038989031,
+      "newPct": 0.13268793655,
+      "deltaPp": -0.01770195376,
+      "status": "retained"
+    },
+    {
+      "name": "Arista Networks, Inc.",
+      "ticker": null,
+      "oldPct": 0.147827547014,
+      "newPct": 0.165388255271,
+      "deltaPp": 0.017560708257,
+      "status": "retained"
+    },
+    {
+      "name": "Duke Energy Corp.",
+      "ticker": null,
+      "oldPct": 0.186286797605,
+      "newPct": 0.168762998188,
+      "deltaPp": -0.017523799417,
+      "status": "retained"
+    },
+    {
+      "name": "Vertex Pharmaceuticals, Inc.",
+      "ticker": null,
+      "oldPct": 0.261150557122,
+      "newPct": 0.243789956018,
+      "deltaPp": -0.017360601104,
+      "status": "retained"
+    },
+    {
+      "name": "KLA Corp.",
+      "ticker": null,
+      "oldPct": 0.196832752821,
+      "newPct": 0.213857351622,
+      "deltaPp": 0.017024598801,
+      "status": "retained"
+    },
+    {
+      "name": "Whirlpool Corp.",
+      "ticker": null,
+      "oldPct": 0.016671540618,
+      "newPct": null,
+      "deltaPp": -0.016671540618,
+      "status": "removed"
+    },
+    {
+      "name": "Public Storage",
+      "ticker": null,
+      "oldPct": 0.120221445616,
+      "newPct": 0.103885633918,
+      "deltaPp": -0.016335811698,
+      "status": "retained"
+    },
+    {
+      "name": "Boston Scientific Corp.",
+      "ticker": null,
+      "oldPct": 0.210844792455,
+      "newPct": 0.227095321077,
+      "deltaPp": 0.016250528622,
+      "status": "retained"
+    },
+    {
+      "name": "Zions Bancorp NA",
+      "ticker": null,
+      "oldPct": 0.016188305398,
+      "newPct": null,
+      "deltaPp": -0.016188305398,
+      "status": "removed"
+    },
+    {
+      "name": "Edwards Lifesciences Corp.",
+      "ticker": null,
+      "oldPct": 0.115194436284,
+      "newPct": 0.131176383776,
+      "deltaPp": 0.015981947492,
+      "status": "retained"
+    },
+    {
+      "name": "HCA Healthcare, Inc.",
+      "ticker": null,
+      "oldPct": 0.133550455891,
+      "newPct": 0.149524889469,
+      "deltaPp": 0.015974433578,
+      "status": "retained"
+    },
+    {
+      "name": "Trane Technologies plc",
+      "ticker": null,
+      "oldPct": 0.138761709246,
+      "newPct": 0.15459860146,
+      "deltaPp": 0.015836892214,
+      "status": "retained"
+    },
+    {
+      "name": "TransDigm Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.139391282227,
+      "newPct": 0.154990806654,
+      "deltaPp": 0.015599524427,
+      "status": "retained"
+    },
+    {
+      "name": "SBA Communications Corp.",
+      "ticker": null,
+      "oldPct": 0.068168979699,
+      "newPct": 0.052909908555,
+      "deltaPp": -0.015259071144,
+      "status": "retained"
+    },
+    {
+      "name": "Airbnb, Inc.",
+      "ticker": null,
+      "oldPct": 0.147415089327,
+      "newPct": 0.162614252359,
+      "deltaPp": 0.015199163032,
+      "status": "retained"
+    },
+    {
+      "name": "PG&E Corp.",
+      "ticker": null,
+      "oldPct": 0.09581438375,
+      "newPct": 0.080931514864,
+      "deltaPp": -0.014882868886,
+      "status": "retained"
+    },
+    {
+      "name": "Sempra",
+      "ticker": null,
+      "oldPct": 0.117141862869,
+      "newPct": 0.102316420064,
+      "deltaPp": -0.014825442805,
+      "status": "retained"
+    },
+    {
+      "name": "Becton Dickinson & Co.",
+      "ticker": null,
+      "oldPct": 0.176179911967,
+      "newPct": 0.161803284066,
+      "deltaPp": -0.014376627901,
+      "status": "retained"
+    },
+    {
+      "name": "Parker-Hannifin Corp.",
+      "ticker": null,
+      "oldPct": 0.147407484678,
+      "newPct": 0.161504307296,
+      "deltaPp": 0.014096822618,
+      "status": "retained"
+    },
+    {
+      "name": "Extra Space Storage, Inc.",
+      "ticker": null,
+      "oldPct": 0.084383108388,
+      "newPct": 0.070298532397,
+      "deltaPp": -0.014084575991,
+      "status": "retained"
+    },
+    {
+      "name": "AT&T, Inc.",
+      "ticker": null,
+      "oldPct": 0.298844254317,
+      "newPct": 0.284820238404,
+      "deltaPp": -0.014024015913,
+      "status": "retained"
+    },
+    {
+      "name": "NextEra Energy, Inc.",
+      "ticker": null,
+      "oldPct": 0.31041160611,
+      "newPct": 0.296777219496,
+      "deltaPp": -0.013634386614,
+      "status": "retained"
+    },
+    {
+      "name": "Linde plc",
+      "ticker": null,
+      "oldPct": 0.496032841528,
+      "newPct": 0.509598126668,
+      "deltaPp": 0.01356528514,
+      "status": "retained"
+    },
+    {
+      "name": "Illinois Tool Works, Inc.",
+      "ticker": null,
+      "oldPct": 0.178651820125,
+      "newPct": 0.165140604731,
+      "deltaPp": -0.013511215394,
+      "status": "retained"
+    },
+    {
+      "name": "Bank of America Corp.",
+      "ticker": null,
+      "oldPct": 0.577415061338,
+      "newPct": 0.590908723532,
+      "deltaPp": 0.013493662194,
+      "status": "retained"
+    },
+    {
+      "name": "CME Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.188839476807,
+      "newPct": 0.175406590397,
+      "deltaPp": -0.01343288641,
+      "status": "retained"
+    },
+    {
+      "name": "Southern Co. (The)",
+      "ticker": null,
+      "oldPct": 0.190481147157,
+      "newPct": 0.177084248225,
+      "deltaPp": -0.013396898932,
+      "status": "retained"
+    },
+    {
+      "name": "IDEXX Laboratories, Inc.",
+      "ticker": null,
+      "oldPct": 0.114856522136,
+      "newPct": 0.101464673212,
+      "deltaPp": -0.013391848924,
+      "status": "retained"
+    },
+    {
+      "name": "Waste Management, Inc.",
+      "ticker": null,
+      "oldPct": 0.163512390627,
+      "newPct": 0.176818371608,
+      "deltaPp": 0.013305980981,
+      "status": "retained"
+    },
+    {
+      "name": "Rockwell Automation, Inc.",
+      "ticker": null,
+      "oldPct": 0.088675537427,
+      "newPct": 0.075553190165,
+      "deltaPp": -0.013122347262,
+      "status": "retained"
+    },
+    {
+      "name": "Moody's Corp.",
+      "ticker": null,
+      "oldPct": 0.153124519359,
+      "newPct": 0.140013156844,
+      "deltaPp": -0.013111362515,
+      "status": "retained"
+    },
+    {
+      "name": "Phillips 66",
+      "ticker": null,
+      "oldPct": 0.14591022023,
+      "newPct": 0.15896871239,
+      "deltaPp": 0.01305849216,
+      "status": "retained"
+    },
+    {
+      "name": "Equinix, Inc.",
+      "ticker": null,
+      "oldPct": 0.188357212441,
+      "newPct": 0.175384650797,
+      "deltaPp": -0.012972561644,
+      "status": "retained"
+    },
+    {
+      "name": "Aptiv plc",
+      "ticker": null,
+      "oldPct": 0.063211494648,
+      "newPct": 0.050302073707,
+      "deltaPp": -0.012909420941,
+      "status": "retained"
+    },
+    {
+      "name": "United Rentals, Inc.",
+      "ticker": null,
+      "oldPct": 0.096788618208,
+      "newPct": 0.109665869837,
+      "deltaPp": 0.012877251629,
+      "status": "retained"
+    },
+    {
+      "name": "Northrop Grumman Corp.",
+      "ticker": null,
+      "oldPct": 0.165267810928,
+      "newPct": 0.152795047955,
+      "deltaPp": -0.012472762973,
+      "status": "retained"
+    },
+    {
+      "name": "VICI Properties, Inc.",
+      "ticker": null,
+      "oldPct": 0.082149804321,
+      "newPct": 0.069753718476,
+      "deltaPp": -0.012396085845,
+      "status": "retained"
+    },
+    {
+      "name": "Microchip Technology, Inc.",
+      "ticker": null,
+      "oldPct": 0.121535413677,
+      "newPct": 0.109725742957,
+      "deltaPp": -0.01180967072,
+      "status": "retained"
+    },
+    {
+      "name": "Cognizant Technology Solutions Corp.",
+      "ticker": null,
+      "oldPct": 0.094331226662,
+      "newPct": 0.082604730273,
+      "deltaPp": -0.011726496389,
+      "status": "retained"
+    },
+    {
+      "name": "Lowe's Cos., Inc.",
+      "ticker": null,
+      "oldPct": 0.319912073089,
+      "newPct": 0.331566302224,
+      "deltaPp": 0.011654229135,
+      "status": "retained"
+    },
+    {
+      "name": "GE HealthCare Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.075403731976,
+      "newPct": 0.087046399338,
+      "deltaPp": 0.011642667362,
+      "status": "retained"
+    },
+    {
+      "name": "Dollar Tree, Inc.",
+      "ticker": null,
+      "oldPct": 0.073946427245,
+      "newPct": 0.06237222179,
+      "deltaPp": -0.011574205455,
+      "status": "retained"
+    },
+    {
+      "name": "Allstate Corp. (The)",
+      "ticker": null,
+      "oldPct": 0.0912492067,
+      "newPct": 0.102784411618,
+      "deltaPp": 0.011535204918,
+      "status": "retained"
+    },
+    {
+      "name": "Walgreens Boots Alliance, Inc.",
+      "ticker": null,
+      "oldPct": 0.046632823844,
+      "newPct": 0.035138411685,
+      "deltaPp": -0.011494412159,
+      "status": "retained"
+    },
+    {
+      "name": "Charles Schwab Corp. (The)",
+      "ticker": null,
+      "oldPct": 0.255036293312,
+      "newPct": 0.243666201675,
+      "deltaPp": -0.011370091637,
+      "status": "retained"
+    },
+    {
+      "name": "Keurig Dr Pepper, Inc.",
+      "ticker": null,
+      "oldPct": 0.083561054089,
+      "newPct": 0.072297129814,
+      "deltaPp": -0.011263924275,
+      "status": "retained"
+    },
+    {
+      "name": "Diamondback Energy, Inc.",
+      "ticker": null,
+      "oldPct": 0.069129992791,
+      "newPct": 0.080289593012,
+      "deltaPp": 0.011159600221,
+      "status": "retained"
+    },
+    {
+      "name": "MSCI, Inc.",
+      "ticker": null,
+      "oldPct": 0.111432772767,
+      "newPct": 0.100321602035,
+      "deltaPp": -0.011111170732,
+      "status": "retained"
+    },
+    {
+      "name": "O'Reilly Automotive, Inc.",
+      "ticker": null,
+      "oldPct": 0.139984618093,
+      "newPct": 0.150914475804,
+      "deltaPp": 0.010929857711,
+      "status": "retained"
+    },
+    {
+      "name": "Fidelity National Information Services, Inc.",
+      "ticker": null,
+      "oldPct": 0.088648309119,
+      "newPct": 0.099477331502,
+      "deltaPp": 0.010829022383,
+      "status": "retained"
+    },
+    {
+      "name": "Medtronic plc",
+      "ticker": null,
+      "oldPct": 0.273018684561,
+      "newPct": 0.262279141384,
+      "deltaPp": -0.010739543177,
+      "status": "retained"
+    },
+    {
+      "name": "Insulet Corp.",
+      "ticker": null,
+      "oldPct": 0.037753126037,
+      "newPct": 0.027096993293,
+      "deltaPp": -0.010656132744,
+      "status": "retained"
+    },
+    {
+      "name": "WW Grainger, Inc.",
+      "ticker": null,
+      "oldPct": 0.091152660688,
+      "newPct": 0.101678999606,
+      "deltaPp": 0.010526338918,
+      "status": "retained"
+    },
+    {
+      "name": "PPG Industries, Inc.",
+      "ticker": null,
+      "oldPct": 0.087833059712,
+      "newPct": 0.077326204988,
+      "deltaPp": -0.010506854724,
+      "status": "retained"
+    },
+    {
+      "name": "Travelers Cos., Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.108375656522,
+      "newPct": 0.118870488302,
+      "deltaPp": 0.01049483178,
+      "status": "retained"
+    },
+    {
+      "name": "Electronic Arts, Inc.",
+      "ticker": null,
+      "oldPct": 0.083415391335,
+      "newPct": 0.073056902293,
+      "deltaPp": -0.010358489042,
+      "status": "retained"
+    },
+    {
+      "name": "US Bancorp",
+      "ticker": null,
+      "oldPct": 0.167851689581,
+      "newPct": 0.157525563186,
+      "deltaPp": -0.010326126395,
+      "status": "retained"
+    },
+    {
+      "name": "Bristol-Myers Squibb Co.",
+      "ticker": null,
+      "oldPct": 0.260053851804,
+      "newPct": 0.249746510803,
+      "deltaPp": -0.010307341001,
+      "status": "retained"
+    },
+    {
+      "name": "T-Mobile US, Inc.",
+      "ticker": null,
+      "oldPct": 0.203221783456,
+      "newPct": 0.192922740199,
+      "deltaPp": -0.010299043257,
+      "status": "retained"
+    },
+    {
+      "name": "Ventas, Inc.",
+      "ticker": null,
+      "oldPct": 0.04995144152,
+      "newPct": 0.039655385052,
+      "deltaPp": -0.010296056468,
+      "status": "retained"
+    },
+    {
+      "name": "Kroger Co. (The)",
+      "ticker": null,
+      "oldPct": 0.075344073097,
+      "newPct": 0.085582824984,
+      "deltaPp": 0.010238751887,
+      "status": "retained"
+    },
+    {
+      "name": "ANSYS, Inc.",
+      "ticker": null,
+      "oldPct": 0.0784670892,
+      "newPct": 0.068304413222,
+      "deltaPp": -0.010162675978,
+      "status": "retained"
+    },
+    {
+      "name": "American Water Works Co., Inc.",
+      "ticker": null,
+      "oldPct": 0.064016349058,
+      "newPct": 0.053857486006,
+      "deltaPp": -0.010158863052,
+      "status": "retained"
+    },
+    {
+      "name": "Carrier Global Corp.",
+      "ticker": null,
+      "oldPct": 0.120067685114,
+      "newPct": 0.109919853794,
+      "deltaPp": -0.01014783132,
+      "status": "retained"
+    },
+    {
+      "name": "Take-Two Interactive Software, Inc.",
+      "ticker": null,
+      "oldPct": 0.063406852612,
+      "newPct": 0.053284121975,
+      "deltaPp": -0.010122730637,
+      "status": "retained"
+    },
+    {
+      "name": "AutoZone, Inc.",
+      "ticker": null,
+      "oldPct": 0.113410445763,
+      "newPct": 0.123248779073,
+      "deltaPp": 0.00983833331,
+      "status": "retained"
+    },
+    {
+      "name": "Baker Hughes Co.",
+      "ticker": null,
+      "oldPct": 0.085666560811,
+      "newPct": 0.075889361006,
+      "deltaPp": -0.009777199805,
+      "status": "retained"
+    },
+    {
+      "name": "Expedia Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.05040303163,
+      "newPct": 0.040771843394,
+      "deltaPp": -0.009631188236,
+      "status": "retained"
+    },
+    {
+      "name": "Roper Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.145091638932,
+      "newPct": 0.135622419253,
+      "deltaPp": -0.009469219679,
+      "status": "retained"
+    },
+    {
+      "name": "Hartford Financial Services Group, Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.060220212093,
+      "newPct": 0.069625105696,
+      "deltaPp": 0.009404893603,
+      "status": "retained"
+    },
+    {
+      "name": "Carnival Corp.",
+      "ticker": null,
+      "oldPct": 0.046526506182,
+      "newPct": 0.037260902716,
+      "deltaPp": -0.009265603466,
+      "status": "retained"
+    },
+    {
+      "name": "Martin Marietta Materials, Inc.",
+      "ticker": null,
+      "oldPct": 0.076820595915,
+      "newPct": 0.085898408909,
+      "deltaPp": 0.009077812994,
+      "status": "retained"
+    },
+    {
+      "name": "Ingersoll Rand, Inc.",
+      "ticker": null,
+      "oldPct": 0.077984070412,
+      "newPct": 0.086992730678,
+      "deltaPp": 0.009008660266,
+      "status": "retained"
+    },
+    {
+      "name": "Verisk Analytics, Inc.",
+      "ticker": null,
+      "oldPct": 0.086278843749,
+      "newPct": 0.077346974633,
+      "deltaPp": -0.008931869116,
+      "status": "retained"
+    },
+    {
+      "name": "Amphenol Corp.",
+      "ticker": null,
+      "oldPct": 0.147736375907,
+      "newPct": 0.156606958699,
+      "deltaPp": 0.008870582792,
+      "status": "retained"
+    },
+    {
+      "name": "MarketAxess Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.027667287373,
+      "newPct": 0.018816421587,
+      "deltaPp": -0.008850865786,
+      "status": "retained"
+    },
+    {
+      "name": "Kenvue, Inc.",
+      "ticker": null,
+      "oldPct": 0.092428078153,
+      "newPct": 0.083712479294,
+      "deltaPp": -0.008715598859,
+      "status": "retained"
+    },
+    {
+      "name": "Arch Capital Group Ltd.",
+      "ticker": null,
+      "oldPct": 0.069036124463,
+      "newPct": 0.077624319079,
+      "deltaPp": 0.008588194616,
+      "status": "retained"
+    },
+    {
+      "name": "Keysight Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.070375892506,
+      "newPct": 0.0618232527,
+      "deltaPp": -0.008552639806,
+      "status": "retained"
+    },
+    {
+      "name": "Emerson Electric Co.",
+      "ticker": null,
+      "oldPct": 0.138211827511,
+      "newPct": 0.14675605918,
+      "deltaPp": 0.008544231669,
+      "status": "retained"
+    },
+    {
+      "name": "RTX Corp.",
+      "ticker": null,
+      "oldPct": 0.301355241242,
+      "newPct": 0.292890506931,
+      "deltaPp": -0.008464734311,
+      "status": "retained"
+    },
+    {
+      "name": "Targa Resources Corp.",
+      "ticker": null,
+      "oldPct": 0.048252174718,
+      "newPct": 0.056521582041,
+      "deltaPp": 0.008269407323,
+      "status": "retained"
+    },
+    {
+      "name": "Pioneer Natural Resources Co.",
+      "ticker": null,
+      "oldPct": 0.130693866625,
+      "newPct": 0.13879868776,
+      "deltaPp": 0.008104821135,
+      "status": "retained"
+    },
+    {
+      "name": "Schlumberger NV",
+      "ticker": null,
+      "oldPct": 0.185159692785,
+      "newPct": 0.177075570472,
+      "deltaPp": -0.008084122313,
+      "status": "retained"
+    },
+    {
+      "name": "PNC Financial Services Group, Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.153646138284,
+      "newPct": 0.145582166883,
+      "deltaPp": -0.008063971401,
+      "status": "retained"
+    },
+    {
+      "name": "L3Harris Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.099444946246,
+      "newPct": 0.091422886773,
+      "deltaPp": -0.008022059473,
+      "status": "retained"
+    },
+    {
+      "name": "Chubb Ltd.",
+      "ticker": null,
+      "oldPct": 0.229679226826,
+      "newPct": 0.237683133108,
+      "deltaPp": 0.008003906282,
+      "status": "retained"
+    },
+    {
+      "name": "Copart, Inc.",
+      "ticker": null,
+      "oldPct": 0.106641131446,
+      "newPct": 0.114548934387,
+      "deltaPp": 0.007907802941,
+      "status": "retained"
+    },
+    {
+      "name": "Costco Wholesale Corp.",
+      "ticker": null,
+      "oldPct": 0.727914087142,
+      "newPct": 0.735773417269,
+      "deltaPp": 0.007859330127,
+      "status": "retained"
+    },
+    {
+      "name": "Howmet Aerospace, Inc.",
+      "ticker": null,
+      "oldPct": 0.052732721789,
+      "newPct": 0.060583498427,
+      "deltaPp": 0.007850776638,
+      "status": "retained"
+    },
+    {
+      "name": "VeriSign, Inc.",
+      "ticker": null,
+      "oldPct": 0.045574437932,
+      "newPct": 0.037791128041,
+      "deltaPp": -0.007783309891,
+      "status": "retained"
+    },
+    {
+      "name": "Western Digital Corp.",
+      "ticker": null,
+      "oldPct": 0.042297530609,
+      "newPct": 0.050079138434,
+      "deltaPp": 0.007781607825,
+      "status": "retained"
+    },
+    {
+      "name": "DuPont de Nemours, Inc.",
+      "ticker": null,
+      "oldPct": 0.082408011937,
+      "newPct": 0.074636699081,
+      "deltaPp": -0.007771312856,
+      "status": "retained"
+    },
+    {
+      "name": "Enphase Energy, Inc.",
+      "ticker": null,
+      "oldPct": 0.044941008993,
+      "newPct": 0.037175996736,
+      "deltaPp": -0.007765012257,
+      "status": "retained"
+    },
+    {
+      "name": "Fastenal Co.",
+      "ticker": null,
+      "oldPct": 0.092189240367,
+      "newPct": 0.099911502179,
+      "deltaPp": 0.007722261812,
+      "status": "retained"
+    },
+    {
+      "name": "WEC Energy Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.066137124593,
+      "newPct": 0.058630806868,
+      "deltaPp": -0.007506317725,
+      "status": "retained"
+    },
+    {
+      "name": "Corteva, Inc.",
+      "ticker": null,
+      "oldPct": 0.084117260879,
+      "newPct": 0.091603122255,
+      "deltaPp": 0.007485861376,
+      "status": "retained"
+    },
+    {
+      "name": "Akamai Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.044468817742,
+      "newPct": 0.037131627967,
+      "deltaPp": -0.007337189775,
+      "status": "retained"
+    },
+    {
+      "name": "Quanta Services, Inc.",
+      "ticker": null,
+      "oldPct": 0.078083669457,
+      "newPct": 0.085414978493,
+      "deltaPp": 0.007331309036,
+      "status": "retained"
+    },
+    {
+      "name": "Consolidated Edison, Inc.",
+      "ticker": null,
+      "oldPct": 0.078221048125,
+      "newPct": 0.070959665563,
+      "deltaPp": -0.007261382562,
+      "status": "retained"
+    },
+    {
+      "name": "Welltower, Inc.",
+      "ticker": null,
+      "oldPct": 0.124307771602,
+      "newPct": 0.117046485177,
+      "deltaPp": -0.007261286425,
+      "status": "retained"
+    },
+    {
+      "name": "TE Connectivity Ltd.",
+      "ticker": null,
+      "oldPct": 0.108765078009,
+      "newPct": 0.101514036268,
+      "deltaPp": -0.007251041741,
+      "status": "retained"
+    },
+    {
+      "name": "Albemarle Corp.",
+      "ticker": null,
+      "oldPct": 0.042236815389,
+      "newPct": 0.034993631618,
+      "deltaPp": -0.007243183771,
+      "status": "retained"
+    },
+    {
+      "name": "Ecolab, Inc.",
+      "ticker": null,
+      "oldPct": 0.125382182896,
+      "newPct": 0.132622930033,
+      "deltaPp": 0.007240747137,
+      "status": "retained"
+    },
+    {
+      "name": "Danaher Corp.",
+      "ticker": null,
+      "oldPct": 0.378955585813,
+      "newPct": 0.371716058942,
+      "deltaPp": -0.007239526871,
+      "status": "retained"
+    },
+    {
+      "name": "Cadence Design Systems, Inc.",
+      "ticker": null,
+      "oldPct": 0.184583424349,
+      "newPct": 0.191679058312,
+      "deltaPp": 0.007095633963,
+      "status": "retained"
+    },
+    {
+      "name": "ServiceNow, Inc.",
+      "ticker": null,
+      "oldPct": 0.360759513112,
+      "newPct": 0.353741148412,
+      "deltaPp": -0.0070183647,
+      "status": "retained"
+    },
+    {
+      "name": "Aflac, Inc.",
+      "ticker": null,
+      "oldPct": 0.109277028609,
+      "newPct": 0.102295189097,
+      "deltaPp": -0.006981839512,
+      "status": "retained"
+    },
+    {
+      "name": "EOG Resources, Inc.",
+      "ticker": null,
+      "oldPct": 0.175688373874,
+      "newPct": 0.168729903763,
+      "deltaPp": -0.006958470111,
+      "status": "retained"
+    },
+    {
+      "name": "Vulcan Materials Co.",
+      "ticker": null,
+      "oldPct": 0.07513228783,
+      "newPct": 0.082074652515,
+      "deltaPp": 0.006942364685,
+      "status": "retained"
+    },
+    {
+      "name": "Builders FirstSource, Inc.",
+      "ticker": null,
+      "oldPct": 0.051304526491,
+      "newPct": 0.058211532934,
+      "deltaPp": 0.006907006443,
+      "status": "retained"
+    },
+    {
+      "name": "Monster Beverage Corp.",
+      "ticker": null,
+      "oldPct": 0.106001841234,
+      "newPct": 0.099115513965,
+      "deltaPp": -0.006886327269,
+      "status": "retained"
+    },
+    {
+      "name": "Edison International",
+      "ticker": null,
+      "oldPct": 0.068253433567,
+      "newPct": 0.061401363464,
+      "deltaPp": -0.006852070103,
+      "status": "retained"
+    },
+    {
+      "name": "Kraft Heinz Co. (The)",
+      "ticker": null,
+      "oldPct": 0.073435725341,
+      "newPct": 0.066585908391,
+      "deltaPp": -0.00684981695,
+      "status": "retained"
+    },
+    {
+      "name": "State Street Corp.",
+      "ticker": null,
+      "oldPct": 0.059533634631,
+      "newPct": 0.052843068829,
+      "deltaPp": -0.006690565802,
+      "status": "retained"
+    },
+    {
+      "name": "EPAM Systems, Inc.",
+      "ticker": null,
+      "oldPct": 0.042722106355,
+      "newPct": 0.03605484909,
+      "deltaPp": -0.006667257265,
+      "status": "retained"
+    },
+    {
+      "name": "AvalonBay Communities, Inc.",
+      "ticker": null,
+      "oldPct": 0.066216172252,
+      "newPct": 0.059565610603,
+      "deltaPp": -0.006650561649,
+      "status": "retained"
+    },
+    {
+      "name": "Teledyne Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.052449312941,
+      "newPct": 0.045845668608,
+      "deltaPp": -0.006603644333,
+      "status": "retained"
+    },
+    {
+      "name": "Automatic Data Processing, Inc.",
+      "ticker": null,
+      "oldPct": 0.238690064131,
+      "newPct": 0.232211931135,
+      "deltaPp": -0.006478132996,
+      "status": "retained"
+    },
+    {
+      "name": "Eversource Energy",
+      "ticker": null,
+      "oldPct": 0.053705876922,
+      "newPct": 0.047256972134,
+      "deltaPp": -0.006448904788,
+      "status": "retained"
+    },
+    {
+      "name": "Hubbell, Inc.",
+      "ticker": null,
+      "oldPct": 0.043945317785,
+      "newPct": 0.0503808741,
+      "deltaPp": 0.006435556315,
+      "status": "retained"
+    },
+    {
+      "name": "Cummins, Inc.",
+      "ticker": null,
+      "oldPct": 0.084575334749,
+      "newPct": 0.090963416259,
+      "deltaPp": 0.00638808151,
+      "status": "retained"
+    },
+    {
+      "name": "Paychex, Inc.",
+      "ticker": null,
+      "oldPct": 0.095380628081,
+      "newPct": 0.089012674009,
+      "deltaPp": -0.006367954072,
+      "status": "retained"
+    },
+    {
+      "name": "Steel Dynamics, Inc.",
+      "ticker": null,
+      "oldPct": 0.044738489229,
+      "newPct": 0.051038677823,
+      "deltaPp": 0.006300188594,
+      "status": "retained"
+    },
+    {
+      "name": "McKesson Corp.",
+      "ticker": null,
+      "oldPct": 0.15344109849,
+      "newPct": 0.159658229152,
+      "deltaPp": 0.006217130662,
+      "status": "retained"
+    },
+    {
+      "name": "Tractor Supply Co.",
+      "ticker": null,
+      "oldPct": 0.057898926874,
+      "newPct": 0.064031088833,
+      "deltaPp": 0.006132161959,
+      "status": "retained"
+    },
+    {
+      "name": "Aon plc",
+      "ticker": null,
+      "oldPct": 0.145131613567,
+      "newPct": 0.151219505741,
+      "deltaPp": 0.006087892174,
+      "status": "retained"
+    },
+    {
+      "name": "Laboratory Corp. of America Holdings",
+      "ticker": null,
+      "oldPct": 0.048051748065,
+      "newPct": 0.041989841024,
+      "deltaPp": -0.006061907041,
+      "status": "retained"
+    },
+    {
+      "name": "Expeditors International of Washington, Inc.",
+      "ticker": null,
+      "oldPct": 0.046057145742,
+      "newPct": 0.040010558967,
+      "deltaPp": -0.006046586775,
+      "status": "retained"
+    },
+    {
+      "name": "FactSet Research Systems, Inc.",
+      "ticker": null,
+      "oldPct": 0.045165257668,
+      "newPct": 0.039185447094,
+      "deltaPp": -0.005979810574,
+      "status": "retained"
+    },
+    {
+      "name": "Cencora, Inc.",
+      "ticker": null,
+      "oldPct": 0.085279647329,
+      "newPct": 0.091070437218,
+      "deltaPp": 0.005790789889,
+      "status": "retained"
+    },
+    {
+      "name": "American International Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.118468863164,
+      "newPct": 0.1242095267,
+      "deltaPp": 0.005740663536,
+      "status": "retained"
+    },
+    {
+      "name": "TJX Cos., Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.267329919181,
+      "newPct": 0.261605866031,
+      "deltaPp": -0.00572405315,
+      "status": "retained"
+    },
+    {
+      "name": "Illumina, Inc.",
+      "ticker": null,
+      "oldPct": 0.055068358804,
+      "newPct": 0.049362567235,
+      "deltaPp": -0.005705791569,
+      "status": "retained"
+    },
+    {
+      "name": "Broadridge Financial Solutions, Inc.",
+      "ticker": null,
+      "oldPct": 0.060294246931,
+      "newPct": 0.054604995008,
+      "deltaPp": -0.005689251923,
+      "status": "retained"
+    },
+    {
+      "name": "Fortinet, Inc.",
+      "ticker": null,
+      "oldPct": 0.092921108361,
+      "newPct": 0.098538844003,
+      "deltaPp": 0.005617735642,
+      "status": "retained"
+    },
+    {
+      "name": "eBay, Inc.",
+      "ticker": null,
+      "oldPct": 0.056392007364,
+      "newPct": 0.061999525983,
+      "deltaPp": 0.005607518619,
+      "status": "retained"
+    },
+    {
+      "name": "HP, Inc.",
+      "ticker": null,
+      "oldPct": 0.065181459024,
+      "newPct": 0.059642400977,
+      "deltaPp": -0.005539058047,
+      "status": "retained"
+    },
+    {
+      "name": "Etsy, Inc.",
+      "ticker": null,
+      "oldPct": 0.024172504818,
+      "newPct": 0.01864572945,
+      "deltaPp": -0.005526775368,
+      "status": "retained"
+    },
+    {
+      "name": "NRG Energy, Inc.",
+      "ticker": null,
+      "oldPct": 0.029071591271,
+      "newPct": 0.034585152912,
+      "deltaPp": 0.005513561641,
+      "status": "retained"
+    },
+    {
+      "name": "Hilton Worldwide Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.116299185407,
+      "newPct": 0.12173840739,
+      "deltaPp": 0.005439221983,
+      "status": "retained"
+    },
+    {
+      "name": "Skyworks Solutions, Inc.",
+      "ticker": null,
+      "oldPct": 0.044636591222,
+      "newPct": 0.039276870877,
+      "deltaPp": -0.005359720345,
+      "status": "retained"
+    },
+    {
+      "name": "Bio-Techne Corp.",
+      "ticker": null,
+      "oldPct": 0.030394998327,
+      "newPct": 0.025046653146,
+      "deltaPp": -0.005348345181,
+      "status": "retained"
+    },
+    {
+      "name": "CBRE Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.070670488429,
+      "newPct": 0.065448985794,
+      "deltaPp": -0.005221502635,
+      "status": "retained"
+    },
+    {
+      "name": "Quest Diagnostics, Inc.",
+      "ticker": null,
+      "oldPct": 0.038616996932,
+      "newPct": 0.033440408918,
+      "deltaPp": -0.005176588014,
+      "status": "retained"
+    },
+    {
+      "name": "Teleflex, Inc.",
+      "ticker": null,
+      "oldPct": 0.029187682714,
+      "newPct": 0.024056434933,
+      "deltaPp": -0.005131247781,
+      "status": "retained"
+    },
+    {
+      "name": "Incyte Corp.",
+      "ticker": null,
+      "oldPct": 0.02909529416,
+      "newPct": 0.023986449053,
+      "deltaPp": -0.005108845107,
+      "status": "retained"
+    },
+    {
+      "name": "EQT Corp.",
+      "ticker": null,
+      "oldPct": 0.039611822895,
+      "newPct": 0.034512090891,
+      "deltaPp": -0.005099732004,
+      "status": "retained"
+    },
+    {
+      "name": "Goldman Sachs Group, Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.313364022571,
+      "newPct": 0.308291082801,
+      "deltaPp": -0.00507293977,
+      "status": "retained"
+    },
+    {
+      "name": "Mosaic Co. (The)",
+      "ticker": null,
+      "oldPct": 0.029086086806,
+      "newPct": 0.02401359267,
+      "deltaPp": -0.005072494136,
+      "status": "retained"
+    },
+    {
+      "name": "First Solar, Inc.",
+      "ticker": null,
+      "oldPct": 0.045859768419,
+      "newPct": 0.040827411446,
+      "deltaPp": -0.005032356973,
+      "status": "retained"
+    },
+    {
+      "name": "FedEx Corp.",
+      "ticker": null,
+      "oldPct": 0.145763482339,
+      "newPct": 0.150770169793,
+      "deltaPp": 0.005006687454,
+      "status": "retained"
+    },
+    {
+      "name": "CH Robinson Worldwide, Inc.",
+      "ticker": null,
+      "oldPct": 0.025097513408,
+      "newPct": 0.020098541651,
+      "deltaPp": -0.004998971757,
+      "status": "retained"
+    },
+    {
+      "name": "Intercontinental Exchange, Inc.",
+      "ticker": null,
+      "oldPct": 0.183093597056,
+      "newPct": 0.178114677913,
+      "deltaPp": -0.004978919143,
+      "status": "retained"
+    },
+    {
+      "name": "Truist Financial Corp.",
+      "ticker": null,
+      "oldPct": 0.122646839716,
+      "newPct": 0.117669779803,
+      "deltaPp": -0.004977059913,
+      "status": "retained"
+    },
+    {
+      "name": "Brown & Brown, Inc.",
+      "ticker": null,
+      "oldPct": 0.041835441771,
+      "newPct": 0.046806411869,
+      "deltaPp": 0.004970970098,
+      "status": "retained"
+    },
+    {
+      "name": "Nasdaq, Inc.",
+      "ticker": null,
+      "oldPct": 0.049294260978,
+      "newPct": 0.054263899321,
+      "deltaPp": 0.004969638343,
+      "status": "retained"
+    },
+    {
+      "name": "Paramount Global",
+      "ticker": null,
+      "oldPct": 0.017773753466,
+      "newPct": 0.012834047499,
+      "deltaPp": -0.004939705967,
+      "status": "retained"
+    },
+    {
+      "name": "AES Corp. (The)",
+      "ticker": null,
+      "oldPct": 0.032107517327,
+      "newPct": 0.02717544271,
+      "deltaPp": -0.004932074617,
+      "status": "retained"
+    },
+    {
+      "name": "Ross Stores, Inc.",
+      "ticker": null,
+      "oldPct": 0.116722932869,
+      "newPct": 0.111822719684,
+      "deltaPp": -0.004900213185,
+      "status": "retained"
+    },
+    {
+      "name": "Regency Centers Corp.",
+      "ticker": null,
+      "oldPct": 0.027418418665,
+      "newPct": 0.022518602463,
+      "deltaPp": -0.004899816202,
+      "status": "retained"
+    },
+    {
+      "name": "Brown-Forman Corp.",
+      "ticker": null,
+      "oldPct": 0.026026237474,
+      "newPct": 0.021128006808,
+      "deltaPp": -0.004898230666,
+      "status": "retained"
+    },
+    {
+      "name": "Delta Air Lines, Inc.",
+      "ticker": null,
+      "oldPct": 0.064481387698,
+      "newPct": 0.069379123588,
+      "deltaPp": 0.00489773589,
+      "status": "retained"
+    },
+    {
+      "name": "CSX Corp.",
+      "ticker": null,
+      "oldPct": 0.17065402599,
+      "newPct": 0.165799866721,
+      "deltaPp": -0.004854159269,
+      "status": "retained"
+    },
+    {
+      "name": "Agilent Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.10132418345,
+      "newPct": 0.096502008508,
+      "deltaPp": -0.004822174942,
+      "status": "retained"
+    },
+    {
+      "name": "Dominion Energy, Inc.",
+      "ticker": null,
+      "oldPct": 0.097966256736,
+      "newPct": 0.093162861032,
+      "deltaPp": -0.004803395704,
+      "status": "retained"
+    },
+    {
+      "name": "Kinder Morgan, Inc.",
+      "ticker": null,
+      "oldPct": 0.084969257785,
+      "newPct": 0.080271551796,
+      "deltaPp": -0.004697705989,
+      "status": "retained"
+    },
+    {
+      "name": "WR Berkley Corp.",
+      "ticker": null,
+      "oldPct": 0.035884493047,
+      "newPct": 0.040572129027,
+      "deltaPp": 0.00468763598,
+      "status": "retained"
+    },
+    {
+      "name": "Republic Services, Inc.",
+      "ticker": null,
+      "oldPct": 0.084015681375,
+      "newPct": 0.088620430376,
+      "deltaPp": 0.004604749001,
+      "status": "retained"
+    },
+    {
+      "name": "Axon Enterprise, Inc.",
+      "ticker": null,
+      "oldPct": 0.045327915994,
+      "newPct": 0.049883529744,
+      "deltaPp": 0.00455561375,
+      "status": "retained"
+    },
+    {
+      "name": "Robert Half, Inc.",
+      "ticker": null,
+      "oldPct": 0.023190857962,
+      "newPct": 0.018686447652,
+      "deltaPp": -0.00450441031,
+      "status": "retained"
+    },
+    {
+      "name": "Verizon Communications, Inc.",
+      "ticker": null,
+      "oldPct": 0.394782089405,
+      "newPct": 0.399280088579,
+      "deltaPp": 0.004497999174,
+      "status": "retained"
+    },
+    {
+      "name": "General Mills, Inc.",
+      "ticker": null,
+      "oldPct": 0.094317820853,
+      "newPct": 0.089934011468,
+      "deltaPp": -0.004383809385,
+      "status": "retained"
+    },
+    {
+      "name": "Exelon Corp.",
+      "ticker": null,
+      "oldPct": 0.089013860395,
+      "newPct": 0.084647643561,
+      "deltaPp": -0.004366216834,
+      "status": "retained"
+    },
+    {
+      "name": "Colgate-Palmolive Co.",
+      "ticker": null,
+      "oldPct": 0.163480946367,
+      "newPct": 0.167812928588,
+      "deltaPp": 0.004331982221,
+      "status": "retained"
+    },
+    {
+      "name": "Mid-America Apartment Communities, Inc.",
+      "ticker": null,
+      "oldPct": 0.039074537852,
+      "newPct": 0.034751752803,
+      "deltaPp": -0.004322785049,
+      "status": "retained"
+    },
+    {
+      "name": "Revvity, Inc.",
+      "ticker": null,
+      "oldPct": 0.033595353378,
+      "newPct": 0.029321989261,
+      "deltaPp": -0.004273364117,
+      "status": "retained"
+    },
+    {
+      "name": "Align Technology, Inc.",
+      "ticker": null,
+      "oldPct": 0.048599626275,
+      "newPct": 0.052848834773,
+      "deltaPp": 0.004249208498,
+      "status": "retained"
+    },
+    {
+      "name": "Regeneron Pharmaceuticals, Inc.",
+      "ticker": null,
+      "oldPct": 0.234398780408,
+      "newPct": 0.230152304807,
+      "deltaPp": -0.004246475601,
+      "status": "retained"
+    },
+    {
+      "name": "DTE Energy Co.",
+      "ticker": null,
+      "oldPct": 0.056630098926,
+      "newPct": 0.052401532939,
+      "deltaPp": -0.004228565987,
+      "status": "retained"
+    },
+    {
+      "name": "CenterPoint Energy, Inc.",
+      "ticker": null,
+      "oldPct": 0.044918915709,
+      "newPct": 0.040703721847,
+      "deltaPp": -0.004215193862,
+      "status": "retained"
+    },
+    {
+      "name": "Lamb Weston Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.039016945993,
+      "newPct": 0.034810904566,
+      "deltaPp": -0.004206041427,
+      "status": "retained"
+    },
+    {
+      "name": "Discover Financial Services",
+      "ticker": null,
+      "oldPct": 0.070013516564,
+      "newPct": 0.074194951166,
+      "deltaPp": 0.004181434602,
+      "status": "retained"
+    },
+    {
+      "name": "Hess Corp.",
+      "ticker": null,
+      "oldPct": 0.099258380696,
+      "newPct": 0.095099395724,
+      "deltaPp": -0.004158984972,
+      "status": "retained"
+    },
+    {
+      "name": "Darden Restaurants, Inc.",
+      "ticker": null,
+      "oldPct": 0.049248268482,
+      "newPct": 0.045173964094,
+      "deltaPp": -0.004074304388,
+      "status": "retained"
+    },
+    {
+      "name": "Essex Property Trust, Inc.",
+      "ticker": null,
+      "oldPct": 0.039633942492,
+      "newPct": 0.035568533903,
+      "deltaPp": -0.004065408589,
+      "status": "retained"
+    },
+    {
+      "name": "Cintas Corp.",
+      "ticker": null,
+      "oldPct": 0.129925313725,
+      "newPct": 0.133964525248,
+      "deltaPp": 0.004039211523,
+      "status": "retained"
+    },
+    {
+      "name": "General Motors Co.",
+      "ticker": null,
+      "oldPct": 0.122527716289,
+      "newPct": 0.11849284444,
+      "deltaPp": -0.004034871849,
+      "status": "retained"
+    },
+    {
+      "name": "VF Corp.",
+      "ticker": null,
+      "oldPct": 0.015480080013,
+      "newPct": 0.011456893996,
+      "deltaPp": -0.004023186017,
+      "status": "retained"
+    },
+    {
+      "name": "ConocoPhillips",
+      "ticker": null,
+      "oldPct": 0.343294123727,
+      "newPct": 0.339381128818,
+      "deltaPp": -0.003912994909,
+      "status": "retained"
+    },
+    {
+      "name": "Weyerhaeuser Co.",
+      "ticker": null,
+      "oldPct": 0.063222763042,
+      "newPct": 0.059310061781,
+      "deltaPp": -0.003912701261,
+      "status": "retained"
+    },
+    {
+      "name": "American Electric Power Co., Inc.",
+      "ticker": null,
+      "oldPct": 0.106391475827,
+      "newPct": 0.102478901859,
+      "deltaPp": -0.003912573968,
+      "status": "retained"
+    },
+    {
+      "name": "Motorola Solutions, Inc.",
+      "ticker": null,
+      "oldPct": 0.129444308819,
+      "newPct": 0.133353868206,
+      "deltaPp": 0.003909559387,
+      "status": "retained"
+    },
+    {
+      "name": "Boston Properties, Inc.",
+      "ticker": null,
+      "oldPct": 0.025237273578,
+      "newPct": 0.021366087278,
+      "deltaPp": -0.0038711863,
+      "status": "retained"
+    },
+    {
+      "name": "Caesars Entertainment, Inc.",
+      "ticker": null,
+      "oldPct": 0.025187212407,
+      "newPct": 0.021352962547,
+      "deltaPp": -0.00383424986,
+      "status": "retained"
+    },
+    {
+      "name": "APA Corp.",
+      "ticker": null,
+      "oldPct": 0.027410217402,
+      "newPct": 0.023580211704,
+      "deltaPp": -0.003830005698,
+      "status": "retained"
+    },
+    {
+      "name": "Fortive Corp.",
+      "ticker": null,
+      "oldPct": 0.064453754263,
+      "newPct": 0.068281205406,
+      "deltaPp": 0.003827451143,
+      "status": "retained"
+    },
+    {
+      "name": "STERIS plc",
+      "ticker": null,
+      "oldPct": 0.054111342991,
+      "newPct": 0.050285532898,
+      "deltaPp": -0.003825810093,
+      "status": "retained"
+    },
+    {
+      "name": "PPL Corp.",
+      "ticker": null,
+      "oldPct": 0.049756275944,
+      "newPct": 0.045930679539,
+      "deltaPp": -0.003825596405,
+      "status": "retained"
+    },
+    {
+      "name": "Procter & Gamble Co. (The)",
+      "ticker": null,
+      "oldPct": 0.860276177759,
+      "newPct": 0.864098090835,
+      "deltaPp": 0.003821913076,
+      "status": "retained"
+    },
+    {
+      "name": "ONEOK, Inc.",
+      "ticker": null,
+      "oldPct": 0.101888945105,
+      "newPct": 0.105706959137,
+      "deltaPp": 0.003818014032,
+      "status": "retained"
+    },
+    {
+      "name": "Centene Corp.",
+      "ticker": null,
+      "oldPct": 0.098748266367,
+      "newPct": 0.094937304794,
+      "deltaPp": -0.003810961573,
+      "status": "retained"
+    },
+    {
+      "name": "Capital One Financial Corp.",
+      "ticker": null,
+      "oldPct": 0.124376813657,
+      "newPct": 0.128183032381,
+      "deltaPp": 0.003806218724,
+      "status": "retained"
+    },
+    {
+      "name": "JB Hunt Transport Services, Inc.",
+      "ticker": null,
+      "oldPct": 0.040528171447,
+      "newPct": 0.036783903378,
+      "deltaPp": -0.003744268069,
+      "status": "retained"
+    },
+    {
+      "name": "Dow, Inc.",
+      "ticker": null,
+      "oldPct": 0.095809126574,
+      "newPct": 0.09208106515,
+      "deltaPp": -0.003728061424,
+      "status": "retained"
+    },
+    {
+      "name": "Leidos Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.037076198581,
+      "newPct": 0.040800471705,
+      "deltaPp": 0.003724273124,
+      "status": "retained"
+    },
+    {
+      "name": "Ameriprise Financial, Inc.",
+      "ticker": null,
+      "oldPct": 0.095732579037,
+      "newPct": 0.09944963422,
+      "deltaPp": 0.003717055183,
+      "status": "retained"
+    },
+    {
+      "name": "Cincinnati Financial Corp.",
+      "ticker": null,
+      "oldPct": 0.04043179094,
+      "newPct": 0.04411638143,
+      "deltaPp": 0.00368459049,
+      "status": "retained"
+    },
+    {
+      "name": "Kimberly-Clark Corp.",
+      "ticker": null,
+      "oldPct": 0.102283195331,
+      "newPct": 0.09863382963,
+      "deltaPp": -0.003649365701,
+      "status": "retained"
+    },
+    {
+      "name": "Tapestry, Inc.",
+      "ticker": null,
+      "oldPct": 0.021012341729,
+      "newPct": 0.024650952937,
+      "deltaPp": 0.003638611208,
+      "status": "retained"
+    },
+    {
+      "name": "Gen Digital, Inc.",
+      "ticker": null,
+      "oldPct": 0.032047961122,
+      "newPct": 0.028416437554,
+      "deltaPp": -0.003631523568,
+      "status": "retained"
+    },
+    {
+      "name": "Hershey Co. (The)",
+      "ticker": null,
+      "oldPct": 0.069602471794,
+      "newPct": 0.06597672619,
+      "deltaPp": -0.003625745604,
+      "status": "retained"
+    },
+    {
+      "name": "Altria Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.177716882337,
+      "newPct": 0.174102335381,
+      "deltaPp": -0.003614546956,
+      "status": "retained"
+    },
+    {
+      "name": "Global Payments, Inc.",
+      "ticker": null,
+      "oldPct": 0.082373495839,
+      "newPct": 0.078772715085,
+      "deltaPp": -0.003600780754,
+      "status": "retained"
+    },
+    {
+      "name": "Paycom Software, Inc.",
+      "ticker": null,
+      "oldPct": 0.025249637691,
+      "newPct": 0.021651183234,
+      "deltaPp": -0.003598454457,
+      "status": "retained"
+    },
+    {
+      "name": "Amcor plc",
+      "ticker": null,
+      "oldPct": 0.034704736427,
+      "newPct": 0.031109730685,
+      "deltaPp": -0.003595005742,
+      "status": "retained"
+    },
+    {
+      "name": "Juniper Networks, Inc.",
+      "ticker": null,
+      "oldPct": 0.023416023722,
+      "newPct": 0.027003004275,
+      "deltaPp": 0.003586980553,
+      "status": "retained"
+    },
+    {
+      "name": "Autodesk, Inc.",
+      "ticker": null,
+      "oldPct": 0.129638733506,
+      "newPct": 0.126074999806,
+      "deltaPp": -0.0035637337,
+      "status": "retained"
+    },
+    {
+      "name": "Nucor Corp.",
+      "ticker": null,
+      "oldPct": 0.106569075349,
+      "newPct": 0.110106922296,
+      "deltaPp": 0.003537846947,
+      "status": "retained"
+    },
+    {
+      "name": "Alliant Energy Corp.",
+      "ticker": null,
+      "oldPct": 0.032608622171,
+      "newPct": 0.029109541135,
+      "deltaPp": -0.003499081036,
+      "status": "retained"
+    },
+    {
+      "name": "Gartner, Inc.",
+      "ticker": null,
+      "oldPct": 0.087567391542,
+      "newPct": 0.084073177884,
+      "deltaPp": -0.003494213658,
+      "status": "retained"
+    },
+    {
+      "name": "Stanley Black & Decker, Inc.",
+      "ticker": null,
+      "oldPct": 0.037459972486,
+      "newPct": 0.033977971928,
+      "deltaPp": -0.003482000558,
+      "status": "retained"
+    },
+    {
+      "name": "Southwest Airlines Co.",
+      "ticker": null,
+      "oldPct": 0.042880253506,
+      "newPct": 0.0394192447,
+      "deltaPp": -0.003461008806,
+      "status": "retained"
+    },
+    {
+      "name": "Alexandria Real Estate Equities, Inc.",
+      "ticker": null,
+      "oldPct": 0.049384772494,
+      "newPct": 0.045948806609,
+      "deltaPp": -0.003435965885,
+      "status": "retained"
+    },
+    {
+      "name": "Globe Life, Inc.",
+      "ticker": null,
+      "oldPct": 0.025968461035,
+      "newPct": 0.022539729083,
+      "deltaPp": -0.003428731952,
+      "status": "retained"
+    },
+    {
+      "name": "Domino's Pizza, Inc.",
+      "ticker": null,
+      "oldPct": 0.035829832129,
+      "newPct": 0.03924034599,
+      "deltaPp": 0.003410513861,
+      "status": "retained"
+    },
+    {
+      "name": "Ameren Corp.",
+      "ticker": null,
+      "oldPct": 0.047376257169,
+      "newPct": 0.044020132508,
+      "deltaPp": -0.003356124661,
+      "status": "retained"
+    },
+    {
+      "name": "Estee Lauder Cos., Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.084623213909,
+      "newPct": 0.08127429891,
+      "deltaPp": -0.003348914999,
+      "status": "retained"
+    },
+    {
+      "name": "Equity Residential",
+      "ticker": null,
+      "oldPct": 0.052637409049,
+      "newPct": 0.04929837963,
+      "deltaPp": -0.003339029419,
+      "status": "retained"
+    },
+    {
+      "name": "Kimco Realty Corp.",
+      "ticker": null,
+      "oldPct": 0.032904036313,
+      "newPct": 0.029567251524,
+      "deltaPp": -0.003336784789,
+      "status": "retained"
+    },
+    {
+      "name": "Lennar Corp.",
+      "ticker": null,
+      "oldPct": 0.092870216319,
+      "newPct": 0.096204940909,
+      "deltaPp": 0.00333472459,
+      "status": "retained"
+    },
+    {
+      "name": "Willis Towers Watson plc",
+      "ticker": null,
+      "oldPct": 0.060092134693,
+      "newPct": 0.063414173308,
+      "deltaPp": 0.003322038615,
+      "status": "retained"
+    },
+    {
+      "name": "Marsh & McLennan Cos., Inc.",
+      "ticker": null,
+      "oldPct": 0.232696168845,
+      "newPct": 0.229374335017,
+      "deltaPp": -0.003321833828,
+      "status": "retained"
+    },
+    {
+      "name": "Tyler Technologies, Inc.",
+      "ticker": null,
+      "oldPct": 0.043821952736,
+      "newPct": 0.040517583054,
+      "deltaPp": -0.003304369682,
+      "status": "retained"
+    },
+    {
+      "name": "Textron, Inc.",
+      "ticker": null,
+      "oldPct": 0.039267241017,
+      "newPct": 0.042560609933,
+      "deltaPp": 0.003293368916,
+      "status": "retained"
+    },
+    {
+      "name": "Trimble, Inc.",
+      "ticker": null,
+      "oldPct": 0.032965638313,
+      "newPct": 0.03623684905,
+      "deltaPp": 0.003271210737,
+      "status": "retained"
+    },
+    {
+      "name": "UDR, Inc.",
+      "ticker": null,
+      "oldPct": 0.028862002526,
+      "newPct": 0.025622102033,
+      "deltaPp": -0.003239900493,
+      "status": "retained"
+    },
+    {
+      "name": "Dollar General Corp.",
+      "ticker": null,
+      "oldPct": 0.074312498777,
+      "newPct": 0.077536129429,
+      "deltaPp": 0.003223630652,
+      "status": "retained"
+    },
+    {
+      "name": "J M Smucker Co. (The)",
+      "ticker": null,
+      "oldPct": 0.03340748355,
+      "newPct": 0.030236629054,
+      "deltaPp": -0.003170854496,
+      "status": "retained"
+    },
+    {
+      "name": "NVR, Inc.",
+      "ticker": null,
+      "oldPct": 0.055532598414,
+      "newPct": 0.05865986868,
+      "deltaPp": 0.003127270266,
+      "status": "retained"
+    },
+    {
+      "name": "NetApp, Inc.",
+      "ticker": null,
+      "oldPct": 0.04584745093,
+      "newPct": 0.048953699426,
+      "deltaPp": 0.003106248496,
+      "status": "retained"
+    },
+    {
+      "name": "Pool Corp.",
+      "ticker": null,
+      "oldPct": 0.038413084104,
+      "newPct": 0.035323029864,
+      "deltaPp": -0.00309005424,
+      "status": "retained"
+    },
+    {
+      "name": "Johnson Controls International plc",
+      "ticker": null,
+      "oldPct": 0.097671306646,
+      "newPct": 0.100755800528,
+      "deltaPp": 0.003084493882,
+      "status": "retained"
+    },
+    {
+      "name": "Invesco Ltd.",
+      "ticker": null,
+      "oldPct": 0.019975981402,
+      "newPct": 0.01690028804,
+      "deltaPp": -0.003075693362,
+      "status": "retained"
+    },
+    {
+      "name": "Healthpeak Properties, Inc.",
+      "ticker": null,
+      "oldPct": 0.02698029054,
+      "newPct": 0.030041234002,
+      "deltaPp": 0.003060943462,
+      "status": "retained"
+    },
+    {
+      "name": "Yum! Brands, Inc.",
+      "ticker": null,
+      "oldPct": 0.091232805306,
+      "newPct": 0.08817664486,
+      "deltaPp": -0.003056160446,
+      "status": "retained"
+    },
+    {
+      "name": "CBOE Global Markets, Inc.",
+      "ticker": null,
+      "oldPct": 0.046953115431,
+      "newPct": 0.043898278614,
+      "deltaPp": -0.003054836817,
+      "status": "retained"
+    },
+    {
+      "name": "Jacobs Solutions, Inc.",
+      "ticker": null,
+      "oldPct": 0.040712894586,
+      "newPct": 0.04372301168,
+      "deltaPp": 0.003010117094,
+      "status": "retained"
+    },
+    {
+      "name": "BorgWarner, Inc.",
+      "ticker": null,
+      "oldPct": 0.020990732123,
+      "newPct": 0.018068149829,
+      "deltaPp": -0.002922582294,
+      "status": "retained"
+    },
+    {
+      "name": "ResMed, Inc.",
+      "ticker": null,
+      "oldPct": 0.063015155524,
+      "newPct": 0.065936413147,
+      "deltaPp": 0.002921257623,
+      "status": "retained"
+    },
+    {
+      "name": "Catalent, Inc.",
+      "ticker": null,
+      "oldPct": 0.020173854124,
+      "newPct": 0.023094713973,
+      "deltaPp": 0.002920859849,
+      "status": "retained"
+    },
+    {
+      "name": "NXP Semiconductors NV",
+      "ticker": null,
+      "oldPct": 0.147457821782,
+      "newPct": 0.144537664813,
+      "deltaPp": -0.002920156969,
+      "status": "retained"
+    },
+    {
+      "name": "Ball Corp.",
+      "ticker": null,
+      "oldPct": 0.045170705545,
+      "newPct": 0.048072829674,
+      "deltaPp": 0.002902124129,
+      "status": "retained"
+    },
+    {
+      "name": "DR Horton, Inc.",
+      "ticker": null,
+      "oldPct": 0.114080334621,
+      "newPct": 0.111226140202,
+      "deltaPp": -0.002854194419,
+      "status": "retained"
+    },
+    {
+      "name": "Interpublic Group of Cos., Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.031139845331,
+      "newPct": 0.028285866771,
+      "deltaPp": -0.00285397856,
+      "status": "retained"
+    },
+    {
+      "name": "Norfolk Southern Corp.",
+      "ticker": null,
+      "oldPct": 0.1331317557,
+      "newPct": 0.130288013746,
+      "deltaPp": -0.002843741954,
+      "status": "retained"
+    },
+    {
+      "name": "Dentsply Sirona, Inc.",
+      "ticker": null,
+      "oldPct": 0.018781401598,
+      "newPct": 0.015937780181,
+      "deltaPp": -0.002843621417,
+      "status": "retained"
+    },
+    {
+      "name": "Bunge Global SA",
+      "ticker": null,
+      "oldPct": 0.036527824452,
+      "newPct": 0.033706387019,
+      "deltaPp": -0.002821437433,
+      "status": "retained"
+    },
+    {
+      "name": "Digital Realty Trust, Inc.",
+      "ticker": null,
+      "oldPct": 0.101520244045,
+      "newPct": 0.098728436213,
+      "deltaPp": -0.002791807832,
+      "status": "retained"
+    },
+    {
+      "name": "DaVita, Inc.",
+      "ticker": null,
+      "oldPct": 0.014055684653,
+      "newPct": 0.016811683431,
+      "deltaPp": 0.002755998778,
+      "status": "retained"
+    },
+    {
+      "name": "Entergy Corp.",
+      "ticker": null,
+      "oldPct": 0.053304801754,
+      "newPct": 0.050583755216,
+      "deltaPp": -0.002721046538,
+      "status": "retained"
+    },
+    {
+      "name": "Dayforce, Inc.",
+      "ticker": null,
+      "oldPct": 0.026079631284,
+      "newPct": 0.023397077656,
+      "deltaPp": -0.002682553628,
+      "status": "retained"
+    },
+    {
+      "name": "Prudential Financial, Inc.",
+      "ticker": null,
+      "oldPct": 0.093260129979,
+      "newPct": 0.095924600672,
+      "deltaPp": 0.002664470693,
+      "status": "retained"
+    },
+    {
+      "name": "Camden Property Trust",
+      "ticker": null,
+      "oldPct": 0.026400038902,
+      "newPct": 0.023784065684,
+      "deltaPp": -0.002615973218,
+      "status": "retained"
+    },
+    {
+      "name": "Ulta Beauty, Inc.",
+      "ticker": null,
+      "oldPct": 0.060065814701,
+      "newPct": 0.057476441078,
+      "deltaPp": -0.002589373623,
+      "status": "retained"
+    },
+    {
+      "name": "Snap-on, Inc.",
+      "ticker": null,
+      "oldPct": 0.037958293454,
+      "newPct": 0.035372898472,
+      "deltaPp": -0.002585394982,
+      "status": "retained"
+    },
+    {
+      "name": "Thermo Fisher Scientific, Inc.",
+      "ticker": null,
+      "oldPct": 0.510847297449,
+      "newPct": 0.508261990221,
+      "deltaPp": -0.002585307228,
+      "status": "retained"
+    },
+    {
+      "name": "Garmin Ltd.",
+      "ticker": null,
+      "oldPct": 0.049006958137,
+      "newPct": 0.051572572652,
+      "deltaPp": 0.002565614515,
+      "status": "retained"
+    },
+    {
+      "name": "Kellanova",
+      "ticker": null,
+      "oldPct": 0.036730580513,
+      "newPct": 0.034198534221,
+      "deltaPp": -0.002532046292,
+      "status": "retained"
+    },
+    {
+      "name": "Invitation Homes, Inc.",
+      "ticker": null,
+      "oldPct": 0.048873833177,
+      "newPct": 0.046361323326,
+      "deltaPp": -0.002512509851,
+      "status": "retained"
+    },
+    {
+      "name": "Dover Corp.",
+      "ticker": null,
+      "oldPct": 0.053590525631,
+      "newPct": 0.056098275947,
+      "deltaPp": 0.002507750316,
+      "status": "retained"
+    },
+    {
+      "name": "Raymond James Financial, Inc.",
+      "ticker": null,
+      "oldPct": 0.05219462292,
+      "newPct": 0.054680563708,
+      "deltaPp": 0.002485940788,
+      "status": "retained"
+    },
+    {
+      "name": "PulteGroup, Inc.",
+      "ticker": null,
+      "oldPct": 0.055428095872,
+      "newPct": 0.057903499401,
+      "deltaPp": 0.002475403529,
+      "status": "retained"
+    },
+    {
+      "name": "Westinghouse Air Brake Technologies Corp.",
+      "ticker": null,
+      "oldPct": 0.056637833899,
+      "newPct": 0.059078722673,
+      "deltaPp": 0.002440888774,
+      "status": "retained"
+    },
+    {
+      "name": "Henry Schein, Inc.",
+      "ticker": null,
+      "oldPct": 0.024629448659,
+      "newPct": 0.022206744044,
+      "deltaPp": -0.002422704615,
+      "status": "retained"
+    },
+    {
+      "name": "Waters Corp.",
+      "ticker": null,
+      "oldPct": 0.048480844326,
+      "newPct": 0.046059320232,
+      "deltaPp": -0.002421524094,
+      "status": "retained"
+    },
+    {
+      "name": "PayPal Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.164914982899,
+      "newPct": 0.162498826761,
+      "deltaPp": -0.002416156138,
+      "status": "retained"
+    },
+    {
+      "name": "Match Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.024713798468,
+      "newPct": 0.022343852126,
+      "deltaPp": -0.002369946342,
+      "status": "retained"
+    },
+    {
+      "name": "Marathon Oil Corp.",
+      "ticker": null,
+      "oldPct": 0.035219511587,
+      "newPct": 0.03753835709,
+      "deltaPp": 0.002318845503,
+      "status": "retained"
+    },
+    {
+      "name": "Ralph Lauren Corp.",
+      "ticker": null,
+      "oldPct": 0.01428436392,
+      "newPct": 0.016587506799,
+      "deltaPp": 0.002303142879,
+      "status": "retained"
+    },
+    {
+      "name": "Marriott International, Inc.",
+      "ticker": null,
+      "oldPct": 0.138583211529,
+      "newPct": 0.14088622227,
+      "deltaPp": 0.002303010741,
+      "status": "retained"
+    },
+    {
+      "name": "Teradyne, Inc.",
+      "ticker": null,
+      "oldPct": 0.0413255032,
+      "newPct": 0.039041236356,
+      "deltaPp": -0.002284266844,
+      "status": "retained"
+    },
+    {
+      "name": "Atmos Energy Corp.",
+      "ticker": null,
+      "oldPct": 0.042864866224,
+      "newPct": 0.040585363252,
+      "deltaPp": -0.002279502972,
+      "status": "retained"
+    },
+    {
+      "name": "Synopsys, Inc.",
+      "ticker": null,
+      "oldPct": 0.195028936597,
+      "newPct": 0.197299521574,
+      "deltaPp": 0.002270584977,
+      "status": "retained"
+    },
+    {
+      "name": "WestRock Co.",
+      "ticker": null,
+      "oldPct": 0.026514727881,
+      "newPct": 0.028760622461,
+      "deltaPp": 0.00224589458,
+      "status": "retained"
+    },
+    {
+      "name": "Generac Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.01978396804,
+      "newPct": 0.017538495839,
+      "deltaPp": -0.002245472201,
+      "status": "retained"
+    },
+    {
+      "name": "Northern Trust Corp.",
+      "ticker": null,
+      "oldPct": 0.043513288992,
+      "newPct": 0.041282051694,
+      "deltaPp": -0.002231237298,
+      "status": "retained"
+    },
+    {
+      "name": "Qorvo, Inc.",
+      "ticker": null,
+      "oldPct": 0.027306675367,
+      "newPct": 0.0250862826,
+      "deltaPp": -0.002220392767,
+      "status": "retained"
+    },
+    {
+      "name": "Best Buy Co., Inc.",
+      "ticker": null,
+      "oldPct": 0.037766206044,
+      "newPct": 0.035590965176,
+      "deltaPp": -0.002175240868,
+      "status": "retained"
+    },
+    {
+      "name": "Hologic, Inc.",
+      "ticker": null,
+      "oldPct": 0.043595822271,
+      "newPct": 0.041420938132,
+      "deltaPp": -0.002174884139,
+      "status": "retained"
+    },
+    {
+      "name": "Moderna, Inc.",
+      "ticker": null,
+      "oldPct": 0.082168133407,
+      "newPct": 0.079998390947,
+      "deltaPp": -0.00216974246,
+      "status": "retained"
+    },
+    {
+      "name": "Sherwin-Williams Co. (The)",
+      "ticker": null,
+      "oldPct": 0.182949465962,
+      "newPct": 0.185115674923,
+      "deltaPp": 0.002166208961,
+      "status": "retained"
+    },
+    {
+      "name": "Evergy, Inc.",
+      "ticker": null,
+      "oldPct": 0.029871552897,
+      "newPct": 0.027755819919,
+      "deltaPp": -0.002115732978,
+      "status": "retained"
+    },
+    {
+      "name": "Iron Mountain, Inc.",
+      "ticker": null,
+      "oldPct": 0.050900012734,
+      "newPct": 0.053010466765,
+      "deltaPp": 0.002110454031,
+      "status": "retained"
+    },
+    {
+      "name": "Hewlett Packard Enterprise Co.",
+      "ticker": null,
+      "oldPct": 0.054258693458,
+      "newPct": 0.052168026036,
+      "deltaPp": -0.002090667422,
+      "status": "retained"
+    },
+    {
+      "name": "Ford Motor Co.",
+      "ticker": null,
+      "oldPct": 0.119392011659,
+      "newPct": 0.117306146596,
+      "deltaPp": -0.002085865063,
+      "status": "retained"
+    },
+    {
+      "name": "Mohawk Industries, Inc.",
+      "ticker": null,
+      "oldPct": 0.013620833039,
+      "newPct": 0.015685555704,
+      "deltaPp": 0.002064722665,
+      "status": "retained"
+    },
+    {
+      "name": "Conagra Brands, Inc.",
+      "ticker": null,
+      "oldPct": 0.034120254857,
+      "newPct": 0.032068771977,
+      "deltaPp": -0.00205148288,
+      "status": "retained"
+    },
+    {
+      "name": "Las Vegas Sands Corp.",
+      "ticker": null,
+      "oldPct": 0.045245304772,
+      "newPct": 0.043211730003,
+      "deltaPp": -0.002033574769,
+      "status": "retained"
+    },
+    {
+      "name": "Universal Health Services, Inc.",
+      "ticker": null,
+      "oldPct": 0.023159102827,
+      "newPct": 0.025187904025,
+      "deltaPp": 0.002028801198,
+      "status": "retained"
+    },
+    {
+      "name": "Pentair plc",
+      "ticker": null,
+      "oldPct": 0.029934588869,
+      "newPct": 0.031961413398,
+      "deltaPp": 0.002026824529,
+      "status": "retained"
+    },
+    {
+      "name": "FirstEnergy Corp.",
+      "ticker": null,
+      "oldPct": 0.04715747231,
+      "newPct": 0.045139765778,
+      "deltaPp": -0.002017706532,
+      "status": "retained"
+    },
+    {
+      "name": "CMS Energy Corp.",
+      "ticker": null,
+      "oldPct": 0.042198118302,
+      "newPct": 0.040210211543,
+      "deltaPp": -0.001987906759,
+      "status": "retained"
+    },
+    {
+      "name": "M&T Bank Corp.",
+      "ticker": null,
+      "oldPct": 0.05667188004,
+      "newPct": 0.054694713363,
+      "deltaPp": -0.001977166677,
+      "status": "retained"
+    },
+    {
+      "name": "Jabil, Inc.",
+      "ticker": null,
+      "oldPct": 0.04059992549,
+      "newPct": 0.038669966585,
+      "deltaPp": -0.001929958905,
+      "status": "retained"
+    },
+    {
+      "name": "Nordson Corp.",
+      "ticker": null,
+      "oldPct": 0.03563128472,
+      "newPct": 0.033707302605,
+      "deltaPp": -0.001923982115,
+      "status": "retained"
+    },
+    {
+      "name": "Comerica, Inc.",
+      "ticker": null,
+      "oldPct": 0.018329293149,
+      "newPct": 0.016433998374,
+      "deltaPp": -0.001895294775,
+      "status": "retained"
+    },
+    {
+      "name": "Federal Realty Investment Trust",
+      "ticker": null,
+      "oldPct": 0.018860318189,
+      "newPct": 0.016965390849,
+      "deltaPp": -0.00189492734,
+      "status": "retained"
+    },
+    {
+      "name": "Xylem, Inc.",
+      "ticker": null,
+      "oldPct": 0.068666790099,
+      "newPct": 0.070525924859,
+      "deltaPp": 0.00185913476,
+      "status": "retained"
+    },
+    {
+      "name": "CF Industries Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.037837614497,
+      "newPct": 0.035984835175,
+      "deltaPp": -0.001852779322,
+      "status": "retained"
+    },
+    {
+      "name": "Packaging Corp. of America",
+      "ticker": null,
+      "oldPct": 0.036362058416,
+      "newPct": 0.038209761494,
+      "deltaPp": 0.001847703078,
+      "status": "retained"
+    },
+    {
+      "name": "United Airlines Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.03370719736,
+      "newPct": 0.03554530315,
+      "deltaPp": 0.00183810579,
+      "status": "retained"
+    },
+    {
+      "name": "T. Rowe Price Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.059945075219,
+      "newPct": 0.061780202689,
+      "deltaPp": 0.00183512747,
+      "status": "retained"
+    },
+    {
+      "name": "Franklin Resources, Inc.",
+      "ticker": null,
+      "oldPct": 0.020920005526,
+      "newPct": 0.01909664393,
+      "deltaPp": -0.001823361596,
+      "status": "retained"
+    },
+    {
+      "name": "Royal Caribbean Cruises Ltd.",
+      "ticker": null,
+      "oldPct": 0.07603154758,
+      "newPct": 0.074216626911,
+      "deltaPp": -0.001814920669,
+      "status": "retained"
+    },
+    {
+      "name": "International Flavors & Fragrances, Inc.",
+      "ticker": null,
+      "oldPct": 0.051487780598,
+      "newPct": 0.04968418058,
+      "deltaPp": -0.001803600018,
+      "status": "retained"
+    },
+    {
+      "name": "Masco Corp.",
+      "ticker": null,
+      "oldPct": 0.037450831153,
+      "newPct": 0.039236872771,
+      "deltaPp": 0.001786041618,
+      "status": "retained"
+    },
+    {
+      "name": "Arthur J Gallagher & Co.",
+      "ticker": null,
+      "oldPct": 0.120923778825,
+      "newPct": 0.122691761966,
+      "deltaPp": 0.001767983141,
+      "status": "retained"
+    },
+    {
+      "name": "Williams Cos., Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.105537310734,
+      "newPct": 0.107297471976,
+      "deltaPp": 0.001760161242,
+      "status": "retained"
+    },
+    {
+      "name": "Realty Income Corp.",
+      "ticker": null,
+      "oldPct": 0.103535480907,
+      "newPct": 0.101831878943,
+      "deltaPp": -0.001703601964,
+      "status": "retained"
+    },
+    {
+      "name": "CDW Corp.",
+      "ticker": null,
+      "oldPct": 0.075860927521,
+      "newPct": 0.077559232969,
+      "deltaPp": 0.001698305448,
+      "status": "retained"
+    },
+    {
+      "name": "Constellation Brands, Inc.",
+      "ticker": null,
+      "oldPct": 0.097320043839,
+      "newPct": 0.098950567606,
+      "deltaPp": 0.001630523767,
+      "status": "retained"
+    },
+    {
+      "name": "FMC Corp.",
+      "ticker": null,
+      "oldPct": 0.019591747316,
+      "newPct": 0.017968617888,
+      "deltaPp": -0.001623129428,
+      "status": "retained"
+    },
+    {
+      "name": "Dexcom, Inc.",
+      "ticker": null,
+      "oldPct": 0.119428313057,
+      "newPct": 0.121031176319,
+      "deltaPp": 0.001602863262,
+      "status": "retained"
+    },
+    {
+      "name": "Monolithic Power Systems, Inc.",
+      "ticker": null,
+      "oldPct": 0.075239147312,
+      "newPct": 0.073668543136,
+      "deltaPp": -0.001570604176,
+      "status": "retained"
+    },
+    {
+      "name": "Old Dominion Freight Line, Inc.",
+      "ticker": null,
+      "oldPct": 0.090322833896,
+      "newPct": 0.08881246063,
+      "deltaPp": -0.001510373266,
+      "status": "retained"
+    },
+    {
+      "name": "Molina Healthcare, Inc.",
+      "ticker": null,
+      "oldPct": 0.052483865094,
+      "newPct": 0.053952531543,
+      "deltaPp": 0.001468666449,
+      "status": "retained"
+    },
+    {
+      "name": "NiSource, Inc.",
+      "ticker": null,
+      "oldPct": 0.027330342883,
+      "newPct": 0.025881092226,
+      "deltaPp": -0.001449250657,
+      "status": "retained"
+    },
+    {
+      "name": "LyondellBasell Industries NV",
+      "ticker": null,
+      "oldPct": 0.06068219541,
+      "newPct": 0.059248889831,
+      "deltaPp": -0.001433305579,
+      "status": "retained"
+    },
+    {
+      "name": "Occidental Petroleum Corp.",
+      "ticker": null,
+      "oldPct": 0.098205207107,
+      "newPct": 0.096816932942,
+      "deltaPp": -0.001388274165,
+      "status": "retained"
+    },
+    {
+      "name": "Fair Isaac Corp.",
+      "ticker": null,
+      "oldPct": 0.071701621384,
+      "newPct": 0.070316960367,
+      "deltaPp": -0.001384661017,
+      "status": "retained"
+    },
+    {
+      "name": "F5, Inc.",
+      "ticker": null,
+      "oldPct": 0.026606678331,
+      "newPct": 0.025234064522,
+      "deltaPp": -0.001372613809,
+      "status": "retained"
+    },
+    {
+      "name": "West Pharmaceutical Services, Inc.",
+      "ticker": null,
+      "oldPct": 0.064894994891,
+      "newPct": 0.066265769067,
+      "deltaPp": 0.001370774176,
+      "status": "retained"
+    },
+    {
+      "name": "Campbell Soup Co.",
+      "ticker": null,
+      "oldPct": 0.021152600783,
+      "newPct": 0.019793246851,
+      "deltaPp": -0.001359353932,
+      "status": "retained"
+    },
+    {
+      "name": "General Dynamics Corp.",
+      "ticker": null,
+      "oldPct": 0.146513258843,
+      "newPct": 0.145155420213,
+      "deltaPp": -0.00135783863,
+      "status": "retained"
+    },
+    {
+      "name": "Fox Corp.",
+      "ticker": null,
+      "oldPct": 0.018270944813,
+      "newPct": 0.016934388767,
+      "deltaPp": -0.001336556046,
+      "status": "retained"
+    },
+    {
+      "name": "Charles River Laboratories International, Inc.",
+      "ticker": null,
+      "oldPct": 0.030190457034,
+      "newPct": 0.031464211009,
+      "deltaPp": 0.001273753975,
+      "status": "retained"
+    },
+    {
+      "name": "Equifax, Inc.",
+      "ticker": null,
+      "oldPct": 0.075888787297,
+      "newPct": 0.074643882374,
+      "deltaPp": -0.001244904923,
+      "status": "retained"
+    },
+    {
+      "name": "MGM Resorts International",
+      "ticker": null,
+      "oldPct": 0.030409300241,
+      "newPct": 0.029200974418,
+      "deltaPp": -0.001208325823,
+      "status": "retained"
+    },
+    {
+      "name": "Host Hotels & Resorts, Inc.",
+      "ticker": null,
+      "oldPct": 0.03421028147,
+      "newPct": 0.03301877948,
+      "deltaPp": -0.00119150199,
+      "status": "retained"
+    },
+    {
+      "name": "Halliburton Co.",
+      "ticker": null,
+      "oldPct": 0.080593204198,
+      "newPct": 0.079416417008,
+      "deltaPp": -0.00117678719,
+      "status": "retained"
+    },
+    {
+      "name": "Fifth Third Bancorp",
+      "ticker": null,
+      "oldPct": 0.058506027364,
+      "newPct": 0.057361552128,
+      "deltaPp": -0.001144475236,
+      "status": "retained"
+    },
+    {
+      "name": "Bath & Body Works, Inc.",
+      "ticker": null,
+      "oldPct": 0.024443497553,
+      "newPct": 0.025582136022,
+      "deltaPp": 0.001138638469,
+      "status": "retained"
+    },
+    {
+      "name": "Rollins, Inc.",
+      "ticker": null,
+      "oldPct": 0.030538237745,
+      "newPct": 0.029399896084,
+      "deltaPp": -0.001138341661,
+      "status": "retained"
+    },
+    {
+      "name": "Pinnacle West Capital Corp.",
+      "ticker": null,
+      "oldPct": 0.020287811593,
+      "newPct": 0.019199945625,
+      "deltaPp": -0.001087865968,
+      "status": "retained"
+    },
+    {
+      "name": "IQVIA Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.105542325132,
+      "newPct": 0.104469051995,
+      "deltaPp": -0.001073273137,
+      "status": "retained"
+    },
+    {
+      "name": "Norwegian Cruise Line Holdings Ltd.",
+      "ticker": null,
+      "oldPct": 0.021235866986,
+      "newPct": 0.020174748161,
+      "deltaPp": -0.001061118825,
+      "status": "retained"
+    },
+    {
+      "name": "Clorox Co. (The)",
+      "ticker": null,
+      "oldPct": 0.044046348405,
+      "newPct": 0.043009927583,
+      "deltaPp": -0.001036420822,
+      "status": "retained"
+    },
+    {
+      "name": "Jack Henry & Associates, Inc.",
+      "ticker": null,
+      "oldPct": 0.029636941867,
+      "newPct": 0.028644399551,
+      "deltaPp": -0.000992542316,
+      "status": "retained"
+    },
+    {
+      "name": "Corning, Inc.",
+      "ticker": null,
+      "oldPct": 0.058240799544,
+      "newPct": 0.057281689612,
+      "deltaPp": -0.000959109932,
+      "status": "retained"
+    },
+    {
+      "name": "Allegion plc",
+      "ticker": null,
+      "oldPct": 0.02769946377,
+      "newPct": 0.026762446388,
+      "deltaPp": -0.000937017382,
+      "status": "retained"
+    },
+    {
+      "name": "Zimmer Biomet Holdings, Inc.",
+      "ticker": null,
+      "oldPct": 0.06334565754,
+      "newPct": 0.062419606419,
+      "deltaPp": -0.000926051121,
+      "status": "retained"
+    },
+    {
+      "name": "Veralto Corp.",
+      "ticker": null,
+      "oldPct": 0.044912690659,
+      "newPct": 0.044010247001,
+      "deltaPp": -0.000902443658,
+      "status": "retained"
+    },
+    {
+      "name": "Regions Financial Corp.",
+      "ticker": null,
+      "oldPct": 0.044896609841,
+      "newPct": 0.04400136965,
+      "deltaPp": -0.000895240191,
+      "status": "retained"
+    },
+    {
+      "name": "McCormick & Co., Inc.",
+      "ticker": null,
+      "oldPct": 0.04282226584,
+      "newPct": 0.043715209723,
+      "deltaPp": 0.000892943883,
+      "status": "retained"
+    },
+    {
+      "name": "Live Nation Entertainment, Inc.",
+      "ticker": null,
+      "oldPct": 0.033075506888,
+      "newPct": 0.033960890503,
+      "deltaPp": 0.000885383615,
+      "status": "retained"
+    },
+    {
+      "name": "IDEX Corp.",
+      "ticker": null,
+      "oldPct": 0.040898457416,
+      "newPct": 0.041767982383,
+      "deltaPp": 0.000869524967,
+      "status": "retained"
+    },
+    {
+      "name": "Everest Group Ltd.",
+      "ticker": null,
+      "oldPct": 0.038231948201,
+      "newPct": 0.039053262311,
+      "deltaPp": 0.00082131411,
+      "status": "retained"
+    },
+    {
+      "name": "CarMax, Inc.",
+      "ticker": null,
+      "oldPct": 0.030325659592,
+      "newPct": 0.031135718024,
+      "deltaPp": 0.000810058432,
+      "status": "retained"
+    },
+    {
+      "name": "Home Depot, Inc. (The)",
+      "ticker": null,
+      "oldPct": 0.863275973188,
+      "newPct": 0.864084032919,
+      "deltaPp": 0.000808059731,
+      "status": "retained"
+    },
+    {
+      "name": "Genuine Parts Co.",
+      "ticker": null,
+      "oldPct": 0.04835914082,
+      "newPct": 0.049153002305,
+      "deltaPp": 0.000793861485,
+      "status": "retained"
+    },
+    {
+      "name": "Mettler-Toledo International, Inc.",
+      "ticker": null,
+      "oldPct": 0.065530661886,
+      "newPct": 0.064750765676,
+      "deltaPp": -0.00077989621,
+      "status": "retained"
+    },
+    {
+      "name": "News Corp.",
+      "ticker": null,
+      "oldPct": 0.023271578782,
+      "newPct": 0.022517354684,
+      "deltaPp": -0.000754224098,
+      "status": "retained"
+    },
+    {
+      "name": "AMETEK, Inc.",
+      "ticker": null,
+      "oldPct": 0.094787897037,
+      "newPct": 0.095534288933,
+      "deltaPp": 0.000746391896,
+      "status": "retained"
+    },
+    {
+      "name": "Omnicom Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.042654850961,
+      "newPct": 0.043362295412,
+      "deltaPp": 0.000707444451,
+      "status": "retained"
+    },
+    {
+      "name": "Bank of New York Mellon Corp. (The)",
+      "ticker": null,
+      "oldPct": 0.099707245801,
+      "newPct": 0.099028827544,
+      "deltaPp": -0.000678418257,
+      "status": "retained"
+    },
+    {
+      "name": "PTC, Inc.",
+      "ticker": null,
+      "oldPct": 0.051794962594,
+      "newPct": 0.051121527168,
+      "deltaPp": -0.000673435426,
+      "status": "retained"
+    },
+    {
+      "name": "International Paper Co.",
+      "ticker": null,
+      "oldPct": 0.031157939608,
+      "newPct": 0.030558679734,
+      "deltaPp": -0.000599259874,
+      "status": "retained"
+    },
+    {
+      "name": "Public Service Enterprise Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.075898564807,
+      "newPct": 0.075321107438,
+      "deltaPp": -0.000577457369,
+      "status": "retained"
+    },
+    {
+      "name": "Fox Corp.",
+      "ticker": null,
+      "oldPct": 0.009084392676,
+      "newPct": 0.008527551489,
+      "deltaPp": -0.000556841187,
+      "status": "retained"
+    },
+    {
+      "name": "Freeport-McMoRan, Inc.",
+      "ticker": null,
+      "oldPct": 0.152054195982,
+      "newPct": 0.152609183381,
+      "deltaPp": 0.000554987399,
+      "status": "retained"
+    },
+    {
+      "name": "Loews Corp.",
+      "ticker": null,
+      "oldPct": 0.031733558055,
+      "newPct": 0.03228187014,
+      "deltaPp": 0.000548312085,
+      "status": "retained"
+    },
+    {
+      "name": "MetLife, Inc.",
+      "ticker": null,
+      "oldPct": 0.102418591702,
+      "newPct": 0.102965155603,
+      "deltaPp": 0.000546563901,
+      "status": "retained"
+    },
+    {
+      "name": "LKQ Corp.",
+      "ticker": null,
+      "oldPct": 0.031853540909,
+      "newPct": 0.032346700907,
+      "deltaPp": 0.000493159998,
+      "status": "retained"
+    },
+    {
+      "name": "Simon Property Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.115911287924,
+      "newPct": 0.115434593542,
+      "deltaPp": -0.000476694382,
+      "status": "retained"
+    },
+    {
+      "name": "Devon Energy Corp.",
+      "ticker": null,
+      "oldPct": 0.072293791227,
+      "newPct": 0.072765018537,
+      "deltaPp": 0.00047122731,
+      "status": "retained"
+    },
+    {
+      "name": "Bio-Rad Laboratories, Inc.",
+      "ticker": null,
+      "oldPct": 0.016815510156,
+      "newPct": 0.016366141423,
+      "deltaPp": -0.000449368733,
+      "status": "retained"
+    },
+    {
+      "name": "Huntington Ingalls Industries, Inc.",
+      "ticker": null,
+      "oldPct": 0.025702692929,
+      "newPct": 0.026131779726,
+      "deltaPp": 0.000429086797,
+      "status": "retained"
+    },
+    {
+      "name": "CoStar Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.088892613979,
+      "newPct": 0.089282836688,
+      "deltaPp": 0.000390222709,
+      "status": "retained"
+    },
+    {
+      "name": "Sysco Corp.",
+      "ticker": null,
+      "oldPct": 0.091845307037,
+      "newPct": 0.091467148108,
+      "deltaPp": -0.000378158929,
+      "status": "retained"
+    },
+    {
+      "name": "American Airlines Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.022367649368,
+      "newPct": 0.022730060506,
+      "deltaPp": 0.000362411138,
+      "status": "retained"
+    },
+    {
+      "name": "AO Smith Corp.",
+      "ticker": null,
+      "oldPct": 0.025221746441,
+      "newPct": 0.024869014371,
+      "deltaPp": -0.00035273207,
+      "status": "retained"
+    },
+    {
+      "name": "Coterra Energy, Inc.",
+      "ticker": null,
+      "oldPct": 0.047813304781,
+      "newPct": 0.047465529987,
+      "deltaPp": -0.000347774794,
+      "status": "retained"
+    },
+    {
+      "name": "Synchrony Financial",
+      "ticker": null,
+      "oldPct": 0.039363049811,
+      "newPct": 0.039705091096,
+      "deltaPp": 0.000342041285,
+      "status": "retained"
+    },
+    {
+      "name": "Seagate Technology Holdings plc",
+      "ticker": null,
+      "oldPct": 0.041371473678,
+      "newPct": 0.04103547838,
+      "deltaPp": -0.000335995298,
+      "status": "retained"
+    },
+    {
+      "name": "News Corp.",
+      "ticker": null,
+      "oldPct": 0.007354143599,
+      "newPct": 0.007020572453,
+      "deltaPp": -0.000333571146,
+      "status": "retained"
+    },
+    {
+      "name": "Cardinal Health, Inc.",
+      "ticker": null,
+      "oldPct": 0.061888345757,
+      "newPct": 0.061605902423,
+      "deltaPp": -0.000282443334,
+      "status": "retained"
+    },
+    {
+      "name": "Hormel Foods Corp.",
+      "ticker": null,
+      "oldPct": 0.02316442521,
+      "newPct": 0.022888799979,
+      "deltaPp": -0.000275625231,
+      "status": "retained"
+    },
+    {
+      "name": "Baxter International, Inc.",
+      "ticker": null,
+      "oldPct": 0.048855073644,
+      "newPct": 0.04912331321,
+      "deltaPp": 0.000268239566,
+      "status": "retained"
+    },
+    {
+      "name": "Wynn Resorts Ltd.",
+      "ticker": null,
+      "oldPct": 0.021786208378,
+      "newPct": 0.022051880793,
+      "deltaPp": 0.000265672415,
+      "status": "retained"
+    },
+    {
+      "name": "Elevance Health, Inc.",
+      "ticker": null,
+      "oldPct": 0.275996560667,
+      "newPct": 0.275764462523,
+      "deltaPp": -0.000232098144,
+      "status": "retained"
+    },
+    {
+      "name": "Celanese Corp.",
+      "ticker": null,
+      "oldPct": 0.038766180819,
+      "newPct": 0.038962147211,
+      "deltaPp": 0.000195966392,
+      "status": "retained"
+    },
+    {
+      "name": "Citizens Financial Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.038484195859,
+      "newPct": 0.038296005827,
+      "deltaPp": -0.000188190032,
+      "status": "retained"
+    },
+    {
+      "name": "Huntington Bancshares, Inc.",
+      "ticker": null,
+      "oldPct": 0.045880160795,
+      "newPct": 0.045728398419,
+      "deltaPp": -0.000151762376,
+      "status": "retained"
+    },
+    {
+      "name": "Church & Dwight Co., Inc.",
+      "ticker": null,
+      "oldPct": 0.058025361351,
+      "newPct": 0.058172152956,
+      "deltaPp": 0.000146791605,
+      "status": "retained"
+    },
+    {
+      "name": "Avery Dennison Corp.",
+      "ticker": null,
+      "oldPct": 0.040554315036,
+      "newPct": 0.040693241246,
+      "deltaPp": 0.00013892621,
+      "status": "retained"
+    },
+    {
+      "name": "Tyson Foods, Inc.",
+      "ticker": null,
+      "oldPct": 0.038190331014,
+      "newPct": 0.03805883928,
+      "deltaPp": -0.000131491734,
+      "status": "retained"
+    },
+    {
+      "name": "Principal Financial Group, Inc.",
+      "ticker": null,
+      "oldPct": 0.042976326978,
+      "newPct": 0.042851885524,
+      "deltaPp": -0.000124441454,
+      "status": "retained"
+    },
+    {
+      "name": "Assurant, Inc.",
+      "ticker": null,
+      "oldPct": 0.021379310526,
+      "newPct": 0.021499376551,
+      "deltaPp": 0.000120066025,
+      "status": "retained"
+    },
+    {
+      "name": "Otis Worldwide Corp.",
+      "ticker": null,
+      "oldPct": 0.091201787046,
+      "newPct": 0.091094323501,
+      "deltaPp": -0.000107463545,
+      "status": "retained"
+    },
+    {
+      "name": "Eastman Chemical Co.",
+      "ticker": null,
+      "oldPct": 0.026520358575,
+      "newPct": 0.026609401949,
+      "deltaPp": 8.9043374e-05,
+      "status": "retained"
+    },
+    {
+      "name": "Hasbro, Inc.",
+      "ticker": null,
+      "oldPct": 0.016589720726,
+      "newPct": 0.016671276908,
+      "deltaPp": 8.1556182e-05,
+      "status": "retained"
+    },
+    {
+      "name": "Zebra Technologies Corp.",
+      "ticker": null,
+      "oldPct": 0.034983565415,
+      "newPct": 0.035055003351,
+      "deltaPp": 7.1437936e-05,
+      "status": "retained"
+    },
+    {
+      "name": "KeyCorp",
+      "ticker": null,
+      "oldPct": 0.033582511637,
+      "newPct": 0.033514343562,
+      "deltaPp": -6.8168075e-05,
+      "status": "retained"
+    },
+    {
+      "name": "Viatris, Inc.",
+      "ticker": null,
+      "oldPct": 0.032361711326,
+      "newPct": 0.032420075637,
+      "deltaPp": 5.8364311e-05,
+      "status": "retained"
+    },
+    {
+      "name": "Molson Coors Beverage Co.",
+      "ticker": null,
+      "oldPct": 0.028230843514,
+      "newPct": 0.028182390435,
+      "deltaPp": -4.8453079e-05,
+      "status": "retained"
+    }
+  ]
+}

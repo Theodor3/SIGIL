@@ -3,3 +3,10 @@ web/public/research/company-growth/** -text
 
 # Keep the hash-bound reviewed manifest byte-identical on Windows.
 web/scripts/research-checkpoint.manifest.json -text
+web/public/research/corn-planting/** -text whitespace=cr-at-eol
+web/public/research/corn-planting/raw-usda-20240513.txt -text -whitespace
+web/public/research/cotton-forecast/** -text whitespace=cr-at-eol
+web/src/components/PlantingMap/paths.json text eol=lf
+tests/shadow_fixtures/baseline_scorer_26531a3.py text eol=lf
+web/src/components/factor-charts/factor-chart.mjs text eol=lf
+start.sh text eol=lf

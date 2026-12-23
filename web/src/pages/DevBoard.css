@@ -1,0 +1,80 @@
+.dev-board {
+  --db-accent: #7ff0c4;
+  --db-line: #2b2b3d;
+  --db-muted: #a2a3ba;
+  color: #ebebf5;
+  margin: 0 auto;
+  max-width: 1400px;
+  overflow-wrap: anywhere;
+}
+.dev-board h1 { font-size: clamp(1.8rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -.04em; }
+.dev-board h2 { font-size: 1.125rem; font-weight: 650; line-height: 1.35; }
+.dev-board p { color: #c0c1d4; font-size: .9rem; }
+.dev-board span, .dev-board .db-foot { color: var(--db-muted); font-size: .79rem; }
+.dev-board .db-live { color: var(--db-accent); }
+.dev-board .db-row, .dev-board .db-source, .dev-board .db-tools, .dev-board .db-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+.dev-board .db-row { justify-content: space-between; }
+.dev-board .db-tools { margin-block: 1.25rem; }
+.dev-board :is(button, input, select, textarea, .db-import) {
+  color: inherit;
+  background: #13131f;
+  border: 1px solid var(--db-line);
+  border-radius: .5rem;
+  font-size: .875rem;
+  padding: .575rem .8rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.dev-board :is(button, select, .db-import, summary) { cursor: pointer; }
+.dev-board :is(button, .db-import, summary):hover { border-color: #65687d; color: white; }
+.dev-board :is(button, input, select, textarea, summary):focus-visible,
+.dev-board .db-import:focus-within { outline: 2px solid var(--db-accent); outline-offset: 2px; }
+.dev-board :disabled, .dev-board .db-import:has(input:disabled) { opacity: .5; cursor: default; }
+.dev-board .db-import { position: relative; overflow: hidden; }
+.dev-board .db-import input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.dev-board button.db-primary { background: var(--db-accent); color: #07261c; border-color: transparent; font-weight: 650; }
+.dev-board .db-tools input { flex: 1 1 175px; }
+.dev-board .db-tools input[type=search] { flex-grow: 3; }
+.dev-board .db-filters { margin-block: 1.25rem; }
+.dev-board .db-filters button { border-color: transparent; background: transparent; color: var(--db-muted); }
+.dev-board .db-filters b { margin-left: .25rem; color: #e1e2f0; font-variant-numeric: tabular-nums; }
+.dev-board button[aria-pressed=true] { background: #152622; color: var(--db-accent); border-color: #284b40; }
+.dev-board .db-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+.dev-board .db-panel {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--db-line);
+  border-radius: .85rem;
+  background: #12121c;
+}
+.dev-board .db-panel strong { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: #b8b8ca; }
+.dev-board [data-status=claimed] strong { color: #9ebeff; }
+.dev-board [data-status=blocked] strong { color: #ffbc7f; }
+.dev-board [data-status=blocked] { border-color: #69412c; }
+.dev-board [data-status=done] strong { color: var(--db-accent); }
+.dev-board code { font-size: .8rem; color: #b9c6ec; }
+.dev-board summary { font-size: .875rem; color: #aec0ee; }
+.dev-board details :is(p, details) { margin-top: .625rem; }
+.dev-board .db-meta { border-top: 1px solid var(--db-line); margin-top: auto; padding-top: .7rem; }
+.dev-board .db-meta button { padding: .4rem .75rem; }
+.dev-board form .db-tools { margin: 0; }
+.dev-board form > .db-primary { align-self: flex-start; }
+.dev-board [role=alert] { color: #ffa9ac; margin-block: .8rem; }
+.dev-board .db-extras { display: grid; gap: .75rem; border-top: 1px solid var(--db-line); padding-block: 1rem; margin-top: 1.25rem; }
+.dev-board .db-empty { padding: 2.5rem 1rem; text-align: center; border: 1px dashed var(--db-line); border-radius: .75rem; }
+@media (max-width: 650px) {
+  .dev-board .db-tools > *, .dev-board .db-source { flex: 1 1 100%; }
+  .dev-board .db-source { justify-content: space-between; }
+  .dev-board .db-filters { gap: .3rem; }
+  .dev-board .db-filters button { padding: .5rem; }
+  .dev-board .db-panel { padding: 1rem; }
+  .dev-board :is(input, select, textarea) { font-size: 1rem; }
+}

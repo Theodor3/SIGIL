@@ -1,0 +1,59 @@
+{
+  "dataSource": "USDA FAS Cotton: World Markets and Trade",
+  "derivedAt": "2026-12-22T23:01:29.298Z",
+  "parser": "PyMuPDF 1.26.7 sorted text; exact Table 05 rows, production column 2 and exports column 7 of eight numeric columns",
+  "geometry": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_admin_0_countries.geojson",
+    "license": "Public domain",
+    "credit": "Made with Natural Earth",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "iso3Mapped": [
+      "AUS",
+      "BRA",
+      "CMR",
+      "CIV",
+      "IND",
+      "MLI",
+      "TUR",
+      "USA"
+    ]
+  },
+  "files": [
+    {
+      "file": "cotton-december-2026.pdf",
+      "sha256": "0cf3bfa4a5c6c66a150facc723557bf641d759faefcb8ad74a4160c9f33b7249"
+    },
+    {
+      "file": "cotton-december-2026.txt",
+      "sha256": "301014fe57b76fc131e91c7190d719a842b61a9074ef00484873879c6eda9d6e"
+    },
+    {
+      "file": "cotton-november-2026.pdf",
+      "sha256": "915cdb33148682d29e09ef0da308b9e5dbea8d9114131616e5994e1131a2b6a6"
+    },
+    {
+      "file": "cotton-november-2026.txt",
+      "sha256": "d8deba30c99902c099c60f7ed63b653efc4e23c6c3ec85a515531a30375e6d23"
+    },
+    {
+      "file": "data.csv",
+      "sha256": "c65cafa4b20fbf569221f366d075c1fa96de8dd016c87659e9d3bbabda294455"
+    },
+    {
+      "file": "data.json",
+      "sha256": "e037f5d2df30df588cdb0c1e0c9c1978665d79635e4fdbb604acfde7347ffd80"
+    },
+    {
+      "file": "natural-earth-countries-5.1.1.geojson",
+      "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+    },
+    {
+      "file": "README.md",
+      "sha256": "88ff79144e5b4360bab1a2dc0bea32de0f15d3835fc237b3bc2934aed2048a2f"
+    },
+    {
+      "file": "retrieval.json",
+      "sha256": "d5888cdba6a6f1e5991a92d51c9a2f7f6ae02ef568d61c6c94be53112c126156"
+    }
+  ]
+}

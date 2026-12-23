@@ -1,0 +1,10 @@
+iso3,country,production_nov,production_dec,production_change,exports_nov,exports_dec,exports_change
+AUS,Australia,3500,3700,200,4500,4500,0
+BRA,Brazil,19000,19000,0,16000,16500,500
+CMR,Cameroon,530,400,-130,525,475,-50
+CIV,Cote d'Ivoire,610,740,130,700,775,75
+IND,India,23500,22500,-1000,1500,1500,0
+MLI,Mali,850,600,-250,900,700,-200
+TUR,Turkey,2050,2050,0,600,700,100
+USA,United States,13175,12645,-530,12300,12500,200
+WORLD,World,117479,115899,-1580,44819,45444,625

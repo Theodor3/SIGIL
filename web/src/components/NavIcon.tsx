@@ -6,6 +6,7 @@ export type NavIconName =
   | "results"
   | "portfolio"
   | "system"
+  | "board"
   | "research"
   | "overview"
   | "signals"
@@ -49,6 +50,12 @@ const paths: Record<NavIconName, ReactNode> = {
       <circle cx="12" cy="12" r="6" />
       <circle cx="12" cy="12" r="2.25" />
       <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2" />
+    </>
+  ),
+  board: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M7.5 8v5M12 8v8M16.5 8v3" />
     </>
   ),
   research: (

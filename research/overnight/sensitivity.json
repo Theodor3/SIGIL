@@ -1,0 +1,251 @@
+{
+  "archiveFiles": 184,
+  "editions": 150,
+  "excluded": 34,
+  "forecasts": 88,
+  "comparisonPairs": 439,
+  "releaseCalendar": {
+    "delayedForMemorialDay": [
+      "2017-05-30",
+      "2018-05-29",
+      "2019-05-28",
+      "2020-05-26",
+      "2021-06-01",
+      "2022-05-31",
+      "2023-05-30",
+      "2024-05-28",
+      "2025-05-27",
+      "2026-05-26"
+    ],
+    "matched": 88
+  },
+  "overall": {
+    "n": 88,
+    "mae": 3.20455,
+    "benchmarkMae": 3.82386,
+    "gain": 0.61932
+  },
+  "early": {
+    "n": 51,
+    "mae": 3.35294,
+    "benchmarkMae": 4.71569,
+    "gain": 1.36275
+  },
+  "latest": {
+    "n": 37,
+    "mae": 3,
+    "benchmarkMae": 2.59459,
+    "gain": -0.40541
+  },
+  "seasonsWon": 5,
+  "seasons": [
+    {
+      "year": 2017,
+      "n": 8,
+      "mae": 3.5,
+      "benchmarkMae": 3.0625,
+      "gain": -0.4375,
+      "omit": {
+        "n": 80,
+        "mae": 3.175,
+        "benchmarkMae": 3.9,
+        "gain": 0.725
+      },
+      "omitAndRefit": {
+        "n": 80,
+        "mae": 3.2875,
+        "benchmarkMae": 3.74375,
+        "gain": 0.45625
+      }
+    },
+    {
+      "year": 2018,
+      "n": 8,
+      "mae": 3,
+      "benchmarkMae": 3.625,
+      "gain": 0.625,
+      "omit": {
+        "n": 80,
+        "mae": 3.225,
+        "benchmarkMae": 3.84375,
+        "gain": 0.61875
+      },
+      "omitAndRefit": {
+        "n": 80,
+        "mae": 3.25625,
+        "benchmarkMae": 3.9625,
+        "gain": 0.70625
+      }
+    },
+    {
+      "year": 2019,
+      "n": 9,
+      "mae": 4.66667,
+      "benchmarkMae": 6.55556,
+      "gain": 1.88889,
+      "omit": {
+        "n": 79,
+        "mae": 3.03797,
+        "benchmarkMae": 3.51266,
+        "gain": 0.47468
+      },
+      "omitAndRefit": {
+        "n": 79,
+        "mae": 2.94937,
+        "benchmarkMae": 3.48734,
+        "gain": 0.53797
+      }
+    },
+    {
+      "year": 2020,
+      "n": 8,
+      "mae": 3.625,
+      "benchmarkMae": 4,
+      "gain": 0.375,
+      "omit": {
+        "n": 80,
+        "mae": 3.1625,
+        "benchmarkMae": 3.80625,
+        "gain": 0.64375
+      },
+      "omitAndRefit": {
+        "n": 80,
+        "mae": 3.10625,
+        "benchmarkMae": 3.575,
+        "gain": 0.46875
+      }
+    },
+    {
+      "year": 2021,
+      "n": 8,
+      "mae": 2.375,
+      "benchmarkMae": 4.125,
+      "gain": 1.75,
+      "omit": {
+        "n": 80,
+        "mae": 3.2875,
+        "benchmarkMae": 3.79375,
+        "gain": 0.50625
+      },
+      "omitAndRefit": {
+        "n": 80,
+        "mae": 3.16875,
+        "benchmarkMae": 3.50625,
+        "gain": 0.3375
+      }
+    },
+    {
+      "year": 2022,
+      "n": 10,
+      "mae": 2.9,
+      "benchmarkMae": 6.3,
+      "gain": 3.4,
+      "omit": {
+        "n": 78,
+        "mae": 3.24359,
+        "benchmarkMae": 3.50641,
+        "gain": 0.26282
+      },
+      "omitAndRefit": {
+        "n": 78,
+        "mae": 3.11538,
+        "benchmarkMae": 3.51282,
+        "gain": 0.39744
+      }
+    },
+    {
+      "year": 2023,
+      "n": 9,
+      "mae": 2.66667,
+      "benchmarkMae": 2.44444,
+      "gain": -0.22222,
+      "omit": {
+        "n": 79,
+        "mae": 3.26582,
+        "benchmarkMae": 3.98101,
+        "gain": 0.71519
+      },
+      "omitAndRefit": {
+        "n": 79,
+        "mae": 3.15823,
+        "benchmarkMae": 3.79747,
+        "gain": 0.63924
+      }
+    },
+    {
+      "year": 2024,
+      "n": 10,
+      "mae": 4,
+      "benchmarkMae": 3.7,
+      "gain": -0.3,
+      "omit": {
+        "n": 78,
+        "mae": 3.10256,
+        "benchmarkMae": 3.83974,
+        "gain": 0.73718
+      },
+      "omitAndRefit": {
+        "n": 78,
+        "mae": 3.12821,
+        "benchmarkMae": 3.9359,
+        "gain": 0.80769
+      }
+    },
+    {
+      "year": 2025,
+      "n": 9,
+      "mae": 2.66667,
+      "benchmarkMae": 2.33333,
+      "gain": -0.33333,
+      "omit": {
+        "n": 79,
+        "mae": 3.26582,
+        "benchmarkMae": 3.99367,
+        "gain": 0.72785
+      },
+      "omitAndRefit": {
+        "n": 79,
+        "mae": 3.27215,
+        "benchmarkMae": 4.05696,
+        "gain": 0.78481
+      }
+    },
+    {
+      "year": 2026,
+      "n": 9,
+      "mae": 2.55556,
+      "benchmarkMae": 1.77778,
+      "gain": -0.77778,
+      "omit": {
+        "n": 79,
+        "mae": 3.27848,
+        "benchmarkMae": 4.05696,
+        "gain": 0.77848
+      },
+      "omitAndRefit": {
+        "n": 79,
+        "mae": 3.27848,
+        "benchmarkMae": 4.05696,
+        "gain": 0.77848
+      }
+    }
+  ],
+  "slowWeeksCORN": [
+    {
+      "bp": 0,
+      "trades": 38,
+      "totalPct": -10.553
+    },
+    {
+      "bp": 10,
+      "trades": 38,
+      "totalPct": -13.9
+    },
+    {
+      "bp": 25,
+      "trades": 38,
+      "totalPct": -18.693
+    }
+  ],
+  "scope": "Errors in percentage points. Positive gain favors the model. Omit removes one scoring year. OmitAndRefit also removes that year from subsequent comparisons, retaining the original five-year horizon and three-season minimum. No prospective or intraday availability claim."
+}

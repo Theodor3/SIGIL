@@ -1,0 +1,25 @@
+{
+  "receipts": {
+    "finra.txt": {
+      "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20261218.txt",
+      "sha256": "6cdaa0ed442ed95a8c73c0772280c17bc4724c7bf6c554412bc6d0aacf0a5b35",
+      "received": "2026-12-22T08:19:24.858191+00:00"
+    },
+    "wpsr.csv": {
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "received": "2026-12-22T08:19:11.614652+00:00"
+    }
+  },
+  "finra_symbols": 12374,
+  "decimal_format": 8028,
+  "nonzero_fraction": 7996,
+  "eia_records": 168,
+  "release": "2026-12-16",
+  "week_ended": "2026-12-11",
+  "crude_ex_spr_thousand_bbl": {
+    "Weekly": 422481.0,
+    "Change from Prior Week": -2074.0,
+    "4-Week": 422034.0
+  }
+}

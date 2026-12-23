@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "independentlyRecheckedSourceCells": 72,
+  "stateKeyMatches": 18,
+  "arithmeticComparisons": 36,
+  "aggregateExcluded": true,
+  "missingCellFixtureRejected": true,
+  "rawHashMatchesPriorEvidence": true,
+  "noCrossDatasetJoin": true
+}

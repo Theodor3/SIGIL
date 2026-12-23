@@ -1,0 +1,76 @@
+.signal-horizons { min-width: 0; padding: 20px; border: 1px solid #1e1e2e; border-radius: 12px; background: #12121a; color: #d9d9ef; font-size: 14px; line-height: 1.5; }
+.signal-horizons :is(p, dl, dd, ul, ol, fieldset) { margin: 0; padding: 0; }
+.signal-horizons :is(ul, ol) { list-style: none; }
+.signal-horizons fieldset { min-width: 0; border: 0; }
+.signal-horizons h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.signal-horizons h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.signal-horizons small { font-size: 12px; color: #a3a3bd; }
+.signal-horizons button { min-height: 40px; padding: 8px 14px; border: 1px solid #3a3a52; border-radius: 8px; background: #0a0a0f; color: #d9d9ef; font: inherit; font-size: 13px; cursor: pointer; }
+.signal-horizons button:hover:not(:disabled) { border-color: #7ff0c4; }
+.signal-horizons button:disabled { color: #8686a0; cursor: default; }
+.signal-horizons :is(button, summary, input):focus-visible, .horizon-picker label:has(:focus-visible) { outline: 2px solid #7ff0c4; outline-offset: 2px; }
+.horizon-head, .horizon-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.signal-horizons .horizon-note { margin-top: 6px; font-size: 13px; color: #a3a3bd; }
+.horizon-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.signal-horizons .horizon-run { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 14px; font-size: 13px; }
+.horizon-run > div { min-width: 0; }
+.horizon-run dt { font-size: 12px; color: #a3a3bd; }
+.horizon-run dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.horizon-empty { margin-top: 16px; padding: 18px; border: 1px dashed #3a3a52; border-radius: 10px; }
+.signal-horizons .horizon-empty p { margin-top: 4px; color: #b4b4cc; overflow-wrap: anywhere; }
+
+.horizon-picker { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 18px; }
+.horizon-picker legend { padding: 0; font-size: 12px; color: #a3a3bd; }
+.horizon-picker label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px; margin: 6px 6px 0 0; padding: 0 12px; border: 1px solid #3a3a52; border-radius: 8px; background: #0a0a0f; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.horizon-picker label:hover { border-color: #7ff0c4; }
+.horizon-picker label:has(:checked) { border-color: #7ff0c4; background: #173a30; color: #a9f7da; }
+.horizon-picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+.horizon-badge { display: inline-block; margin-left: 8px; padding: 3px 10px; border: 1px solid #8a6f35; border-radius: 999px; background: #2a210f; color: #ffd38a; font-size: 12px; font-weight: 600; vertical-align: 1px; }
+.horizon-panel { margin-top: 18px; padding-top: 18px; border-top: 1px solid #26263a; }
+.horizon-panel-head label { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #a3a3bd; }
+.horizon-panel-head input { width: 150px; min-height: 40px; padding: 8px 12px; border: 1px solid #3a3a52; border-radius: 8px; background: #0a0a0f; color: #d9d9ef; font: inherit; font-size: 16px; }
+.horizon-panel-head input::placeholder { color: #8686a0; }
+.signal-horizons .horizon-warning { margin-top: 12px; padding: 10px 12px; border: 1px solid #6b5426; border-radius: 8px; background: #221b0e; color: #ffd38a; font-size: 13px; }
+.signal-horizons .horizon-rows { margin: 12px 0; }
+.horizon-rows > li { border-top: 1px solid #26263a; }
+.horizon-rows > li:last-child { border-bottom: 1px solid #26263a; }
+.signal-horizons .horizon-reason { padding-top: 10px; font-size: 13px; color: #ffc98a; overflow-wrap: anywhere; }
+.horizon-rows summary { display: grid; grid-template-columns: 40px minmax(0, 1fr) 128px 120px 12px; align-items: center; gap: 12px; min-height: 48px; padding: 8px 4px; cursor: pointer; list-style: none; }
+.horizon-rows summary::-webkit-details-marker { display: none; }
+.horizon-rows summary::after { content: ""; width: 7px; height: 7px; border: solid #a3a3bd; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.horizon-rows details[open] > summary::after { transform: rotate(225deg); }
+.horizon-rows summary:hover { background: #181824; }
+.horizon-rank { color: #a3a3bd; font-variant-numeric: tabular-nums; }
+.horizon-symbol { min-width: 0; overflow-wrap: anywhere; }
+.horizon-symbol strong { margin-right: 6px; }
+.horizon-value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.horizon-evidence { padding: 4px 4px 14px 56px; font-size: 13px; color: #b4b4cc; overflow-wrap: anywhere; }
+.horizon-evidence li + li, .signal-horizons .horizon-evidence > p { margin-top: 10px; }
+.horizon-evidence strong { color: #d9d9ef; }
+
+.horizon-more { margin-top: 8px; }
+.horizon-more > summary { width: fit-content; padding: 10px 0; font-size: 13px; color: #c3c3dc; cursor: pointer; }
+.signal-horizons .horizon-coverage { font-size: 13px; }
+.horizon-coverage > div { padding: 10px 0; border-top: 1px solid #26263a; overflow-wrap: anywhere; }
+.horizon-coverage dt { font-weight: 600; }
+.horizon-coverage dd { color: #b4b4cc; }
+
+@media (max-width: 640px) {
+  .signal-horizons { padding: 16px; }
+  .horizon-panel-head label { width: 100%; }
+  .horizon-panel-head input { flex: 1; min-width: 0; }
+  .horizon-rows summary { grid-template-columns: 28px minmax(0, 1fr) auto 12px; gap: 2px 10px; }
+  .horizon-rank, .horizon-symbol, .horizon-rows summary::after { grid-row: 1 / span 2; }
+  .horizon-value { grid-column: 3; }
+  .horizon-rows summary::after { grid-column: 4; }
+  .horizon-evidence { padding-left: 42px; }
+}
+@media (forced-colors: active) { .horizon-picker label:has(:checked) { outline: 3px solid Highlight; } }
+
+.horizon-panel-head select { min-width:0; max-width:240px; background:#0a0a0f; font-size:15px; color:#d9d9ef; border:1px solid #3a3a52; border-radius:8px; padding:8px; min-height:40px; }
+.horizon-panel-head select:focus-visible { outline:2px solid #7ff0c4; outline-offset:2px; }
+.horizon-symbol-links { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.horizon-symbol-links button[aria-pressed=true] { color:#7ff0c4; border-color:#7ff0c4; }
+.horizon-symbol-links:empty { display:none; }

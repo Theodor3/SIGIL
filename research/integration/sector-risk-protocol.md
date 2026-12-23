@@ -1,0 +1,11 @@
+# Sector-relative momentum and risk weighting
+
+December 22, 2026. Retrospective development test on the already explored 36-stock reference list. The six fixed groups in research/overnight/grouping.json are illustrative broad sectors. They do not establish historical industry membership. No holdout claim.
+
+The primary question is whether combining within-sector relative strength and inverse-volatility weights beats both ordinary momentum and the entire basket on identical dates. Compare each change alone. See Moskowitz & Grinblatt (1999) https://doi.org/10.1111/0022-1082.00146 and Barroso & Santa-Clara (2015) https://doi.org/10.1016/j.jfineco.2014.11.010 for motivation. This long-only test adapts ideas from those papers. The weights change across stocks, with no portfolio leverage or timing overlay.
+
+For each decision close t, use adjusted returns from t−126 to t−21. For relative strength, subtract the equally weighted mean in the same sector, including the stock. Select the top six by the stated return, breaking ties by ascending symbol. Weight equally or normalize reciprocal trailing 63-session sample standard deviations of simple daily returns through t. An invalid volatility or incomplete price series blocks the run. Compare all 36 at equal weights and SPY on the same dates. Enter at close t+1 and exit at t+22. Deduct 10 basis points per 21-session cycle regardless of repeated holdings from every arm, including benchmarks. Also show 25 basis points as a cost sensitivity. No idle yield, tax, borrowing or price impact.
+
+Use 120 consecutive cycles ending at the last common close, and shift the entire grid back 0 through 20 sessions. Report median annualized growth using elapsed calendar days, the median paired annualized gap vs ordinary momentum, win counts, worst rebalance-close drawdown, and both 60-cycle halves. Report the full grid. The starts overlap heavily. Advance only to further research if the combined method beats both controls in at least 15 of 21 starts apiece at 10 bp, with positive median paired annualized gaps against both in each half and at 25 bp over the full period. Otherwise retain as a failed test. Keep the definitions fixed.
+
+The private archive uses Yahoo adjusted closes from two later snapshots with a common overlap. No vintage, survivorship, or execution claims. No change to the running model.

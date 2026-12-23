@@ -4,7 +4,10 @@ import "./Experiments.css";
 import ResearchUpdates from "../components/ResearchUpdates";
 import CompanyStudies from "../components/CompanyStudies";
 import ResearchCheckpoint from "../components/ResearchCheckpoint";
+import EvidenceExplorer from "../components/EvidenceExplorer";
+import { StudyLinks, RelatedTools } from "../components/StudyLinks";
 import StudyCatalog from "../components/StudyCatalog";
+import CornPlantingChart from "../components/CornPlantingChart";
 
 // Reviewed citation exceptions only; do not normalize variants into permission.
 const exactSourceUrls = [
@@ -63,7 +66,7 @@ function validSnapshot(value: unknown): value is Snapshot {
         && typeof s.url === "string" && safeSource(s.url)
         && (s.sha256 === undefined || /^[a-f0-9]{64}$/.test(s.sha256))));
 }
-export default function Experiments() {
+export default function Experiments({ publication }: { publication?: unknown }) {
   const { experimentId } = useParams();
   const { search } = useLocation();
   const [data, setData] = useState<Snapshot | null>(null);
@@ -75,7 +78,10 @@ export default function Experiments() {
     let current = true;
     const timeout = setTimeout(() => controller.abort(), 10000);
     setError(false); setLoading(true);
-    fetch("/research/experiments.json", { signal: controller.signal, cache: "no-store" })
+    const request = publication === undefined
+      ? fetch("/research/experiments.json", { signal: controller.signal, cache: "no-store" })
+      : Promise.resolve(new Response(JSON.stringify(publication)));
+    request
       .then(async response => {
         if (!response.ok) throw new Error("Unavailable");
         const raw = await response.text();
@@ -91,14 +97,25 @@ export default function Experiments() {
       }).catch(() => { if (current) setError(true); })
       .finally(() => { clearTimeout(timeout); if (current) setLoading(false); });
     return () => { current = false; controller.abort(); clearTimeout(timeout); };
-  }, [attempt]);
+  }, [attempt, publication]);
   const selected = data?.experiments.find(item => item.id === experimentId);
   return <div className="experiment-research">
     <header className="research-heading">
       <p className="research-kicker">SIGIL FIELDNOTES / EXPERIMENTS</p>
       <h1>{selected ? selected.title : "Studies"}</h1>
-      <p>{selected ? "A research dossier. Recorded results, limitations and next steps." : "A home for the ideas that haven’t earned their place in a strategy. Follow what we’re learning, what failed, and what comes next."}</p>
+      <p>{selected ? "A research dossier. Recorded results, limitations and next steps." : "Explore forecasts, check their results against a baseline and inspect the data behind each decision."}</p>
     </header>
+    {!experimentId && <StudyLinks search={search} />}
+    {!experimentId && data && <EvidenceExplorer studies={data.experiments} />}
+    {!experimentId && <section className="recent-replay" aria-label="Historical replays">
+      <Link to="/experiments/replay/corn"><span>01 / USDA</span><strong>Corn planting</strong>Forecast vs. actual and the ETF reaction →</Link>
+      <Link to="/experiments/replay/cross"><span>02 / FX + commodity</span><strong>Dollar and CORN</strong>Compare four trading rules after costs →</Link>
+      <Link to="/experiments/replay/fed"><span>03 / Policy</span><strong>Fed decisions</strong>Check FX and SPY over 32 meetings →</Link>
+      <Link to="/experiments/replay/odds"><span>04 / Kalshi</span><strong>Rate thresholds</strong>Inspect both sides of the market →</Link>
+      <Link to="/experiments/replay/sterling"><span>05 / Bank of England</span><strong>Sterling surprises</strong>Test sensitivity to March 2020 →</Link>
+      <Link to="/experiments/replay/transit"><span>06 / MTA + NOAA</span><strong>NYC subway</strong>Compare wet days with other days →</Link>
+      <Link to="/experiments/replay/volume"><span>07 / Equities</span><strong>Momentum and volume</strong>How much did the rebalance date matter? →</Link>
+    </section>}
     {error && <section className="research-panel" role="alert"><h2>Studies could not be refreshed</h2><p>{data ? "The previously loaded publication is still shown. It may be out of date." : "The published study registry could not be loaded. This does not mean studies were deleted. Archived context and standalone reports remain available below."}</p><button className="research-button" onClick={() => setAttempt(n => n + 1)}>Try again</button></section>}
     {loading && <p role="status">{data ? "Refreshing the published studies..." : "Loading the published studies..."}</p>}
     {!experimentId && data && <StudyCatalog studies={data.experiments} reviewedOn={data.reviewedOn} refresh={() => setAttempt(n => n + 1)} refreshing={loading} />}
@@ -121,6 +138,7 @@ export default function Experiments() {
         {experimentId && !selected ? <section className="research-panel"><h2>Experiment not found</h2><Link to={`/experiments${search}`}>Back to all experiments →</Link></section>
           : selected ? <>
             <Link className="research-back" to={`/experiments${search}`}>← All experiments</Link>
+            <RelatedTools id={selected.id} />
             <div className="research-dossier">
               <section className="research-panel research-thesis">
                 <p className="research-kicker">{selected.ticker} / {selected.stage.replace(/_/g, " ")} / {selected.id}</p>
@@ -132,6 +150,7 @@ export default function Experiments() {
               </section>
               <aside className="research-panel research-plan"><p className="research-kicker">NEXT USEFUL STEP</p><h2>Earn the next experiment.</h2><p>{selected.nextAction}</p><hr/><h3>Trading evidence</h3><p>No paper-trial or live trading performance is established by these research summaries.</p></aside>
             </div>
+            {selected.id === "CROP-SPATIAL-ALIGNMENT-001" && <CornPlantingChart />}
             <section className="research-section"><div className="research-section-title"><h2>Evidence & open questions</h2><span>{selected.findings.length} recorded findings · {selected.sourceSamples} study samples</span></div>
               <div className="research-findings">{selected.findings.map(f => <article className="research-panel" key={f.id}><p className="research-kicker">{f.id} / {f.status.replace(/_/g, " ")}</p><p>{f.summary}</p></article>)}</div>
               <p className="research-caption">Scope and timing limitations are recorded with each result. Statistical prediction, physical effects and trading returns are different outcomes.</p>

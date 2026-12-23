@@ -2,17 +2,72 @@
 from __future__ import annotations
 
 from datetime import date, timedelta
+from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api import cache
-from api.model.score_snapshot import read_run_scores
+from api.model.score_snapshot import read_run_scores, read_run_horizons
 from api.db import get_db
 from api.db.models import PipelineRun, SignalPrediction, SignalEvaluation, Trade
 
 router = APIRouter(prefix="/api/research", tags=["research"])
+
+
+@router.get("/horizons")
+async def saved_horizons(
+    db: AsyncSession = Depends(get_db),
+    run_id: Annotated[str | None, Query(min_length=1, max_length=36)] = None,
+):
+    """Return exactly one completed decision, without consulting current signals."""
+    query = select(PipelineRun).where(PipelineRun.status == "completed")
+    if run_id is not None:
+        query = query.where(PipelineRun.id == run_id)
+    result = await db.execute(
+        query.order_by(PipelineRun.started_at.desc(), PipelineRun.id.desc()).limit(1)
+    )
+    return read_run_horizons(result.scalars().first())
+
+
+@router.get("/rankings")
+async def saved_rankings(
+    db: AsyncSession = Depends(get_db),
+    limit: Annotated[int, Query(ge=1, le=20)] = 5,
+    offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
+    run_id: Annotated[str | None, Query(min_length=1, max_length=36)] = None,
+):
+    """Page completed runs, preserving all ranked rows and missing snapshots.
+
+    The stock map pins run_id to the dashboard's saved run. The research view
+    can also page back through history. Neither path queries a price service.
+    """
+    query = select(PipelineRun).where(PipelineRun.status == "completed")
+    if run_id is not None:
+        query = query.where(PipelineRun.id == run_id)
+    result = await db.execute(
+        query.order_by(PipelineRun.started_at.desc(), PipelineRun.id.desc())
+        .offset(offset).limit(limit + 1)
+    )
+    page = result.scalars().all()
+    runs = []
+    for run in page[:limit]:
+        rows, status = read_run_scores(run)
+        # Only use the decision time validated by read_run_scores. started_at
+        # is an ordering key, never a substitute for a missing decision time.
+        runs.append({
+            "run_id": run.id,
+            "decision_at": run.score_snapshot["decision_at"] if status == "saved" else None,
+            "score_status": status,
+            "universe_size": run.universe_size,
+            "row_count": len(rows),
+            "rows": rows,
+        })
+    return {
+        "runs": runs,
+        "next_offset": offset + limit if len(page) > limit and offset + limit <= 100_000 else None,
+    }
 
 
 @router.get("/backtest/{signal_name}")

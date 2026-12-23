@@ -1,0 +1,56 @@
+.ranking-study {
+  --line: #33473f;
+  --mint: #cce99f;
+  color: #edf3e9;
+  font: 14px/1.5 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 20px 0 52px;
+  overflow-wrap: anywhere;
+}
+.ranking-study .rs-label { color: var(--mint); font-size: 11px; letter-spacing: .13em; text-transform: uppercase }
+.ranking-study h1 { margin: 14px 0; max-width: 740px; font: normal clamp(28px,3.5vw,43px)/1.15 Georgia, serif; text-wrap: balance }
+.ranking-study h2 { font-size: 19px; font-weight: 600; line-height: 1.25; margin: 0 }
+.ranking-study p { color: #b3c4b8; margin: 9px 0 14px; max-width: 78ch }
+.ranking-study p[role=alert] { color: #ffbaa0 }
+.rs-sources { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); margin-top: 22px }
+.rs-sources > div { padding: 20px 12px 20px 0; min-width: 0 }
+.rs-sources > div + div { border-left: 1px solid var(--line); padding-left: 24px }
+.rs-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.rs-actions button,.rs-actions .rs-file,.rs-rules select {
+  background: #182821; color: #e8f1df; border: 1px solid #435848; border-radius: 6px;
+  font: inherit; font-size: 13px; padding: 9px 12px; cursor: pointer;
+}
+.rs-actions button:disabled { opacity: .65; cursor: wait }
+.rs-actions .rs-file { position: relative; overflow: hidden; color: #112315; background: var(--mint) }
+.rs-file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.ranking-study :focus-visible,.rs-actions .rs-file:focus-within { outline: 2px solid #f5c77d; outline-offset: 3px }
+.rs-rules { padding: 20px 0 32px; gap: 15px }
+.rs-rules label { color: #b3c4b8; font-size: 13px; display: flex; align-items: center; gap: 8px }
+.rs-list { margin-bottom: 16px }
+.rs-list details { border-top: 1px solid var(--line) }
+.rs-list details:last-child { border-bottom: 1px solid var(--line) }
+.rs-list summary { cursor: pointer; padding: 13px 0; display: grid; grid-template-columns: 18px 172px 1fr 85px; align-items: center; gap: 8px }
+.rs-list summary::before { content: "＋"; color: var(--mint) }
+.rs-list details[open] summary::before { content: "−" }
+.rs-list small { color: #adbfb2; font: 12px/1.5 ui-monospace, monospace }
+.rs-list strong { text-align: right }
+.rs-axis { position: relative; display: block; height: 14px; background: linear-gradient(90deg,transparent calc(50% - 1px),#718776 50%, transparent calc(50% + 1px)) }
+.rs-axis i { position: absolute; left: 50%; top: 2px; height: 10px; background: #b5d99b }
+.rs-axis .rs-negative { left: auto; right: 50%; background: #df9686 }
+.rs-reason { grid-column: span 2; text-align: right; color: #c9d2c5 }
+.rs-pair { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; padding: 10px; background: #15231c; margin: 3px 0 }
+.rs-pair small { display: block }
+.rs-method { margin-top: 22px }
+.rs-method summary { color: var(--mint); cursor: pointer }
+@media (max-width: 680px) {
+  .rs-sources { grid-template-columns: 1fr }
+  .rs-sources > div + div { border-left: 0; border-top: 1px solid var(--line); padding-left: 0 }
+  .rs-rules label { flex-direction: column; align-items: start; gap: 3px }
+  .rs-rules { gap: 8px }
+  .rs-rules select { padding-inline: 6px }
+  .rs-list summary { grid-template-columns: 12px 82px 1fr 74px; font-size: 13px }
+  .rs-list small { display: block }
+  .rs-pair { grid-template-columns: 1fr; gap: 4px }
+}

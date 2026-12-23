@@ -1,0 +1,59 @@
+{
+  "measuredUTC": "2026-12-22T08:25:43.332Z",
+  "node": "v26.7.0",
+  "platform": "win32",
+  "arch": "x64",
+  "warmups": 2,
+  "tests": [
+    {
+      "symbols": 20,
+      "days": 2520,
+      "decisions": 50400,
+      "records": 105640,
+      "wireBytes": 1891840,
+      "rustReferenceChecks": 49,
+      "allDecisionsMatched": true,
+      "measuredBatches": 11,
+      "nodeInProcess": {
+        "median_ms": 0.4900000000000091,
+        "min_ms": 0.4455000000000098,
+        "max_ms": 0.5134000000000469
+      },
+      "rustComputeOnly": {
+        "median_ms": 0.1433,
+        "min_ms": 0.1349,
+        "max_ms": 0.1543
+      },
+      "rustWithTransfer": {
+        "median_ms": 21.600099999999998,
+        "min_ms": 21.0634,
+        "max_ms": 21.983900000000006
+      }
+    },
+    {
+      "symbols": 200,
+      "days": 2520,
+      "decisions": 504000,
+      "records": 1056400,
+      "wireBytes": 18918400,
+      "rustReferenceChecks": 49,
+      "allDecisionsMatched": true,
+      "measuredBatches": 11,
+      "nodeInProcess": {
+        "median_ms": 5.129599999999982,
+        "min_ms": 4.773099999999886,
+        "max_ms": 6.866300000000024
+      },
+      "rustComputeOnly": {
+        "median_ms": 1.7192,
+        "min_ms": 1.5092,
+        "max_ms": 1.8604
+      },
+      "rustWithTransfer": {
+        "median_ms": 48.65899999999988,
+        "min_ms": 46.58830000000012,
+        "max_ms": 91.48530000000005
+      }
+    }
+  ]
+}

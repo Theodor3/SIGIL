@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDashboard } from '../hooks/useDashboard';
+import { MarketControls, SectorMap, useMarketScreen } from '../components/MarketMap';
+import { EtfHistory } from '../components/EtfHistory';
+import EquityTape from '../components/EquityTape';
+import { reading, savedCap } from '../lib/marketMap';
+import { fetchRankings, matchesSummary, type SavedRun } from '../lib/savedRankings';
 import { formatSavedScore, scoreStatusLabel, type ScoreStatus } from '../lib/savedScores';
 import { programAssessments, savedIdeas, toggleIdeaVote, type StockIdea } from '../lib/stockIdeas';
 import { checkpoint, checkpointAgeNotice } from '../lib/researchCheckpoint';
@@ -16,17 +21,42 @@ const questions = [
 export interface HomeData {
   top_ideas: StockIdea[];
   score_status?: ScoreStatus;
-  pipeline: { run_id: string | null; last_run: string | null; status: string };
+  pipeline: { run_id: string | null; last_run: string | null; status: string; universe_size?: number };
 }
 
-export function StockIdeasView({ data, loading = false, error = null, refetch, refreshing = false, preview = false }: {
+// Fetch only on demand. Never combine a cached overview with a different run.
+function useSavedUniverse(data: HomeData | null, preview: boolean) {
+  const [expanded, expand] = useState(false);
+  const [result, setResult] = useState<{ source: HomeData; run?: SavedRun; error?: string }>();
+  const runId = data?.pipeline.run_id;
+  const enabled = !preview && data?.score_status === 'saved' && !!runId;
+  const current = enabled && expanded && result?.source === data ? result : undefined;
+  useEffect(() => {
+    if (!enabled || !expanded || !data || !runId || current) return;
+    const request = new AbortController();
+    fetchRankings(1, 0, request.signal, runId).then(({ runs }) => {
+      if (request.signal.aborted) return;
+      if (!matchesSummary(runs[0], data.top_ideas, data.pipeline.universe_size)) {
+        throw Error('The saved rows do not match the dashboard summary.');
+      }
+      setResult({ source: data, run: runs[0] });
+    }).catch((cause: unknown) => {
+      if (!request.signal.aborted) setResult({ source: data, error: cause instanceof Error ? cause.message : 'Snapshot unavailable.' });
+    });
+    return () => request.abort();
+  }, [current, data, enabled, expanded, runId]);
+  return { enabled, expanded, expand, run: current?.run, failure: current?.error, retry: () => setResult(undefined) };
+}
+
+export function StockIdeasView({ data, loading = false, error = null, refetch, refreshing = false, preview = false, startOnMap = false }: {
+  startOnMap?: boolean;
   data: HomeData | null; loading?: boolean; error?: string | null; refetch?: () => void; refreshing?: boolean; preview?: boolean;
 }) {
-  const [selected, setSelected] = useState<string | null>(null);
   const [votes, setVotes] = useState<string[]>([]);
   const [researchFilter, setResearchFilter] = useState('all');
-  const ideas = savedIdeas(data?.top_ideas ?? [], data?.score_status);
-  const stock = ideas.find(idea => idea.ticker === selected) ?? ideas[0];
+  const scope = useSavedUniverse(data, preview);
+  const market = useMarketScreen(savedIdeas(scope.run?.rows ?? data?.top_ideas ?? [], data?.score_status), preview, startOnMap);
+  const {visible: ideas, selected: stock, select: setSelected} = market;
   const assessments = stock ? programAssessments(stock) : [];
   const availableResearch = research.items.filter(item => researchFilter === 'all' || item.status === researchFilter);
 
@@ -37,19 +67,38 @@ export function StockIdeasView({ data, loading = false, error = null, refetch, r
     {loading && <p role="status">Loading saved stock ideas…</p>}
     {refreshing && <p role="status">Refreshing the saved view; existing data remains visible.</p>}
     {error && <div role="alert" className="home-notice">Could not refresh stock ideas: {error}. {data ? 'Showing the last successful saved view; its run is unchanged.' : 'Research remains available below.'}</div>}
-    <div className="home-ranking">
+    {!preview && <div className="market-scope">
+      {scope.enabled && (market.tab === 'Ranking' || market.tab === 'Sector map') && <>
+        <div role="group" aria-label="Ranking scope">
+          <button aria-pressed={!scope.expanded} onClick={()=>scope.expand(false)}>Top ideas</button>
+          <button aria-pressed={scope.expanded} onClick={()=>scope.expand(true)}>All saved ranks</button>
+        </div>
+        {scope.expanded && (scope.run
+          ? <span>Decision time {scope.run.decision_at} · {scope.run.rows.filter(s=>s.eligible).length} eligible of {scope.run.row_count} ranked</span>
+          : scope.failure
+          ? <span role="status">{scope.failure} Showing top ideas only. <button onClick={scope.retry}>Retry</button></span>
+          : <span role="status">Loading all ranks. Showing top ideas for now.</span>)}
+      </>}
+      <Link to="/experiments/rankings">Test saved ranks</Link>
+    </div>}
+    <MarketControls market={market} run={data?.pipeline.run_id} universe={data?.pipeline.universe_size} full={!!scope.run}/>
+    {market.tab === 'Equity returns' ? <EquityTape/> : market.tab === 'ETF history' ? <EtfHistory/> : <div className={market.tab === 'Sector map'?'home-ranking map-open':'home-ranking'}>
+      {market.tab === 'Sector map' ? (ideas.length ? <SectorMap market={market}/> : <p role="status">No ideas match these filters.</p>) :
       <section className="home-panel" aria-labelledby="ranking-heading"><div className="home-section-title"><h2 id="ranking-heading">Saved stock ranking</h2><span>{ideas.length} shown</span></div><p className="home-caption">Score × 100, not a return or probability. Rank is separate from portfolio inclusion.</p>
-        {!loading && !ideas.length && <div className="home-empty"><h3>{scoreStatusLabel(data?.score_status)}</h3><p>No ranking is invented or rebuilt from today's weights. A completed run with a valid saved snapshot is needed.</p></div>}
-        <div className="home-stock-list">{ideas.map(idea => <button key={idea.ticker} className="home-stock-row" aria-pressed={stock?.ticker === idea.ticker} onClick={() => setSelected(idea.ticker)}><span className="home-rank">{idea.rank}</span><span className="home-stock-name"><strong>{idea.ticker}</strong><small>{idea.sector || 'Sector not retained'}<br />{idea.gate_flags?.confidence === true ? 'Saved confidence gate met' : idea.gate_flags?.confidence === false ? 'Saved confidence gate not met' : 'Gate status unavailable'}</small></span><strong className="home-score">{formatSavedScore(idea.final_score)}</strong></button>)}</div>
-      </section>
+        {!loading && !market.rows.length && <div className="home-empty"><h3>{scoreStatusLabel(data?.score_status)}</h3><p>No ranking is invented or rebuilt from today's weights. A completed run with a valid saved snapshot is needed.</p></div>}
+        {market.rows.length>0 && !ideas.length && <p role="status">No ideas match these filters.</p>}
+        <div className="home-stock-list">{ideas.map(idea => <button key={idea.ticker} className="home-stock-row" aria-pressed={stock?.ticker === idea.ticker} onClick={() => setSelected(idea.ticker)}><span className="home-rank">{idea.rank}</span><span className="home-stock-name"><strong>{idea.ticker}</strong><small>{idea.sector || 'Sector not retained'}<br />{idea.gate_flags?.confidence === true ? 'Saved confidence gate met' : idea.gate_flags?.confidence === false ? 'Saved confidence gate not met' : 'Gate status unavailable'}</small></span><strong className="home-score">{formatSavedScore(reading(idea,''))}</strong></button>)}</div>
+      </section>}
       <section className="home-panel" aria-labelledby="explanation-heading"><p className="home-eyebrow">Read the selected stock</p><h2 id="explanation-heading">{stock ? `${stock.ticker} / Behind the score` : 'Behind the score'}</h2>{stock ? <>
-        <h3>Why this ranks here</h3><p>The saved pipeline placed {stock.ticker} at rank {stock.rank}, with a score of {formatSavedScore(stock.final_score)}. Exact contribution parts were not retained; we cannot attribute that total to individual programs.</p>
+        <button className="market-star" aria-pressed={market.stars.includes(stock.ticker)} onClick={()=>market.toggle(stock.ticker)}>{market.stars.includes(stock.ticker)?'Unstar':'Star'} {stock.ticker}</button>
+        <h3>Why this ranks here</h3><p>{preview?'Synthetic ranking':'Saved pipeline'} · Rank {stock.rank} · {stock.sector||'Sector missing'} · {reading(stock,'')===null?'No score evidence':'Score '+formatSavedScore(stock.final_score)}. Exact contribution parts were not retained. Individual programs cannot explain a precise share of the total.</p>
+        <p className="home-caption">Saved eligibility {stock.eligible === undefined ? 'unknown' : stock.eligible ? 'met' : 'not met'}. Market cap {savedCap(stock)?.toLocaleString('en-US')??'unavailable'}. Currency and effective date unverified. Stars last for this page only.</p>
         <h3>Where programs differ</h3><p className="home-caption">Recorded raw scores × 100. These use different heuristics and shared inputs, not independent votes or weighted contributions.</p>
         {assessments.length ? <div className="home-assessments">{assessments.map(([name, value]) => <div key={name}><span>{name.replace(/_/g, ' ')}</span><strong>{formatSavedScore(value)}</strong></div>)}</div> : <p>No raw program scores were retained.</p>}
         <details><summary>Missing inputs and scoring limits</summary><p>The saved summary does not retain per-program input dates, confidence, exclusion reasons, effective weights or the score denominator. A raw zero is a recorded value, not missing data. Do not infer freshness or program availability from a connected page.</p><p>Confidence-gate status is only the saved gate decision. It is not a calibrated chance of profit or a full portfolio suitability check.</p></details>
         {!preview && <Link to={`/research?ticker=${encodeURIComponent(stock.ticker)}`}>Open company research and score history →</Link>}
       </> : <p>Select a stock when a saved ranking is available. Historical research does not depend on the ranking loading.</p>}</section>
-    </div>
+    </div>}
     <section aria-labelledby="research-heading"><div className="home-section-title"><div><p className="home-eyebrow">Keep the findings, including the negatives</p><h2 id="research-heading">Research findings</h2></div>{!preview && <Link to="/experiments">All studies →</Link>}</div><p className="home-caption">Reviewed research snapshot / {research.reviewedOn}. Curated checkpoint, not a live feed or the full experiment population. {checkpointAgeNotice(research)}</p>
       <div className="home-filters" aria-label="Filter research">{['all', 'qualified', 'negative', 'inconclusive', 'pending'].map(status => <button key={status} aria-pressed={researchFilter === status} onClick={() => setResearchFilter(status)}>{status === 'all' ? 'All findings' : status}</button>)}</div>
       <div className="home-research-grid">{availableResearch.map(item => <article className="home-panel" key={item.id}><p className="home-eyebrow">{item.ticker} / {item.status === 'pending' ? 'Outcome pending in snapshot' : item.status}</p><h3>{item.title}</h3><p>{item.finding}</p><details><summary>Limits and next evidence</summary><p>{item.limitation}</p><p>{item.nextStep}</p><p>Recorded: {item.recordedAt}<br />Period: {item.period}</p></details><a href={item.source.url} target="_blank" rel="noreferrer">Read source ↗</a></article>)}</div>

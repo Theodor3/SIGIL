@@ -75,6 +75,36 @@ def test_transport_failure_preserves_exception():
     assert _provider_usage()["cost_usd"] is None
 
 
+def test_paid_scoring_disabled_even_with_configured_key(monkeypatch):
+    import sys
+    from api.config.settings import Settings
+    import api.signals.llm_conviction as module
+    from api.pipeline.usage import summarize_usage
+
+    monkeypatch.delenv("ENABLE_PAID_CLAUDE_SCORING", raising=False)
+    assert Settings(_env_file=None).enable_paid_claude_scoring is False
+    monkeypatch.setattr(module.settings, "enable_paid_claude_scoring", False)
+    monkeypatch.setattr(module.settings, "anthropic_api_key", "synthetic-test-only")
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(
+        AsyncAnthropic=lambda **kw: pytest.fail("paid client constructed")))
+    monkeypatch.setattr(module, "_build_ticker_prompt", lambda *a: pytest.fail("prompt built"))
+    rows = asyncio.run(LLMConvictionSignal().compute(SimpleNamespace(universe=["A", "B"])))
+    assert [r.ticker for r in rows] == ["A", "B"]
+    assert all(r.confidence == 0 and r.metadata["reason"] == "paid_scoring_disabled" for r in rows)
+    assert summarize_usage([r.metadata for r in rows])["attempted_or_unknown_records"] == 0
+
+
+def test_signal_catalog_discloses_pause(monkeypatch):
+    import api.routes.dashboard as dashboard
+    import api.signals.registry as registry
+    signal = LLMConvictionSignal()
+    monkeypatch.setattr(registry, "get_registry", lambda: {signal.name: signal})
+    monkeypatch.setattr(dashboard.signal_settings, "enable_paid_claude_scoring", False)
+    row, = asyncio.run(dashboard.list_signals())
+    assert row["paused"] and row["weight"] == 0
+    assert "Paused" in row["description"]
+
+
 def test_compute_records_unknown_usage_on_transport_error(monkeypatch):
     import sys
     import api.signals.llm_conviction as module
@@ -84,6 +114,7 @@ def test_compute_records_unknown_usage_on_transport_error(monkeypatch):
     monkeypatch.setitem(sys.modules, "anthropic",
                         SimpleNamespace(AsyncAnthropic=lambda **kwargs: client))
     monkeypatch.setattr(module.settings, "anthropic_api_key", "synthetic-test-only")
+    monkeypatch.setattr(module.settings, "enable_paid_claude_scoring", True)
     monkeypatch.setattr(module, "_build_ticker_prompt", lambda ticker, ctx: "synthetic")
     ctx = SimpleNamespace(universe=["TEST"], llm_focus=[])
     out = asyncio.run(LLMConvictionSignal().compute(ctx))[0]
@@ -106,6 +137,7 @@ def test_compute_keeps_usage_attached_to_correct_ticker(monkeypatch):
     monkeypatch.setitem(sys.modules, "anthropic",
                         SimpleNamespace(AsyncAnthropic=lambda **kwargs: client))
     monkeypatch.setattr(module.settings, "anthropic_api_key", "synthetic-test-only")
+    monkeypatch.setattr(module.settings, "enable_paid_claude_scoring", True)
     monkeypatch.setattr(module, "_build_ticker_prompt", lambda ticker, ctx: ticker)
     ctx = SimpleNamespace(universe=["A", "B"], llm_focus=["B", "A"])
     outputs = asyncio.run(LLMConvictionSignal().compute(ctx))

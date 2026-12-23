@@ -1,3 +1,4 @@
+import SignalHorizons from "../components/SignalHorizons";
 import { Link } from "react-router-dom";
 import { useDashboard } from "../hooks/useDashboard";
 
@@ -50,11 +51,12 @@ export default function Signals() {
   return (
     <div className="space-y-6">
       <h1 className="text-xl font-bold">Signal Health</h1>
+      <SignalHorizons key={data?.pipeline?.run_id ?? "no-run"} runId={data?.pipeline?.run_id ?? undefined} signals={data?.signals ?? []} />
+      <Link to="/experiments/rankings" className="block text-sigil-accent">Compare saved ranks and frozen forecasts →</Link>
       <Link className="inline-block rounded-lg border border-sigil-border px-4 py-3 text-sigil-accent" to="/experiments/freight-evidence">Explore freight evidence → <span className="text-sigil-muted text-xs">Research preview · No active signal</span></Link>
       <p className="text-sigil-muted text-sm">
-        Each signal is tracked independently. Hit rate, information coefficient,
-        and alpha are computed after predictions are graded at 5, 20, and 60-day
-        horizons.
+        Legacy evaluations below use 5, 20 and 60 calendar days. A measured return at one of these intervals
+        does not establish the useful lifetime of a signal.
       </p>
 
       {(() => {
@@ -100,7 +102,7 @@ export default function Signals() {
                   </span>
                 </div>
                 <span className="text-xs px-2 py-0.5 rounded-full border border-sigil-accent/30 text-sigil-accent bg-sigil-accent/10">
-                  {(s.weight * 100).toFixed(0)}% weight
+                  {s.paused ? "Paused" : `${(s.weight * 100).toFixed(0)}% weight`}
                 </span>
               </div>
               {s.description && (

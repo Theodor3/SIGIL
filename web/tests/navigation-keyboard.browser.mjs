@@ -88,7 +88,7 @@ async function eventually(read, expected, message) {
   assert.deepEqual(actual, expected, message ?? 'state did not settle before the deadline');
 }
 const moreText = async page => (await more(page).textContent()).replace(/\s+/g, ' ').trim();
-const ALL = ['/', '/experiments', '/performance', '/portfolio', '/system', '/research', '/overview', '/signals', '/data', '/compare', '/lab'];
+const ALL = ['/', '/experiments', '/performance', '/portfolio', '/system', '/dev-board', '/research', '/overview', '/signals', '/data', '/compare', '/lab'];
 
 test('desktop sidebar: named landmark, every page reachable by Tab in order, current page announced', async () => {
   const { page, problems } = await openPage(DESKTOP, '/system');
@@ -100,7 +100,7 @@ test('desktop sidebar: named landmark, every page reachable by Tab in order, cur
   for (let index = 0; index < ALL.length; index += 1) { order.push((await focused(page))?.href); await page.keyboard.press('Tab'); }
   assert.deepEqual(order, ALL);
   assert.deepEqual(await currentPages(page), ['/system']);
-  await links.nth(10).focus(); await page.keyboard.press('Enter');
+  await links.nth(ALL.indexOf('/lab')).focus(); await page.keyboard.press('Enter');
   await page.waitForURL(`${origin}/lab`);
   await eventually(() => currentPages(page), ['/lab']);
   assert.equal((await focused(page))?.href, '/lab', 'focus stays on the activated link');
@@ -117,7 +117,7 @@ test('phone More menu: opens from the keyboard and every page in it is reachable
   await more(page).focus(); await page.keyboard.press('Enter');
   assert.equal(await menuOpen(page), true);
   const order = [];
-  for (let index = 0; index < 7; index += 1) { await page.keyboard.press('Tab'); order.push((await focused(page))?.href); }
+  for (let index = 4; index < ALL.length; index += 1) { await page.keyboard.press('Tab'); order.push((await focused(page))?.href); }
   assert.deepEqual(order, ALL.slice(4));
   clean(problems);
 });
@@ -126,7 +126,7 @@ test('phone More menu: Escape closes it and returns focus to the More control', 
   const { page, problems } = await openPage(PHONE, '/');
   await more(page).focus(); await page.keyboard.press('Enter');
   await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
-  assert.equal((await focused(page))?.href, '/research');
+  assert.equal((await focused(page))?.href, '/dev-board');
   await page.keyboard.press('Escape');
   assert.equal(await menuOpen(page), false, 'Escape closes the menu');
   assert.equal((await focused(page))?.tag, 'summary', 'focus returns to More');

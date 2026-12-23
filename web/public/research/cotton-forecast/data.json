@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "marketingYear": "2026/27",
+  "units": "thousands of 480-lb bales",
+  "november": {
+    "reportMonth": "2026-11",
+    "datePrecision": "month",
+    "actualFirstPublicAt": null,
+    "historicalFirstReceivedAt": null
+  },
+  "december": {
+    "reportMonth": "2026-12",
+    "datePrecision": "month",
+    "actualFirstPublicAt": null,
+    "historicalFirstReceivedAt": null
+  },
+  "selection": "Eight countries with a nonzero production or export change in the December summary for MY 2026/27; World retained separately. Not a complete all-country layer.",
+  "rows": [
+    {
+      "iso3": "AUS",
+      "country": "Australia",
+      "production": {
+        "november": 3500,
+        "december": 3700,
+        "change": 200
+      },
+      "exports": {
+        "november": 4500,
+        "december": 4500,
+        "change": 0
+      },
+      "sourceRows": {
+        "november": "Australia                       375        3,500           0        7,366           0         -125        4,500        2,991",
+        "december": "Australia                       400        3,700           0        7,566           0         -125        4,500        3,191"
+      }
+    },
+    {
+      "iso3": "BRA",
+      "country": "Brazil",
+      "production": {
+        "november": 19000,
+        "december": 19000,
+        "change": 0
+      },
+      "exports": {
+        "november": 16000,
+        "december": 16500,
+        "change": 500
+      },
+      "sourceRows": {
+        "november": "Brazil                          2,000       19,000           5       22,609        3,400           0       16,000        3,209",
+        "december": "Brazil                          2,000       19,000           5       22,609        3,300           0       16,500        2,809"
+      }
+    },
+    {
+      "iso3": "CMR",
+      "country": "Cameroon",
+      "production": {
+        "november": 530,
+        "december": 400,
+        "change": -130
+      },
+      "exports": {
+        "november": 525,
+        "december": 475,
+        "change": -50
+      },
+      "sourceRows": {
+        "november": "Cameroon                     200         530           0         759          20           0         525         214",
+        "december": "Cameroon                     210         400           0         629          20           0         475         134"
+      }
+    },
+    {
+      "iso3": "CIV",
+      "country": "Cote d'Ivoire",
+      "production": {
+        "november": 610,
+        "december": 740,
+        "change": 130
+      },
+      "exports": {
+        "november": 700,
+        "december": 775,
+        "change": 75
+      },
+      "sourceRows": {
+        "november": "Cote d'Ivoire                   350         610           0         794          10           0         700          84",
+        "december": "Cote d'Ivoire                   350         740           0         924          10           0         775         139"
+      }
+    },
+    {
+      "iso3": "IND",
+      "country": "India",
+      "production": {
+        "november": 23500,
+        "december": 22500,
+        "change": -1000
+      },
+      "exports": {
+        "november": 1500,
+        "december": 1500,
+        "change": 0
+      },
+      "sourceRows": {
+        "november": "India                         11,500       23,500        3,300       37,932       26,500           0        1,500        9,932",
+        "december": "India                         11,100       22,500        4,000       36,682       27,000           0        1,500        8,182"
+      }
+    },
+    {
+      "iso3": "MLI",
+      "country": "Mali",
+      "production": {
+        "november": 850,
+        "december": 600,
+        "change": -250
+      },
+      "exports": {
+        "november": 900,
+        "december": 700,
+        "change": -200
+      },
+      "sourceRows": {
+        "november": "Mali                          490         850           0        1,154          25           0         900         229",
+        "december": "Mali                          400         600           0         884          25           0         700         159"
+      }
+    },
+    {
+      "iso3": "TUR",
+      "country": "Turkey",
+      "production": {
+        "november": 2050,
+        "december": 2050,
+        "change": 0
+      },
+      "exports": {
+        "november": 600,
+        "december": 700,
+        "change": 100
+      },
+      "sourceRows": {
+        "november": "Turkey                        265        2,050        5,300        8,504        6,800           0         600        1,104",
+        "december": "Turkey                        265        2,050        5,300        8,504        6,700           0         700        1,104"
+      }
+    },
+    {
+      "iso3": "USA",
+      "country": "United States",
+      "production": {
+        "november": 13175,
+        "december": 12645,
+        "change": -530
+      },
+      "exports": {
+        "november": 12300,
+        "december": 12500,
+        "change": 200
+      },
+      "sourceRows": {
+        "november": "United States                   3,304       13,175           5       17,330        1,400           -70       12,300        3,700",
+        "december": "United States                   3,304       12,645           5       16,800        1,300           0       12,500        3,000"
+      }
+    },
+    {
+      "iso3": "WORLD",
+      "country": "World",
+      "production": {
+        "november": 117479,
+        "december": 115899,
+        "change": -1580
+      },
+      "exports": {
+        "november": 44819,
+        "december": 45444,
+        "change": 625
+      },
+      "sourceRows": {
+        "november": "World                        29,535      117,479       44,818      237,937      122,746         -195       44,819       70,567",
+        "december": "World                        29,058      115,899       45,443      235,938      122,896         -125       45,444       67,723"
+      }
+    }
+  ]
+}

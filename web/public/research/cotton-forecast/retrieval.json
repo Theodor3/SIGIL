@@ -1,0 +1,26 @@
+[
+  {
+    "file": "cotton-december-2026.pdf",
+    "url": "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf",
+    "started": "2026-12-22T22:55:19.286Z",
+    "receivedAt": "2026-12-22T22:55:19.744Z",
+    "bytes": 596388,
+    "sha256": "0cf3bfa4a5c6c66a150facc723557bf641d759faefcb8ad74a4160c9f33b7249"
+  },
+  {
+    "file": "cotton-november-2026.pdf",
+    "url": "https://apps.fas.usda.gov/psdonline/circulars/2026/11/cotton.pdf",
+    "started": "2026-12-22T22:55:19.744Z",
+    "receivedAt": "2026-12-22T22:55:19.854Z",
+    "bytes": 649323,
+    "sha256": "915cdb33148682d29e09ef0da308b9e5dbea8d9114131616e5994e1131a2b6a6"
+  },
+  {
+    "file": "natural-earth-countries-5.1.1.geojson",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_admin_0_countries.geojson",
+    "started": "2026-12-22T22:55:19.855Z",
+    "receivedAt": "2026-12-22T22:55:20.101Z",
+    "bytes": 838726,
+    "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "states": 18,
+  "numericCells": 72,
+  "uniqueStates": 18,
+  "iowa": {
+    "state": "Iowa",
+    "priorYear": 81,
+    "priorWeek": 47,
+    "current": 57,
+    "average": 70,
+    "gap": -13,
+    "change": 10
+  },
+  "rawSha256": "e977ff669d67c8107164e731e242d0279ec4ea19b127c919b87347eff37b474b",
+  "checks": [
+    "exact table boundaries",
+    "expected printed headers",
+    "18 unique named states",
+    "four integer cells per state within 0–100",
+    "Iowa independent expected values",
+    "gap=current-average; change=current-priorWeek for every row"
+  ],
+  "builtAt": "2026-12-21T06:57:01.871Z"
+}

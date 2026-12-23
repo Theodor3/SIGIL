@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api import cache
+from api.config.settings import settings as signal_settings
 from api.db import get_db
 from api.db.models import PipelineRun, SignalPrediction, Trade
 from api.model.score_snapshot import read_run_scores
@@ -128,9 +129,11 @@ async def get_dashboard_data(db: AsyncSession = Depends(get_db), view: Literal["
     signal_health = []
     for sig in signals.values():
         stats = eval_stats.get(sig.name, {})
+        paused = _paused(sig.name)
         signal_health.append({
             **sig.meta(),
-            "weight": round(resolved_weights.get(sig.name, sig.default_weight), 4),
+            "paused": paused,
+            "weight": 0 if paused else round(resolved_weights.get(sig.name, sig.default_weight), 4),
             "group": sig_to_group.get(sig.name, "ungrouped"),
             "prediction_count": counts.get(sig.name, 0),
             "eval_stats": stats,
@@ -220,12 +223,17 @@ async def get_dashboard_data(db: AsyncSession = Depends(get_db), view: Literal["
     return payload
 
 
+def _paused(name: str) -> bool:
+    return name == "llm_conviction" and not signal_settings.enable_paid_claude_scoring
+
+
 @router.get("/signals")
 async def list_signals():
     from api.signals.registry import get_registry
 
     signals = get_registry()
     return [
-        {"name": s.name, "version": s.version, "weight": s.default_weight, "description": s.describe()}
+        {"name": s.name, "version": s.version, "paused": _paused(s.name),
+         "weight": 0 if _paused(s.name) else s.default_weight, "description": s.describe()}
         for s in signals.values()
     ]

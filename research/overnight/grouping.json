@@ -1,0 +1,148 @@
+{
+  "top_ideas": [
+    {
+      "ticker": "NVDA",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "JPM",
+      "sector": "Financials"
+    },
+    {
+      "ticker": "AMZN",
+      "sector": "Consumer"
+    },
+    {
+      "ticker": "XOM",
+      "sector": "Energy"
+    },
+    {
+      "ticker": "MSFT",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "LLY",
+      "sector": "Health care"
+    },
+    {
+      "ticker": "CAT",
+      "sector": "Industrials"
+    },
+    {
+      "ticker": "AVGO",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "GE",
+      "sector": "Industrials"
+    },
+    {
+      "ticker": "V",
+      "sector": "Financials"
+    },
+    {
+      "ticker": "COST",
+      "sector": "Consumer"
+    },
+    {
+      "ticker": "CVX",
+      "sector": "Energy"
+    },
+    {
+      "ticker": "ORCL",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "MA",
+      "sector": "Financials"
+    },
+    {
+      "ticker": "ABBV",
+      "sector": "Health care"
+    },
+    {
+      "ticker": "WMT",
+      "sector": "Consumer"
+    },
+    {
+      "ticker": "DE",
+      "sector": "Industrials"
+    },
+    {
+      "ticker": "NKE",
+      "sector": "Consumer"
+    },
+    {
+      "ticker": "BAC",
+      "sector": "Financials"
+    },
+    {
+      "ticker": "CRM",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "RTX",
+      "sector": "Industrials"
+    },
+    {
+      "ticker": "JNJ",
+      "sector": "Health care"
+    },
+    {
+      "ticker": "WFC",
+      "sector": "Financials"
+    },
+    {
+      "ticker": "AAPL",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "PFE",
+      "sector": "Health care"
+    },
+    {
+      "ticker": "COP",
+      "sector": "Energy"
+    },
+    {
+      "ticker": "HD",
+      "sector": "Consumer"
+    },
+    {
+      "ticker": "GS",
+      "sector": "Financials"
+    },
+    {
+      "ticker": "SLB",
+      "sector": "Energy"
+    },
+    {
+      "ticker": "MRK",
+      "sector": "Health care"
+    },
+    {
+      "ticker": "BA",
+      "sector": "Industrials"
+    },
+    {
+      "ticker": "AMD",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "TSLA",
+      "sector": "Consumer"
+    },
+    {
+      "ticker": "INTC",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "UNH",
+      "sector": "Health care"
+    },
+    {
+      "ticker": "OXY",
+      "sector": "Energy"
+    }
+  ]
+}

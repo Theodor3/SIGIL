@@ -14,7 +14,8 @@ from api.data.fmp import FMPProvider
 from api.data.universe import SEED_UNIVERSE, fetch_universe_tickers, screen_universe
 from api.data.yahoo import YahooProvider
 from api.db.models import PipelineRun, SignalPrediction
-from api.model.scorer import score_universe
+from api.model.scorer import score_universe, research_rankings
+from api.model.signal_scope import route_outputs, policies
 from api.model.score_snapshot import build_score_snapshot
 from api.regime.detector import detect_regime
 from api.signals.registry import get_registry
@@ -132,7 +133,9 @@ async def run_pipeline(db: AsyncSession) -> dict:
 
     run = PipelineRun(id=run_id, started_at=started_at, status="running")
     db.add(run)
-    await db.flush()
+    # Publish the in-progress marker before provider IO. Other sessions
+    # must not trade the preceding run while this decision is incomplete.
+    await db.commit()
 
     try:
         from api.data.registry import SourceStatus, update_source_status
@@ -145,8 +148,8 @@ async def run_pipeline(db: AsyncSession) -> dict:
 
         # Watchlist tickers are force-included in the universe (and jump
         # the screening-refresh queue); an empty watchlist is a no-op
-        from api.routes.watchlist import get_watchlist_tickers
-        watchlist = await get_watchlist_tickers(db)
+        from api.model.portfolio_inputs import strict_watchlist
+        watchlist = sorted(await strict_watchlist(db))
         if watchlist:
             universe_set = set(universe)
             universe += [t for t in watchlist if t not in universe_set]
@@ -493,6 +496,8 @@ async def run_pipeline(db: AsyncSession) -> dict:
         # so Claude studies the actual portfolio candidates instead of the
         # first N names in screening order.
         registry = get_registry()
+        if set(policies()) - registry.keys():
+            raise ValueError("Unknown signal in signal_scopes.json")
         signal_outputs = {}
         for sig_name, signal in registry.items():
             if sig_name == "llm_conviction":
@@ -505,7 +510,7 @@ async def run_pipeline(db: AsyncSession) -> dict:
             except Exception as e:
                 print(f"Signal {sig_name} failed: {e}")
 
-        if "llm_conviction" in registry:
+        if "llm_conviction" in registry and settings.enable_paid_claude_scoring:
             try:
                 prelim_weights = {n: s.default_weight for n, s in registry.items()}
                 prelim = score_universe(signal_outputs, prelim_weights, regime)
@@ -520,7 +525,17 @@ async def run_pipeline(db: AsyncSession) -> dict:
 
         # Phase 7: Store predictions. Conservative decision time after every signal finished.
         prediction_decision_at = datetime.now(timezone.utc).isoformat()
-        for sig_name, outputs in signal_outputs.items():
+        routed = route_outputs(signal_outputs, prediction_decision_at, bucket)
+        # If a configured research signal failed or emitted nothing, don't
+        # authorize trading a silently reduced set of legacy predictions.
+        missing_scopes = sum(not signal_outputs.get(name) for name in policies())
+        if missing_scopes:
+            routed.rejected["missing_scoped_outputs"] += missing_scopes
+        portfolio_mode = "research_only" if routed.groups or routed.rejected else "legacy"
+        captured_watch = set(watchlist)
+        # The evaluator and the order builder both replay SignalPrediction.
+        # Only legacy outputs belong in that table.
+        for sig_name, outputs in routed.legacy.items():
             signal = registry[sig_name]
             for out in outputs:
                 pred = SignalPrediction(
@@ -533,6 +548,8 @@ async def run_pipeline(db: AsyncSession) -> dict:
                     confidence=out.confidence,
                     metadata_={**(out.metadata or {}), "_sigil_provenance": {
                         "evaluation_protocol": "post_decision_daily_v1",
+                        "portfolio_mode": portfolio_mode,
+                        "watchlist_only": out.ticker in captured_watch,
                         "decision_at": prediction_decision_at,
                         "input_available_at": snapshot_provenance.get("captured_at") if snapshot_provenance else None,
                         "context_snapshot": snapshot_provenance,
@@ -543,11 +560,12 @@ async def run_pipeline(db: AsyncSession) -> dict:
 
         # Phase 8: Score universe
         weights = {sig_name: signal.default_weight for sig_name, signal in registry.items()}
-        scored = score_universe(signal_outputs, weights, regime)
+        scored = score_universe(routed.legacy, weights, regime)
+        research = research_rankings(routed, weights, regime)
 
-        # Display-only capture; scoring and returned trading inputs stay unchanged.
+        # Portfolio replay checks this archive before consuming stored predictions.
         run.score_snapshot = build_score_snapshot(
-            run_id, scored, fundamentals, datetime.now(timezone.utc).isoformat()
+            run_id, scored, fundamentals, prediction_decision_at, routed=routed, rankings=research
         )
 
         # Finalize run

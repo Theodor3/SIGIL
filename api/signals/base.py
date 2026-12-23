@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import TYPE_CHECKING
+
+from api.model.signal_scope import SignalScope, scope_meta
 
 if TYPE_CHECKING:
     from api.data.context import PipelineContext
@@ -14,6 +17,10 @@ class SignalOutput:
     score: float
     confidence: float
     metadata: dict = field(default_factory=dict)
+    # Scope and both explicit clocks are required for research horizons.
+    scope: SignalScope | None = None
+    available_at: datetime | None = None
+    expires_at: datetime | None = None
 
 
 class Signal(ABC):
@@ -65,4 +72,5 @@ class Signal(ABC):
             "category": self.category,
             "description": self.description,
             "tags": self.tags,
+            "scope": scope_meta(self.name),
         }

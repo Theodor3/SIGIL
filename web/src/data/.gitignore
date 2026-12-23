@@ -1,0 +1,3 @@
+# Keep original price and order book captures outside published replay bundles.
+/crossMarket.json
+/fedDepth.json

@@ -1,0 +1,20 @@
+{
+  "name": "sigil-perspective",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@perspective-dev/client": "5.13.0",
+    "@perspective-dev/server": "5.13.0",
+    "@perspective-dev/viewer": "5.13.0",
+    "@perspective-dev/viewer-datagrid": "5.13.0",
+    "@perspective-dev/viewer-charts": "5.13.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}

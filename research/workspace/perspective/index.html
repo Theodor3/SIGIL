@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sigil · Perspective</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;display:flex;flex-direction:column;height:100dvh;min-height:540px;background:#10221e;color:#edf5e8;font:14px/1.5 system-ui,sans-serif}
+    header{padding:20px clamp(12px,3vw,38px);border-bottom:1px solid #405e50}
+    h1{margin:6px 0;font:normal clamp(22px,3vw,34px) Georgia,serif}p{margin:4px 0 14px;color:#bccec5}
+    small{font-size:11px;letter-spacing:.13em;color:#c8eaa6;font-weight:650}
+    nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    input,button{max-width:100%;background:#203c32;color:#eaf2ec;border:1px solid #547665;border-radius:6px;padding:8px 12px;font:inherit}
+    button:enabled{cursor:pointer}button[aria-pressed=true]{color:#143128;background:#c0e5a4}button:disabled{opacity:.5}
+    #status{margin:6px 0 0;font-size:13px}#status[data-error=true]{color:#ffbb96}
+    main{flex:1;display:flex;min-height:0;background:#161c22}perspective-viewer{flex:1;min-width:0}
+  </style>
+</head>
+<body>
+  <header>
+    <small>SIGIL / LOCAL ANALYSIS</small>
+    <h1>Explore a study in Perspective</h1>
+    <p id="description">Choose a .desk.json export from Studies. Your browser processes the table on this device.</p>
+    <nav aria-label="Sigil examples" style="margin-bottom:10px">
+      <button disabled data-table="ivv">IVV holdings</button>
+      <button disabled data-table="options">QuantLib scenarios</button>
+      <button disabled data-table="ranked">Factor matches</button>
+      <button disabled data-table="history">Monthly history</button>
+    </nav>
+    <nav aria-label="Table controls">
+      <input type="file" aria-label="Load a Sigil workspace file" accept=".json,application/json" disabled>
+      <button id="rows" disabled>Rows</button>
+      <button id="pivot" disabled>Pivot</button>
+      <button id="configure" disabled>Choose a chart or edit columns</button>
+    </nav>
+    <p id="status" role="status">Starting the local data engine…</p>
+  </header>
+  <main></main>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>

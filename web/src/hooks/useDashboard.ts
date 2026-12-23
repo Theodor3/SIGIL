@@ -2,9 +2,11 @@ import type { ScoreStatus } from "../lib/savedScores";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface SignalInfo {
+  scope?: import("../lib/signalHorizons").SignalScope;
   name: string;
   version: string;
   weight: number;
+  paused?: boolean;
   category: string;
   group: string;
   description: string;

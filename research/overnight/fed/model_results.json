@@ -1,0 +1,141 @@
+{
+  "started_utc": "2026-12-22T08:13:36.398472+00:00",
+  "model": "gemma-4-26B-A4B-it-QAT-Q4_0.gguf",
+  "model_bytes": 14439363264,
+  "backend": "llama.cpp-win-x86_64-nvidia-cuda12-avx2-2.89.0",
+  "compute": "CPU only, six threads, local loopback, no tools",
+  "prompt_sha256": "d1f73cd516db06244a0d0394dbd87a959b9ca0c3ae5bbeb32cc498e2528bd39c",
+  "temperature": 0,
+  "usage": "Four hand-picked extraction checks only. No market predictions.",
+  "cases": [
+    {
+      "date": "20220316",
+      "source": {
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+        "final_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+        "sha256": "88499bf1734e777303c2365fca3f77f482b22dcc23a7e5d371401a358b57e49f",
+        "retrieved_utc": "2026-12-22T08:12:42.931187+00:00",
+        "bytes": 83941,
+        "stated_release_utc": "2022-03-16T18:00:00+00:00"
+      },
+      "gold": [
+        "raise",
+        0.25,
+        0.5
+      ],
+      "prediction": [
+        "raise",
+        0.25,
+        0.5
+      ],
+      "match": true,
+      "seconds": 8.797,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 535,
+        "total_tokens": 576,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "raw_answer": "{\n  \"action\": \"raise\",\n  \"lower_pct\": 0.25,\n  \"upper_pct\": 0.5\n}"
+    },
+    {
+      "date": "20240612",
+      "source": {
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm",
+        "final_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm",
+        "sha256": "f99912a51bd608d24a6e953141328f1a16bc51aeb6588e2fc670a9f0aac53f39",
+        "retrieved_utc": "2026-12-22T08:12:43.658099+00:00",
+        "bytes": 84136,
+        "stated_release_utc": "2024-06-12T18:00:00+00:00"
+      },
+      "gold": [
+        "hold",
+        5.25,
+        5.5
+      ],
+      "prediction": [
+        "hold",
+        5.25,
+        5.5
+      ],
+      "match": true,
+      "seconds": 8.297,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 531,
+        "total_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 18
+        }
+      },
+      "raw_answer": "{\n  \"action\": \"hold\",\n  \"lower_pct\": 5.25,\n  \"upper_pct\": 5.5\n}"
+    },
+    {
+      "date": "20240918",
+      "source": {
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+        "final_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+        "sha256": "0c025aae9180636280d4db550ce5241257b8f64cd4249cba39981873166048a6",
+        "retrieved_utc": "2026-12-22T08:12:44.360828+00:00",
+        "bytes": 84215,
+        "stated_release_utc": "2024-09-18T18:00:00+00:00"
+      },
+      "gold": [
+        "cut",
+        4.75,
+        5
+      ],
+      "prediction": [
+        "cut",
+        4.75,
+        5.0
+      ],
+      "match": true,
+      "seconds": 8.578,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 545,
+        "total_tokens": 586,
+        "prompt_tokens_details": {
+          "cached_tokens": 17
+        }
+      },
+      "raw_answer": "{\n  \"action\": \"cut\",\n  \"lower_pct\": 4.75,\n  \"upper_pct\": 5.0\n}"
+    },
+    {
+      "date": "20241218",
+      "source": {
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm",
+        "final_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm",
+        "sha256": "145ce06feff761cca729da2af0cd5324d269d0c4b721bdab9e325646d736a4ce",
+        "retrieved_utc": "2026-12-22T08:12:45.089670+00:00",
+        "bytes": 84143,
+        "stated_release_utc": "2024-12-18T19:00:00+00:00"
+      },
+      "gold": [
+        "cut",
+        4.25,
+        4.5
+      ],
+      "prediction": [
+        "cut",
+        4.25,
+        4.5
+      ],
+      "match": true,
+      "seconds": 8.422,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 544,
+        "total_tokens": 585,
+        "prompt_tokens_details": {
+          "cached_tokens": 28
+        }
+      },
+      "raw_answer": "{\n  \"action\": \"cut\",\n  \"lower_pct\": 4.25,\n  \"upper_pct\": 4.5\n}"
+    }
+  ],
+  "exact_matches": 4
+}

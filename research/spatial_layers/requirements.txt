@@ -1,0 +1,2 @@
+-r ../factor_lab/requirements.txt
+Pillow>=10

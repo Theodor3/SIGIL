@@ -6,6 +6,8 @@ COPY api/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY api/ ./api/
+COPY research/dev_board/__init__.py research/dev_board/store.py ./research/dev_board/
+COPY .swarm/board.json ./.swarm/board.json
 
 # Serve built frontend from FastAPI in production
 COPY web/dist/ ./web/dist/

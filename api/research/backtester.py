@@ -14,6 +14,7 @@ from datetime import date, datetime, timedelta
 
 from api.research.context_store import list_snapshot_dates, load_context, context_receipt
 from api.signals.registry import get_registry
+from api.model.signal_scope import marked, policies
 from api.research.timing import aware_time, post_decision_window, completed_market_date
 from api.tracker.evaluator import (
     BENCHMARK,
@@ -54,6 +55,8 @@ async def backtest_signal(
     if signal is None:
         return {"error": f"unknown signal: {signal_name}"}
 
+    if signal_name in policies():
+        return {"error": "Scoped research signals require an exact-horizon evaluation"}
     if getattr(signal, "replay_safe", False) is not True:
         return {"error": "Signal is not certified deterministic and context-only; replay disabled", "result_kind": "directional_forecast_not_paper_execution"}
     all_dates = list_snapshot_dates()
@@ -95,6 +98,8 @@ async def backtest_signal(
             print(f"[backtest] {signal_name} failed on {d}: {e}")
             continue
         replayed += 1
+        if any(marked(out) for out in outputs):
+            return {"error": "Scoped research signals require an exact-horizon evaluation"}
         for out in outputs:
             output_counts['outputs_seen'] += 1
             score = getattr(out, 'score', None)

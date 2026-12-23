@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from math import isfinite
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import case, func, select
@@ -13,6 +14,7 @@ from api.db.models import Trade
 from api.db.state import set_state
 from api.execution.alpaca_broker import AlpacaBroker
 from api.execution.rebalancer import compute_rebalance
+from api.model.portfolio_inputs import UnsafePortfolioRun, latest_inputs, still_current
 
 router = APIRouter(prefix="/api/portfolio", tags=["portfolio"])
 
@@ -136,72 +138,30 @@ async def get_portfolio(db: AsyncSession = Depends(get_db)):
 @router.post("/generate-targets")
 async def generate_targets(db: AsyncSession = Depends(get_db)):
     """Generate portfolio targets from latest pipeline run."""
-    from api.db.models import PipelineRun, SignalPrediction
     from api.model.portfolio import construct_portfolio
-    from api.signals.registry import get_registry
 
-    # Get latest completed run
-    run_q = await db.execute(
-        select(PipelineRun)
-        .where(PipelineRun.status == "completed")
-        .order_by(PipelineRun.started_at.desc())
-        .limit(1)
-    )
-    latest_run = run_q.scalar_one_or_none()
-    if not latest_run:
-        return {"error": "No completed pipeline run found", "targets": []}
+    try:
+        inputs = await latest_inputs(db)
+    except UnsafePortfolioRun as exc:
+        return {"error": str(exc), "targets": []}
 
-    # Get predictions
-    preds_q = await db.execute(
-        select(SignalPrediction).where(SignalPrediction.run_id == latest_run.id)
-    )
-    preds = preds_q.scalars().all()
-
-    signals = get_registry()
-    weights = {s.name: s.default_weight for s in signals.values()}
-
-    # Rebuild SignalOutputs and use the real scorer (includes regime tilts)
-    from api.signals.base import SignalOutput
-    from api.model.scorer import score_universe
-    from api.regime.detector import policy_for
-
-    signal_outputs: dict[str, list[SignalOutput]] = {}
-    for p in preds:
-        signal_outputs.setdefault(p.signal_name, []).append(
-            SignalOutput(ticker=p.ticker, score=p.score, confidence=p.confidence, metadata=p.metadata_ or {})
-        )
-
-    # Build a regime snapshot from the run's stored regime
-    from api.regime.models import RegimeSnapshot
-    from datetime import date
-    regime_id = latest_run.regime_id or "risk_on"
-    exposure, tilts = policy_for(regime_id)
-    regime = RegimeSnapshot(
-        as_of_date=date.today(),
-        regime_id=regime_id,
-        confidence=latest_run.regime_confidence or 0.5,
-        recommended_gross_exposure=exposure,
-        factor_tilts=tilts,
-    )
-    scored = score_universe(signal_outputs, weights, regime)
-
-    # Watchlist tickers are research-only — never portfolio candidates
-    from api.routes.watchlist import get_watchlist_tickers
-    watch = set(await get_watchlist_tickers(db))
-    if watch:
-        scored = [s for s in scored if s.ticker not in watch]
-
+    scored, tickers = inputs.scored, inputs.candidates
     account = await _broker.get_account()
-    tickers = [s.ticker for s in scored[:20] if s.eligible]
+    if not isfinite(account.equity) or account.equity <= 0:
+        return {"error": "Invalid account equity", "targets": []}
     prices = await _broker.get_prices(tickers)
+    if any(not prices.get(t) or not isfinite(prices[t]) or prices[t] <= 0 for t in tickers):
+        return {"error": "Incomplete candidate prices", "targets": []}
 
     from api.data.sectors import sectors_for_construction
     sectors = await sectors_for_construction(db, tickers)
 
     targets = construct_portfolio(scored, account.equity, prices, sectors)
+    if not targets or not await still_current(db, inputs):
+        return {"error": "Empty targets or changed run or watchlist", "targets": []}
 
     return {
-        "run_id": latest_run.id,
+        "run_id": inputs.run_id,
         "capital": account.equity,
         "is_demo": _broker.is_demo,
         "targets": [
@@ -615,74 +575,47 @@ async def close_all_trades(db: AsyncSession = Depends(get_db)):
 
 
 async def _build_rebalance_inputs(db: AsyncSession):
-    """Shared logic: get current positions, target weights, prices, regime."""
-    from api.db.models import PipelineRun, SignalPrediction
+    """Select one run. Never fall back to an older book on rejection."""
+    try:
+        inputs = await latest_inputs(db)
+    except UnsafePortfolioRun as exc:
+        return None, str(exc)
+    return await _price_rebalance(db, inputs)
+
+
+async def _price_rebalance(db, inputs):
+    """Price the pinned run again after a pending-order cancellation."""
     from api.model.portfolio import construct_portfolio
-    from api.signals.registry import get_registry
-    from api.signals.base import SignalOutput
-    from api.model.scorer import score_universe
-    from api.regime.detector import policy_for
-    from api.regime.models import RegimeSnapshot
-    from datetime import date
 
-    run_q = await db.execute(
-        select(PipelineRun)
-        .where(PipelineRun.status == "completed")
-        .order_by(PipelineRun.started_at.desc())
-        .limit(1)
-    )
-    latest_run = run_q.scalar_one_or_none()
-    if not latest_run:
-        return None, "No completed pipeline run found"
-
-    preds_q = await db.execute(
-        select(SignalPrediction).where(SignalPrediction.run_id == latest_run.id)
-    )
-    preds = preds_q.scalars().all()
-
-    signals = get_registry()
-    weights = {s.name: s.default_weight for s in signals.values()}
-
-    signal_outputs: dict[str, list[SignalOutput]] = {}
-    for p in preds:
-        signal_outputs.setdefault(p.signal_name, []).append(
-            SignalOutput(ticker=p.ticker, score=p.score, confidence=p.confidence, metadata=p.metadata_ or {})
-        )
-
-    regime_id = latest_run.regime_id or "risk_on"
-    exposure, tilts = policy_for(regime_id)
-    regime = RegimeSnapshot(
-        as_of_date=date.today(),
-        regime_id=regime_id,
-        confidence=latest_run.regime_confidence or 0.5,
-        recommended_gross_exposure=exposure,
-        factor_tilts=tilts,
-    )
-    scored = score_universe(signal_outputs, weights, regime)
-
-    # Watchlist tickers are research-only — never portfolio candidates
-    from api.routes.watchlist import get_watchlist_tickers
-    watch = set(await get_watchlist_tickers(db))
-    if watch:
-        scored = [s for s in scored if s.ticker not in watch]
-
+    scored, eligible_tickers = inputs.scored, inputs.candidates
+    regime = inputs.regime
     account = await _broker.get_account()
+    if (not isfinite(account.equity) or account.equity <= 0
+            or not isfinite(account.portfolio_value) or account.portfolio_value <= 0
+            or not isfinite(account.cash)):
+        return None, "Invalid account values"
     positions = await _broker.get_positions()
-
-    eligible_tickers = [s.ticker for s in scored[:20] if s.eligible]
     held_tickers = [p.ticker for p in positions]
+    # A symbol omitted from both targets and ranks means a forced exit to
+    # the planner. A research exclusion is never an instruction to sell.
+    if (inputs.watch | inputs.captured_watch).intersection(held_tickers):
+        return None, "A held position is excluded by the research watchlist"
     all_tickers = list(set(eligible_tickers + held_tickers))
     # Keep the two-sided quotes, not just the mid: these are the decision-point
     # reference the shortfall decomposition measures delay against, and the sell-side
     # limit collar needs the bid.
     quotes = await _broker.get_quotes(all_tickers) if all_tickers else {}
-    prices = {t: q.mid for t, q in quotes.items() if q.mid and q.mid > 0}
+    prices = {t: q.mid for t, q in quotes.items() if q.mid and isfinite(q.mid) and q.mid > 0}
+    if not all(t in prices for t in eligible_tickers):
+        return None, "Incomplete candidate quotes"
 
     from api.data.sectors import sectors_for_construction
     sectors = await sectors_for_construction(db, eligible_tickers)
 
     targets = construct_portfolio(scored, account.equity, prices, sectors)
     target_weights = {t.ticker: t.weight for t in targets}
+    if not target_weights or not any(weight > 0 for weight in target_weights.values()):
+        return None, "No executable portfolio targets"
 
     current_positions = {
         p.ticker: {"shares": p.qty, "market_value": p.market_value}
@@ -698,8 +631,9 @@ async def _build_rebalance_inputs(db: AsyncSession):
         "prices": prices,
         "quotes": quotes,
         "exposure": exposure,
-        "regime_id": regime_id,
-        "run_id": latest_run.id,
+        "regime_id": regime.regime_id,
+        "run_id": inputs.run_id,
+        "inputs": inputs,
         "targets": targets,
         "ranks": {s.ticker: i + 1 for i, s in enumerate(scored)},
         # Kept so the sector preview can re-run construction on the same inputs
@@ -830,14 +764,11 @@ async def rebalance_preview(db: AsyncSession = Depends(get_db)):
 
 @router.post("/rebalance/execute")
 async def rebalance_execute(db: AsyncSession = Depends(get_db)):
-    """Execute the rebalance plan — cancel-and-replace, sells first, then buys.
+    """Validate a complete portfolio decision before any cancellation or order."""
+    return await _execute_rebalance(db)
 
-    Pending orders are cancelled before planning: the planner prices the
-    account as if nothing is in flight, so a queued set from an earlier
-    click (e.g. pre-market) would stack with this plan and fill on top of
-    it at the open. Repeated clicks now mean "replace the plan", never
-    "add another one".
-    """
+
+async def _execute_rebalance(db, *, expected_inputs=None):
     # Refuse to trade outside the regular session, before cancelling anything or
     # planning. The scheduler already defers until the open, but it is not the only
     # caller -- this endpoint is also the Rebalance button, and a click at 06:37 ET
@@ -864,13 +795,28 @@ async def rebalance_execute(db: AsyncSession = Depends(get_db)):
                 "orders": [],
             }
 
-    cancelled = await _broker.cancel_all_orders()
-    if cancelled:
-        print(f"[rebalance] Cancelled {cancelled} pending orders before replanning")
+    def refuse(reason):
+        return {"error": reason, "skipped_reason": "unsafe_targets", "orders": []}
 
     result, error = await _build_rebalance_inputs(db)
     if error:
-        return {"error": error}
+        return refuse(error)
+    inputs = result["inputs"]
+    if expected_inputs is not None and inputs != expected_inputs:
+        return refuse("Portfolio inputs changed since scheduled preview")
+    if not await still_current(db, inputs):
+        return refuse("Run or watchlist changed during preflight")
+
+    # Cancel only after validating targets. Reprice the same decision for
+    # fills that occurred in flight, never substitute a newer run.
+    cancelled = await _broker.cancel_all_orders()
+    if cancelled:
+        print(f"[rebalance] Cancelled {cancelled} pending orders before replanning")
+    result, error = await _price_rebalance(db, inputs)
+    if error:
+        return refuse(error)
+    if not await still_current(db, inputs):
+        return refuse("Run or watchlist changed during repricing")
 
     plan = compute_rebalance(
         current_positions=result["current_positions"],

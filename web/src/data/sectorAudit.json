@@ -1,0 +1,72 @@
+{
+  "sources": 74,
+  "comparisons": 1512,
+  "maxError": 1.942890293094024e-15,
+  "pass": false,
+  "sensitivity": [
+    {
+      "excluded": "None",
+      "stocks": 36,
+      "sectorWins": 17,
+      "sectorPp": 2.5556516165548606,
+      "combinedWins": 4,
+      "combinedPp": -2.0817996517261186
+    },
+    {
+      "excluded": "MSFT and NVDA",
+      "stocks": 34,
+      "sectorWins": 17,
+      "sectorPp": 1.158102709434894,
+      "combinedWins": 7,
+      "combinedPp": -0.4274908277425854
+    },
+    {
+      "excluded": "Consumer",
+      "stocks": 30,
+      "sectorWins": 16,
+      "sectorPp": 1.6213268123072027,
+      "combinedWins": 9,
+      "combinedPp": -0.3277699000684947
+    },
+    {
+      "excluded": "Energy",
+      "stocks": 31,
+      "sectorWins": 21,
+      "sectorPp": 2.726461253623891,
+      "combinedWins": 7,
+      "combinedPp": -0.9098082075937708
+    },
+    {
+      "excluded": "Financials",
+      "stocks": 30,
+      "sectorWins": 15,
+      "sectorPp": 1.0190734433765614,
+      "combinedWins": 3,
+      "combinedPp": -2.447634177800237
+    },
+    {
+      "excluded": "Health care",
+      "stocks": 30,
+      "sectorWins": 17,
+      "sectorPp": 2.443205933336751,
+      "combinedWins": 4,
+      "combinedPp": -2.325011430697149
+    },
+    {
+      "excluded": "Industrials",
+      "stocks": 31,
+      "sectorWins": 16,
+      "sectorPp": 1.9332806486573317,
+      "combinedWins": 2,
+      "combinedPp": -2.9790624720247294
+    },
+    {
+      "excluded": "Technology",
+      "stocks": 28,
+      "sectorWins": 5,
+      "sectorPp": -1.569054808332182,
+      "combinedWins": 1,
+      "combinedPp": -2.895389628574849
+    }
+  ]
+}

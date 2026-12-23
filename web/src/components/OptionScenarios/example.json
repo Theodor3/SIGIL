@@ -1,0 +1,16 @@
+{
+  "format": "sigil.option-input.v1",
+  "label": "Synthetic 100 / 105",
+  "as_of": "2026-12-15",
+  "expiry": "2027-01-14",
+  "holding_days": 1,
+  "spot_usd": 100,
+  "strike_usd": 100,
+  "upper_strike_usd": 105,
+  "multiplier": 100,
+  "rate_pct": 4,
+  "dividend_yield_pct": 0,
+  "volatility_pct": 50,
+  "spot_shocks_pct": [-10, -5, 0, 2, 5, 10],
+  "vol_shocks_pp": [-25, 0, 25]
+}

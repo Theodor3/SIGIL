@@ -10,6 +10,16 @@ def book(at, received, bid=100, ask=102):
 
 
 class QuoteReplay(unittest.TestCase):
+    def test_current_bid_cannot_validate_a_future_or_late_ask(self):
+        now = 10_000
+        bid = Tick("bid", now - 250, now - 200, 100)
+        exact = Tick("ask", now - 50, now, 101)
+        for at in (now + 500, now - 50):
+            self.assertEqual(snapshot([bid, Tick("ask", at, now + 500, 101)], now),
+                             (None, "missing_ask"))
+        self.assertEqual(snapshot([bid, exact], now), ((100, 101), None))
+        self.assertEqual(snapshot([bid, exact], now, start=now - 1000), (None, "missing_ask"))
+
     def test_closed_bin_and_inclusive_decision(self):
         for source, receipt, in_bar in [(0, 0, True), (59, 59, True), (59, 60, False),
                                          (60, 60, False), (-1, 0, False)]:

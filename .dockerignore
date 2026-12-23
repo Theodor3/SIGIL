@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/__pycache__
+**/.venv*
+**/.env*
+**/*.db*
+**/*.sqlite*
+**/*.log
+**/dev-board.json
+.swarm/runtime
+.codex
+.claude
+web/src/data/crossMarket.json
+web/src/data/fedDepth.json

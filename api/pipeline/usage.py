@@ -4,7 +4,7 @@ TOKEN_FIELDS = (
     "input_tokens", "output_tokens", "cache_creation_input_tokens",
     "cache_read_input_tokens",
 )
-NOT_REQUESTED_REASONS = {"no_api_key", "anthropic_not_installed", "not_scored"}
+NOT_REQUESTED_REASONS = {"no_api_key", "anthropic_not_installed", "not_scored", "paid_scoring_disabled"}
 
 
 def summarize_usage(metadata_rows) -> dict:

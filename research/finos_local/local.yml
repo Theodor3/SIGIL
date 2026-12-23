@@ -1,0 +1,74 @@
+# Overlay the pinned FINOS root and Docker Hub Compose files, in that order.
+# !override prevents Compose merging a second, wildcard host port into this list.
+services:
+  mysql:
+    restart: "no"
+  valkey:
+    restart: "no"
+  worker:
+    restart: "no"
+  api:
+    restart: "no"
+    ports: !override ["127.0.0.1:8000:8000"]
+    networks:
+      - workspace
+      - desks
+  web:
+    restart: "no"
+    ports: !override ["127.0.0.1:3000:8080"]
+    environment:
+      BACKEND_URL: http://localhost:8000
+      AI_COPILOT_ENABLED: "false"
+      UI_SHOW_COMPANION_MCP_MODE: "false"
+      ALLOW_HTML_JS_EXECUTION: "false"
+  agent:
+    restart: "no"
+    ports: !reset []
+    environment:
+      AGENT_CORS_ORIGINS: http://localhost:3000
+  agent-mcp:
+    restart: "no"
+  sigil-desks:
+    image: finos/workspace-backend:${WORKSPACE_VERSION:-latest}
+    platform: linux/amd64
+    command: ["python", "-B", "/connector/desks.py"]
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [desks]
+    volumes:
+      - type: bind
+        source: ${SIGIL_FINOS_LOCAL}/desks.py
+        target: /connector/desks.py
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${SIGIL_RESEARCH}/workspace/finos.py
+        target: /connector/finos.py
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${SIGIL_TOOLS_HOME}/tables/ivv-openbb.desk.json
+        target: /data/ivv-openbb.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${SIGIL_TOOLS_HOME}/tables/options.desk.json
+        target: /data/options.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${SIGIL_TOOLS_HOME}/tables/ranked.desk.json
+        target: /data/ranked.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${SIGIL_TOOLS_HOME}/tables/history.desk.json
+        target: /data/history.json
+        read_only: true
+        bind: {create_host_path: false}
+
+networks:
+  desks:
+    internal: true

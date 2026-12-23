@@ -149,6 +149,8 @@ class LLMConvictionSignal(Signal):
 
     @property
     def description(self) -> str:
+        if not settings.enable_paid_claude_scoring:
+            return "Paused by cost policy. No Claude API requests. Prior results remain available."
         return "Claude Haiku synthesizes fundamentals, earnings, insider activity, and alt data into a conviction score"
 
     @property
@@ -156,6 +158,8 @@ class LLMConvictionSignal(Signal):
         return ["llm", "composite", "multi-factor"]
 
     async def compute(self, ctx: PipelineContext) -> list[SignalOutput]:
+        if not settings.enable_paid_claude_scoring:
+            return [SignalOutput(t, 0.5, 0.0, {"reason": "paid_scoring_disabled"}) for t in ctx.universe]
         if not settings.anthropic_api_key:
             return [SignalOutput(t, 0.5, 0.0, {"reason": "no_api_key"}) for t in ctx.universe]
 

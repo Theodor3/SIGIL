@@ -1,0 +1,19 @@
+.tape a.volume-link{color:#c1e9a8;display:inline-block;font-size:14px;margin:0 0 14px;text-decoration:underline;text-underline-offset:4px}
+.volume-replay{margin:25px 0 0;border-top:1px solid var(--edge);padding:25px 0;scroll-margin-top:75px;color:#e6f1ed}
+.volume-replay>small{display:block;letter-spacing:.08em;margin-bottom:10px;color:#95c3bc}
+.volume-replay p b,.volume-row b{color:#f1f2ed}
+.volume-cost{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+.volume-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.volume-cards>div{display:flex;flex-direction:column;background:#16272c;padding:15px;border-radius:8px;font-size:13px;color:#bececf}
+.volume-cards b{color:#edf5e9;font-size:clamp(19px,2.6vw,28px);font-weight:550;margin:3px 0;font-variant-numeric:tabular-nums}
+.volume-plot{display:grid;grid-template-columns:repeat(10,1fr);height:176px;position:relative;background:linear-gradient(to bottom,transparent 49.5%,#536869 49.5% 50%,transparent 50%)}
+.volume-plot>button,.volume-plot>button[aria-pressed=true]{position:relative;padding:0;min-width:0;background:transparent;border:1px solid transparent}
+.volume-plot>button[aria-pressed=true]{border-color:#94bcba;background:#7acea014}
+.volume-plot>button:hover{border-color:#87a8ad}
+.volume-plot i{position:absolute;left:12%;width:76%}
+.volume-plot span{position:absolute;bottom:0;left:0;right:0;color:#b3cbc9;font-size:12px}
+.volume-row{padding:18px;margin:10px 0 14px;background:#16252a;border:1px solid var(--edge);border-radius:9px}
+.volume-row>div{display:grid;grid-template-columns:92px 1fr auto;gap:7px;align-items:baseline;border-top:1px solid var(--edge);font-size:13px;line-height:1.6;padding:7px 0}
+.volume-row>div span{color:#aec3c3;white-space:pre-wrap}
+.volume-replay summary{color:#c1e9a8;cursor:pointer}
+@media(max-width:680px){.volume-cards{grid-template-columns:1fr 1fr}.volume-cards>div,.volume-row{padding:10px}.volume-row>div{grid-template-columns:1fr auto}.volume-row>div span{grid-column:1/-1;grid-row:2}}

@@ -1,0 +1,59 @@
+.sga {
+  --line:#334c4b;
+  min-width:0; margin:20px 0; padding:clamp(12px,2.1vw,22px);
+  color:#cfdfdc; background:#101f21; border:1px solid var(--line); border-radius:14px;
+  font:14px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+.sga .sga-top {display:flex;justify-content:space-between;gap:6px 20px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.sga .sga-top h3 {font:normal clamp(20px,2.3vw,28px)/1.23 Georgia,serif;color:#f5f5e9;margin:0}
+.sga .sga-top span,.sga .sga-note {color:#adbfbc;font-size:12px}
+.sga .sga-body {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(200px,1fr);align-items:center;gap:clamp(12px,3vw,36px)}
+.sga .sga-image {background:#152629;overflow:hidden;border-radius:9px}
+.sga .sga-image svg {width:100%;min-width:0;height:auto;display:block}
+.sga .sga-image svg text {font:bold 24px/1 system-ui,sans-serif}
+.sga .sga-image svg text.sga-light {fill:#fff}
+.sga .sga-image svg text.sga-dark {fill:#142421}
+.sga .sga-region {cursor:pointer}
+.sga .sga-region:hover,.sga .sga-region:focus-visible {stroke:#fff;stroke-width:5px;filter:brightness(1.12)}
+.sga .sga-side {min-width:0}
+.sga .sga-side label {display:block;color:#bad0c9;font-size:13px}
+.sga .sga-side select {display:block;width:100%;max-width:100%;margin-top:5px;padding:9px;color:#f1f6f0;background:#223b3b;border:1px solid #567471;border-radius:6px;font:600 16px/1.3 system-ui}
+.sga :is(select,a):focus-visible {outline:2px solid #fff7ce;outline-offset:2px}
+.sga .sga-gap {margin:14px 0 0;font:normal clamp(30px,3.4vw,46px)/1.14 Georgia,serif}
+.sga dl {margin:14px 0}
+.sga dl div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 14px;border-bottom:1px solid var(--line);padding:6px 0}
+.sga dd {margin:0;color:#fff;font-weight:650}
+.sga .sga-summary {font-size:13px;color:#c8dcd8}
+.sga .sga-scale {display:flex;flex-wrap:wrap;gap:7px 17px;margin:18px 0 10px;font-size:12px}
+.sga .sga-scale span {display:inline-flex;align-items:center;gap:5px}
+.sga .sga-scale i {width:15px;height:12px;border:1px solid #ffffff38;border-radius:3px}
+.sga .sga-note a {color:#b0ded2;text-decoration:underline;text-underline-offset:2px}
+.sga .sga-image .sga-sites-dot {fill:#ffdd88;stroke:#24302f;stroke-width:2}
+.sga .sga-scale .sga-sites-dot {width:12px;height:12px;border-radius:50%;background:#ffdd88}
+.sga .sga-sites {margin:16px 0;padding:14px;background:#152a2b;border:1px solid var(--line);border-radius:9px}
+.sga .sga-sites-heading,.sga .sga-sites-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sga .sga-sites-heading {justify-content:space-between}
+.sga .sga-sites-heading strong {color:#f5f5e9;font-weight:650}
+.sga .sga-sites-heading .sga-note {margin-top:3px;overflow-wrap:anywhere}
+.sga .sga-sites button {cursor:pointer;font:600 13px/1.4 system-ui,sans-serif;background:#223b3b;color:#e2f1e9;border:1px solid #567471;border-radius:6px;padding:9px 12px}
+.sga .sga-sites button:hover {background:#315252}
+.sga .sga-sites button:focus-visible {outline:2px solid #fff7ce;outline-offset:3px}
+.sga .sga-sites button:disabled {cursor:wait;opacity:.65}
+.sga .sga-sites-problem {color:#ffb28b;font-size:13px;margin-top:10px}
+.sga .sga-site-totals {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px 14px;margin:14px 0 9px}
+.sga .sga-site-totals div {display:block;padding:7px 0 0;border-top:1px solid var(--line);border-bottom:0;overflow-wrap:anywhere}
+.sga .sga-site-totals dt {color:#bad0c9;font-size:12px}
+.sga .sga-site-totals dd {font-size:16px}
+.sga .sga-neighbors {border-top:1px solid var(--line);padding-top:14px;margin:15px 0}
+.sga .sga-neighbors strong {color:#f5f5e9;font-weight:650}
+.sga .sga-neighbors p {margin:4px 0 9px;color:#bed2cc;font-size:13px}
+.sga .sga-neighbors b {color:#f3f6ec;white-space:nowrap}
+.sga .sga-neighbor-links {display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.sga .sga-neighbor-links button {background:#203938;color:#f3f6ec;cursor:pointer;border:1px solid #567471;border-radius:6px;padding:9px 12px;font:600 13px/1.4 system-ui,sans-serif}
+.sga .sga-neighbor-links button span {color:#c0dad3;margin-left:5px}
+.sga .sga-neighbor-links button:hover {background:#315252}
+.sga .sga-neighbor-links button:focus-visible {outline:2px solid #fff7ce;outline-offset:3px}
+@media(max-width:720px) {
+  .sga .sga-body {grid-template-columns:1fr}
+  .sga .sga-image svg text {font-size:28px}
+}

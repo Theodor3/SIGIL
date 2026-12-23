@@ -1,0 +1,48 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Sigil · Dev Board</title>
+<style>
+*{box-sizing:border-box}body{background:#10151c;color:#e5ebf4;font:15px/1.5 system-ui;margin:auto;padding:4vw;max-width:1260px}header,nav,section{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between;border-bottom:1px solid #344150;padding-bottom:18px}strong,small,code,aside{font:12px/1.6 monospace;letter-spacing:.04em;color:#9bb0c4}strong{letter-spacing:.24em;color:#84e2cf}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em;margin:30px 0 6px}p{color:#b4c1d1;margin:0 0 20px}button,input{background:#1c2632;border:1px solid #394759;border-radius:8px;padding:10px;color:inherit;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#0b2925;background:#88deca}input{cursor:text;max-width:100%;margin-left:auto}main{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin:22px 0}article{padding:20px;border:1px solid #314050;border-radius:14px;background:#18212c;overflow-wrap:anywhere}article small{color:#a3caff;text-transform:uppercase}article.blocked small{color:#ffba89}article.done small{color:#84e2cf}h2{font-size:19px;line-height:1.3;margin:12px 0}code{display:block;color:#a3bcd9;margin:8px 0}summary{cursor:pointer;color:#a3caff}aside{margin-top:14px}section{border-top:1px solid #344150;padding-top:20px}b{font-weight:550} @media(max-width:680px){input{width:100%}button{font-size:13px}}
+</style>
+<header><strong>◈ SIGIL &nbsp; / &nbsp; ENGINEERING</strong><small id="sync">Connecting…</small></header>
+<h1>Dev Board</h1><p id="desc">Assignments, blockers and handoffs</p>
+<nav id="filters"></nav><main id="cards"></main><section id="runs"></section>
+<aside>Agent updates are self-reported. A claim reserves files on this board only. It does not prove a process is running.</aside>
+<script>
+let data=/*REPORT*/null,filter="all",last=""
+const el=id=>document.getElementById(id),add=(p,tag,s)=>{let n=document.createElement(tag);n.textContent=s;p.append(n);return n}
+const q=add(el("filters"),"input","");q.placeholder="Find owner, task or path";q.setAttribute("aria-label",q.placeholder);q.oninput=paint
+const buttons={}
+for(const [key,label] of Object.entries({all:"All",claimed:"Claimed",blocked:"Blocked",queued:"Next",done:"Done"})){
+ const b=add(el("filters"),"button",label);q.before(b);buttons[key]=[b,label];b.onclick=()=>{filter=key;paint()}
+}
+function paint(){
+ if(!data)return
+ const list=data.tasks,box=el("cards"),runs=el("runs")
+ const opened=new Set([...box.querySelectorAll("details[open]")].map(d=>d.dataset.id))
+ box.replaceChildren();runs.replaceChildren()
+ el("desc").textContent=data.description||"Agent assignments and recent handoffs · Updates every 5 seconds"
+ for(const [k,[b,label]] of Object.entries(buttons)){
+  b.textContent=label+"  "+list.filter(t=>k==="all"||k===t.status).length;b.setAttribute("aria-pressed",String(filter===k))
+ }
+ for(const t of list.filter(t=>(filter==="all"||filter===t.status)&&JSON.stringify(t).toLowerCase().includes(q.value.toLowerCase()))){
+  const a=add(box,"article","");a.className=t.status
+  add(a,"small",t.status+"  /  "+(t.owner||"Unassigned"))
+  add(a,"h2",t.title);add(a,"p",t.note||"Awaiting update")
+  const d=add(a,"details","");d.dataset.id=t.id;d.open=opened.has(t.id);add(d,"summary","Files & handoff history")
+  for(const s of t.scope)add(d,"code",s)
+  for(const e of t.history||[])add(d,"aside",[e.at,e.actor,e.action,e.note].join(" · "))
+  add(a,"aside",t.id+" · "+t.updated_at)
+ }
+ if(!box.children.length)add(box,"p",list.length?"No matching tasks":"No claims yet. Use the claim command in the agent guide.")
+ add(runs,"b","Research batches · "+data.runs.length)
+ for(const r of data.runs.slice(0,5))add(runs,"code",r.created_at+" · "+r.results.length+" rules · "+r.results.filter(x=>x.status==="review").length+" need review")
+}
+async function refresh(){
+ try{const res=await fetch("state",{cache:"no-store",signal:AbortSignal.timeout(4500)});if(!res.ok)throw Error()
+ const raw=await res.text();if(raw!==last){data=JSON.parse(raw);paint();last=raw}
+ el("sync").textContent="Connected · "+new Date().toLocaleTimeString()
+ }catch{el("sync").textContent="Disconnected · updates paused"}
+ setTimeout(refresh,5000)
+}
+if(data){el("sync").textContent="Snapshot · 22 Dec 2026";paint()}else refresh()
+</script></html>

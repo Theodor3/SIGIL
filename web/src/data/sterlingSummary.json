@@ -1,0 +1,91 @@
+{
+  "title": "UK rate surprises and the pound",
+  "citation": "Braun, Miranda-Agrippino and Saha, Measuring Monetary Policy in the UK, Journal of Monetary Economics (2024). Federal Reserve H.10 via FRED.",
+  "receipts": {
+    "gbp.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSUK&cosd=1997-01-01&coed=2026-12-01",
+      "sha256": "57cb06fa9a1edf71503f7ef80ee7a9ed89dd51999819f91d55021703bdf9d939",
+      "received": "2026-12-22T08:19:13.463504+00:00"
+    },
+    "policy.xlsx": {
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2023/measuring-monetary-policy-in-the-uk-the-ukmpesd.xlsx",
+      "sha256": "fd7192dfb2e2241a5da93678b545c2b0168bac94f03163d42641e12ac8cd8812",
+      "received": "2026-12-22T08:19:24.835209+00:00"
+    }
+  },
+  "hypothesis_sha256_lf_trimmed": "b543169b7141118220c025837a45e2903f681bff1135158e02366147d2f899fd",
+  "hypothesis": "Before measuring returns, compare the sign of the one-month sterling overnight index swap change to subsequent GBP/USD moves. Use MPC announcements only with absolute change >= 1 bp, positive means expect GBP up. Keep days from 2010 onward. Enter the first Federal Reserve noon rate strictly after the event date and exit five observations later. Drop overlapping positions and more than 14 days to exit. Compare always holding GBP and 5-observation pre-event momentum on the same dates, protect 2020 onward for a separate report. Show gross, then subtract 5 and 15 basis points round trip, no carry. No parameter search. UKMPD uses revised ex-post data while DEXUSUK is an indicative series. This tests conditional association only.",
+  "source_events": 425,
+  "fx_observations": 7502,
+  "retained": 31,
+  "rejected": {
+    "pre-2010": 149,
+    "press conference": 117,
+    "absent OIS": 18,
+    "below 1 bp": 110
+  },
+  "periods": {
+    "2010-19": {
+      "n": 16,
+      "from": "2011-02-10",
+      "to": "2018-08-02",
+      "arms": {
+        "surprise_bp": {
+          "wins": 9,
+          "entries": 16,
+          "median": 16.959,
+          "gross": 1.444,
+          "net5": -3.556,
+          "net15": -13.556
+        },
+        "momentum_bp": {
+          "wins": 8,
+          "entries": 16,
+          "median": 7.167,
+          "gross": -2.819,
+          "net5": -7.819,
+          "net15": -17.819
+        },
+        "long_bp": {
+          "wins": 8,
+          "entries": 16,
+          "median": 7.167,
+          "gross": 1.445,
+          "net5": -3.555,
+          "net15": -13.555
+        }
+      }
+    },
+    "2020-26": {
+      "n": 15,
+      "from": "2020-03-19",
+      "to": "2026-09-17",
+      "arms": {
+        "surprise_bp": {
+          "wins": 11,
+          "entries": 15,
+          "median": 35.082,
+          "gross": 33.439,
+          "net5": 28.439,
+          "net15": 18.439
+        },
+        "momentum_bp": {
+          "wins": 8,
+          "entries": 14,
+          "median": 6.299,
+          "gross": -43.745,
+          "net5": -48.412,
+          "net15": -57.745
+        },
+        "long_bp": {
+          "wins": 10,
+          "entries": 15,
+          "median": 10.634,
+          "gross": 83.219,
+          "net5": 78.219,
+          "net15": 68.219
+        }
+      }
+    }
+  }
+}

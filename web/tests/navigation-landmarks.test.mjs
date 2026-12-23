@@ -52,7 +52,7 @@ before(async () => {
 
 const PAGES = [
   ["/", "Stock ideas"], ["/experiments", "Studies"], ["/performance", "Results"], ["/portfolio", "Portfolio"],
-  ["/system", "System"], ["/research", "Company research"], ["/overview", "Previous overview"],
+  ["/system", "System"], ["/dev-board", "Dev Board"], ["/research", "Company research"], ["/overview", "Previous overview"],
   ["/signals", "Signals"], ["/data", "Source health"], ["/compare", "Compare"], ["/lab", "Lab"],
 ];
 const IN_BAR = 4;

@@ -1,0 +1,13 @@
+.fl{border:1px solid #395245;border-radius:14px;background:#11201c;color:#eff6ea;padding:clamp(14px,2.5vw,30px);margin:22px 0;scroll-margin-top:80px;min-width:0}
+.fl .fl-title,.fl .fl-stats,.fl .fl-legend,.fl-modes,.fl-presets{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.fl .fl-title h2{font:normal clamp(24px,3vw,36px)/1.2 Georgia,serif;margin:4px 0}
+.fl .fl-intro,.fl .fl-note,.fl details p{font-size:13px;line-height:1.6;margin:12px 0}
+.fl .fl-note{padding:12px 0;border-block:1px solid #31473f}.fl details{margin:0}.fl .fl-save,.fl-modes button,.fl-presets button{font-size:12px;color:#cbe6d5;border:1px solid #455f52;border-radius:6px;padding:7px 12px;background:#1a3028}
+.fl button:hover,.fl button:focus-visible{background:#264636}.fl .fl-save:disabled{opacity:.45;cursor:default}.fl button[aria-pressed=true]{background:#c4e8ac;color:#123325;border-color:transparent}
+.fl .fl-modes,.fl-presets{justify-content:flex-start;gap:6px;margin:16px 0}.fl-presets{margin:8px 0 0}.fl-presets button{font-size:11px;padding:5px 8px}
+.fl .fl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,30%);gap:24px}
+.fl-detail,.fl-list{min-width:0}.fl .fl-stats h3{font:normal 24px/1.2 Georgia,serif}.fl-stats strong{display:block;font-size:30px;font-variant-numeric:tabular-nums;color:#c5edc8;line-height:1.2}.fl-stats small,.fl-stats p{font-size:12px;color:#a0b9ad}.fl .fl-window{font-size:12px;margin:6px 0 16px}.fl .fl-empty{padding:70px 18px;background:#142b23;text-align:center}
+.fl-list{background:#0b1714;border-radius:9px;border:1px solid #34483e;padding:10px}.fl-list input{width:100%;border:1px solid #476657;border-radius:6px;background:#172b24;padding:10px 12px;color:#eef6ea;font-size:13px}.fl .fl-legend{font-size:10px;letter-spacing:.04em;margin:10px 6px;color:#adc6b8}
+.fl-scroll{max-height:418px;overflow:auto;scrollbar-width:thin;scrollbar-color:#405b50 transparent}.fl-scroll button{display:grid;width:100%;text-align:left;grid-template-columns:minmax(0,1fr) 24px 48px;gap:6px;align-items:center;font-size:12px;color:#cfdfd5;padding:9px;border-bottom:1px solid #263c32;font-variant-numeric:tabular-nums}
+.fl-scroll button span{overflow-wrap:anywhere}.fl-scroll small{display:block;font-size:10px;line-height:1.2;opacity:.8}.fl-scroll b,.fl-scroll span:nth-child(2){text-align:right}.fl-scroll b{font-weight:600}.fl :focus-visible{outline:2px solid #ffe4a4;outline-offset:-2px}
+@media(max-width:900px){.fl .fl-grid{grid-template-columns:1fr;gap:16px}.fl-scroll{max-height:220px}.fl-list input{font-size:16px}.fl .fl-stats h3{font-size:21px}.fl .fl-modes button{padding:7px 8px}.fl .fl-legend{letter-spacing:0}}

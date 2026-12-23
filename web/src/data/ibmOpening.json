@@ -1,0 +1,126 @@
+[
+  {
+    "mapping": "start",
+    "cost_bp": 10,
+    "eligible_sessions": 20,
+    "missing": [],
+    "doubled": 5,
+    "daily": {
+      "trades": 20,
+      "gross_units": 20,
+      "mean_net_bp": 17.83,
+      "mean_per_deployed_unit_bp": 17.83,
+      "drawdown_bp": -801.01,
+      "worst_day_bp": -257.76
+    },
+    "green": {
+      "trades": 15,
+      "gross_units": 15,
+      "mean_net_bp": 9.65,
+      "mean_per_deployed_unit_bp": 12.86,
+      "drawdown_bp": -503.2,
+      "worst_day_bp": -257.76
+    },
+    "green_capped": {
+      "trades": 15,
+      "gross_units": 20,
+      "mean_net_bp": -9.22,
+      "mean_per_deployed_unit_bp": -9.22,
+      "drawdown_bp": -835.79,
+      "worst_day_bp": -515.53
+    }
+  },
+  {
+    "mapping": "start",
+    "cost_bp": 25,
+    "eligible_sessions": 20,
+    "missing": [],
+    "doubled": 5,
+    "daily": {
+      "trades": 20,
+      "gross_units": 20,
+      "mean_net_bp": 2.83,
+      "mean_per_deployed_unit_bp": 2.83,
+      "drawdown_bp": -936.01,
+      "worst_day_bp": -272.76
+    },
+    "green": {
+      "trades": 15,
+      "gross_units": 15,
+      "mean_net_bp": -1.6,
+      "mean_per_deployed_unit_bp": -2.14,
+      "drawdown_bp": -623.2,
+      "worst_day_bp": -272.76
+    },
+    "green_capped": {
+      "trades": 15,
+      "gross_units": 20,
+      "mean_net_bp": -24.22,
+      "mean_per_deployed_unit_bp": -24.22,
+      "drawdown_bp": -1000.79,
+      "worst_day_bp": -545.53
+    }
+  },
+  {
+    "mapping": "end",
+    "cost_bp": 10,
+    "eligible_sessions": 20,
+    "missing": [],
+    "doubled": 0,
+    "daily": {
+      "trades": 20,
+      "gross_units": 20,
+      "mean_net_bp": 21.7,
+      "mean_per_deployed_unit_bp": 21.7,
+      "drawdown_bp": -634.62,
+      "worst_day_bp": -270.19
+    },
+    "green": {
+      "trades": 4,
+      "gross_units": 4,
+      "mean_net_bp": 12.81,
+      "mean_per_deployed_unit_bp": 64.04,
+      "drawdown_bp": -109.87,
+      "worst_day_bp": -109.87
+    },
+    "green_capped": {
+      "trades": 4,
+      "gross_units": 4,
+      "mean_net_bp": 12.81,
+      "mean_per_deployed_unit_bp": 64.04,
+      "drawdown_bp": -109.87,
+      "worst_day_bp": -109.87
+    }
+  },
+  {
+    "mapping": "end",
+    "cost_bp": 25,
+    "eligible_sessions": 20,
+    "missing": [],
+    "doubled": 0,
+    "daily": {
+      "trades": 20,
+      "gross_units": 20,
+      "mean_net_bp": 6.7,
+      "mean_per_deployed_unit_bp": 6.7,
+      "drawdown_bp": -769.62,
+      "worst_day_bp": -285.19
+    },
+    "green": {
+      "trades": 4,
+      "gross_units": 4,
+      "mean_net_bp": 9.81,
+      "mean_per_deployed_unit_bp": 49.04,
+      "drawdown_bp": -124.87,
+      "worst_day_bp": -124.87
+    },
+    "green_capped": {
+      "trades": 4,
+      "gross_units": 4,
+      "mean_net_bp": 9.81,
+      "mean_per_deployed_unit_bp": 49.04,
+      "drawdown_bp": -124.87,
+      "worst_day_bp": -124.87
+    }
+  }
+]

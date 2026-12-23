@@ -4,7 +4,8 @@ Signal template — copy this file to create a new signal.
 Steps:
   1. Copy this file: cp template.py my_signal.py
   2. Rename the class and fill in name, version, default_weight
-  3. Implement compute() — score every ticker in ctx.universe
+  3. Implement compute() for applicable tickers only. For a ticker or horizon
+     contract see docs/signal-horizons.md before emitting any predictions.
   4. Add your signal's weight to config/alpha_model.json
   5. Restart the server — the registry picks it up automatically
 """

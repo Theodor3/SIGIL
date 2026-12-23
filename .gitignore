@@ -9,6 +9,8 @@ web/dist/
 *.tsbuildinfo
 .venv-swarm/
 .swarm/runtime/
+/dev-board.json
+board.sqlite*
 
 # Generated bounded-queue board recovery files
 .swarm/.queue-board.lock

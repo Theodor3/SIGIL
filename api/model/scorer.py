@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from api.regime.models import RegimeSnapshot
 from api.signals.base import SignalOutput
+from api.model.signal_scope import legacy_only, RoutedOutputs
 
 _CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "alpha_model.json"
 
@@ -62,7 +63,24 @@ def score_universe(
     regime: RegimeSnapshot,
     gates: dict | None = None,
 ) -> list[ScoredTicker]:
-    """Combine all signal outputs into a ranked universe using group-based weights."""
+    """The default ranking never consumes forecasts with explicit horizons."""
+    return _combine(legacy_only(signal_outputs), weights, regime, gates)
+
+
+def research_rankings(routed: RoutedOutputs, weights, regime, gates=None):
+    """One immutable decision, separate exact horizons. No portfolio eligibility."""
+    result = {}
+    for horizon, signals in sorted(routed.groups.items()):
+        ranked = _combine(signals, weights, regime, gates)
+        result[horizon] = [
+            replace(row, eligible=False, gate_flags={**row.gate_flags, "research_only": True})
+            for row in ranked if row.gate_flags["signal_evidence"]
+        ]
+    return result
+
+
+def _combine(signal_outputs, weights, regime, gates):
+    """Combine only the rows admitted to one channel."""
     gates = gates or {}
     min_confidence = gates.get("min_confidence", 0.58)
 
@@ -72,18 +90,13 @@ def score_universe(
         if sig_name not in resolved:
             resolved[sig_name] = weights[sig_name]
 
-    tickers: set[str] = set()
-    for outputs in signal_outputs.values():
-        for out in outputs:
-            tickers.add(out.ticker)
-
     signal_by_ticker: dict[str, dict[str, SignalOutput]] = {}
     for sig_name, outputs in signal_outputs.items():
         for out in outputs:
             signal_by_ticker.setdefault(out.ticker, {})[sig_name] = out
 
     results = []
-    for ticker in sorted(tickers):
+    for ticker in sorted(signal_by_ticker):
         scores = signal_by_ticker.get(ticker, {})
         weighted_sum = 0.0
         total_weight = 0.0

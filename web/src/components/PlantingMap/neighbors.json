@@ -1,0 +1,103 @@
+{
+  "observation": "2024-05-12",
+  "reportSha256": "9288a33e9834cd94e03c43c2743757c78347cf145d750f8980b86125d5902c9c",
+  "mapRevisions": {
+    "maplibre-gl-js": "ea43bac65df09c44fc3c7ba30ce0e86f630b9f3b",
+    "deck.gl": "f18aa5712d95bfce2777ae2495d272ecafb6a4fc"
+  },
+  "engine": "DuckDB Spatial 1.4.4",
+  "sharedBorders": [
+    [
+      "CO",
+      "KS"
+    ],
+    [
+      "IL",
+      "IN"
+    ],
+    [
+      "IL",
+      "KY"
+    ],
+    [
+      "IL",
+      "MI"
+    ],
+    [
+      "IL",
+      "MO"
+    ],
+    [
+      "IL",
+      "WI"
+    ],
+    [
+      "IN",
+      "KY"
+    ],
+    [
+      "IN",
+      "MI"
+    ],
+    [
+      "IN",
+      "OH"
+    ],
+    [
+      "KS",
+      "MO"
+    ],
+    [
+      "KY",
+      "MO"
+    ],
+    [
+      "KY",
+      "OH"
+    ],
+    [
+      "KY",
+      "TN"
+    ],
+    [
+      "MI",
+      "MN"
+    ],
+    [
+      "MI",
+      "OH"
+    ],
+    [
+      "MI",
+      "WI"
+    ],
+    [
+      "MN",
+      "ND"
+    ],
+    [
+      "MN",
+      "SD"
+    ],
+    [
+      "MN",
+      "WI"
+    ],
+    [
+      "MO",
+      "TN"
+    ],
+    [
+      "NC",
+      "TN"
+    ],
+    [
+      "ND",
+      "SD"
+    ],
+    [
+      "OH",
+      "PA"
+    ]
+  ]
+}

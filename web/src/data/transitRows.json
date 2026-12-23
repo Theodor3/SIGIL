@@ -1,0 +1,3287 @@
+[
+  {
+    "date": "2025-01-01",
+    "rides": 1779501,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4274060.0,
+    "calendar_only": 4287426.265,
+    "with_precip": 4312874.817
+  },
+  {
+    "date": "2025-01-02",
+    "rides": 3377364,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4243828.0,
+    "calendar_only": 4257099.721,
+    "with_precip": 4282368.265
+  },
+  {
+    "date": "2025-01-03",
+    "rides": 3413456,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3913369.0,
+    "calendar_only": 3925607.276,
+    "with_precip": 3948908.206
+  },
+  {
+    "date": "2025-01-04",
+    "rides": 2315791,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2745359.0,
+    "calendar_only": 2753944.559,
+    "with_precip": 2770290.94
+  },
+  {
+    "date": "2025-01-05",
+    "rides": 1791537,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2109475.0,
+    "calendar_only": 2116071.96,
+    "with_precip": 2128632.168
+  },
+  {
+    "date": "2025-01-06",
+    "rides": 3437198,
+    "mm": 2.0,
+    "group": "other",
+    "baseline": 3840172.5,
+    "calendar_only": 3852181.869,
+    "with_precip": 3875046.973
+  },
+  {
+    "date": "2025-01-07",
+    "rides": 3784051,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4251820.5,
+    "calendar_only": 4265117.216,
+    "with_precip": 4290433.349
+  },
+  {
+    "date": "2025-01-08",
+    "rides": 3834806,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4274060.0,
+    "calendar_only": 4287426.265,
+    "with_precip": 4312874.817
+  },
+  {
+    "date": "2025-01-09",
+    "rides": 3757580,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4236605.0,
+    "calendar_only": 4249854.132,
+    "with_precip": 4275079.669
+  },
+  {
+    "date": "2025-01-10",
+    "rides": 3561095,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3848602.0,
+    "calendar_only": 3860637.731,
+    "with_precip": 3883553.026
+  },
+  {
+    "date": "2025-01-11",
+    "rides": 2333104,
+    "mm": 0.5,
+    "group": "other",
+    "baseline": 2682783.5,
+    "calendar_only": 2691173.367,
+    "with_precip": 2707147.161
+  },
+  {
+    "date": "2025-01-12",
+    "rides": 1832507,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2088410.5,
+    "calendar_only": 2094941.585,
+    "with_precip": 2107376.371
+  },
+  {
+    "date": "2025-01-13",
+    "rides": 3565093,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3840172.5,
+    "calendar_only": 3852181.869,
+    "with_precip": 3875046.973
+  },
+  {
+    "date": "2025-01-14",
+    "rides": 3901919,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4135225.5,
+    "calendar_only": 4148157.588,
+    "with_precip": 4172779.493
+  },
+  {
+    "date": "2025-01-15",
+    "rides": 3927198,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4045067.0,
+    "calendar_only": 4057717.135,
+    "with_precip": 4081802.22
+  },
+  {
+    "date": "2025-01-16",
+    "rides": 3919882,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3987662.0,
+    "calendar_only": 4000132.613,
+    "with_precip": 4023875.897
+  },
+  {
+    "date": "2025-01-17",
+    "rides": 3604425,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3701719.5,
+    "calendar_only": 3713295.885,
+    "with_precip": 3735336.614
+  },
+  {
+    "date": "2025-01-18",
+    "rides": 2336087,
+    "mm": 2.3,
+    "group": "other",
+    "baseline": 2489213.5,
+    "calendar_only": 2496998.016,
+    "with_precip": 2511819.258
+  },
+  {
+    "date": "2025-01-19",
+    "rides": 1828934,
+    "mm": 6.6,
+    "group": "other",
+    "baseline": 2068094.0,
+    "calendar_only": 2074561.549,
+    "with_precip": 2086875.367
+  },
+  {
+    "date": "2025-01-20",
+    "rides": 2216281,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3689444.0,
+    "calendar_only": 3700981.996,
+    "with_precip": 3722949.634
+  },
+  {
+    "date": "2025-01-21",
+    "rides": 3624134,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3965964.0,
+    "calendar_only": 3978366.757,
+    "with_precip": 4001980.847
+  },
+  {
+    "date": "2025-01-22",
+    "rides": 3745833,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3881002.0,
+    "calendar_only": 3893139.055,
+    "with_precip": 3916247.266
+  },
+  {
+    "date": "2025-01-23",
+    "rides": 3870712,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3838731.0,
+    "calendar_only": 3850735.861,
+    "with_precip": 3873592.382
+  },
+  {
+    "date": "2025-01-24",
+    "rides": 3584146,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3582760.0,
+    "calendar_only": 3593964.363,
+    "with_precip": 3615296.785
+  },
+  {
+    "date": "2025-01-25",
+    "rides": 2486799,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2334595.5,
+    "calendar_only": 2341896.479,
+    "with_precip": 2355797.097
+  },
+  {
+    "date": "2025-01-26",
+    "rides": 1882291,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 1977332.5,
+    "calendar_only": 1983516.211,
+    "with_precip": 1995289.618
+  },
+  {
+    "date": "2025-01-27",
+    "rides": 3612704,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3501145.5,
+    "calendar_only": 3512094.63,
+    "with_precip": 3532941.104
+  },
+  {
+    "date": "2025-01-28",
+    "rides": 4057100,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3842985.0,
+    "calendar_only": 3855003.165,
+    "with_precip": 3877885.015
+  },
+  {
+    "date": "2025-01-29",
+    "rides": 3735444,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3881002.0,
+    "calendar_only": 3893139.055,
+    "with_precip": 3916247.266
+  },
+  {
+    "date": "2025-01-30",
+    "rides": 4088389,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3895297.0,
+    "calendar_only": 3907478.76,
+    "with_precip": 3930672.086
+  },
+  {
+    "date": "2025-01-31",
+    "rides": 3624121,
+    "mm": 4.1,
+    "group": "other",
+    "baseline": 3594285.5,
+    "calendar_only": 3605525.907,
+    "with_precip": 3626926.954
+  },
+  {
+    "date": "2025-02-01",
+    "rides": 2483263,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2411443.0,
+    "calendar_only": 2418984.304,
+    "with_precip": 2433342.486
+  },
+  {
+    "date": "2025-02-02",
+    "rides": 1848424,
+    "mm": 2.8,
+    "group": "other",
+    "baseline": 1971732.0,
+    "calendar_only": 1977898.196,
+    "with_precip": 1989638.257
+  },
+  {
+    "date": "2025-02-03",
+    "rides": 3695940,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3501145.5,
+    "calendar_only": 3512094.63,
+    "with_precip": 3532941.104
+  },
+  {
+    "date": "2025-02-04",
+    "rides": 4150390,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3842985.0,
+    "calendar_only": 3855003.165,
+    "with_precip": 3877885.015
+  },
+  {
+    "date": "2025-02-05",
+    "rides": 4182058,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3790319.5,
+    "calendar_only": 3802172.964,
+    "with_precip": 3824741.234
+  },
+  {
+    "date": "2025-02-06",
+    "rides": 3885191,
+    "mm": 8.6,
+    "group": "other",
+    "baseline": 3895297.0,
+    "calendar_only": 3907478.76,
+    "with_precip": 3930672.086
+  },
+  {
+    "date": "2025-02-07",
+    "rides": 3861700,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3594285.5,
+    "calendar_only": 3605525.907,
+    "with_precip": 3626926.954
+  },
+  {
+    "date": "2025-02-08",
+    "rides": 2538395,
+    "mm": 15.5,
+    "group": "wet",
+    "baseline": 2409675.0,
+    "calendar_only": 2417210.775,
+    "with_precip": 2268811.414
+  },
+  {
+    "date": "2025-02-09",
+    "rides": 1850257,
+    "mm": 1.5,
+    "group": "other",
+    "baseline": 1865357.5,
+    "calendar_only": 1871191.031,
+    "with_precip": 1882297.718
+  },
+  {
+    "date": "2025-02-10",
+    "rides": 3746029,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3501145.5,
+    "calendar_only": 3512094.63,
+    "with_precip": 3532941.104
+  },
+  {
+    "date": "2025-02-11",
+    "rides": 4111749,
+    "mm": 3.0,
+    "group": "other",
+    "baseline": 3842985.0,
+    "calendar_only": 3855003.165,
+    "with_precip": 3877885.015
+  },
+  {
+    "date": "2025-02-12",
+    "rides": 3940993,
+    "mm": 2.8,
+    "group": "other",
+    "baseline": 3790319.5,
+    "calendar_only": 3802172.964,
+    "with_precip": 3824741.234
+  },
+  {
+    "date": "2025-02-13",
+    "rides": 4098104,
+    "mm": 3.8,
+    "group": "other",
+    "baseline": 3877951.5,
+    "calendar_only": 3890079.015,
+    "with_precip": 3913169.063
+  },
+  {
+    "date": "2025-02-14",
+    "rides": 3855445,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3594285.5,
+    "calendar_only": 3605525.907,
+    "with_precip": 3626926.954
+  },
+  {
+    "date": "2025-02-15",
+    "rides": 2355977,
+    "mm": 7.9,
+    "group": "other",
+    "baseline": 2409675.0,
+    "calendar_only": 2417210.775,
+    "with_precip": 2431558.43
+  },
+  {
+    "date": "2025-02-16",
+    "rides": 1809213,
+    "mm": 19.6,
+    "group": "wet",
+    "baseline": 1849340.5,
+    "calendar_only": 1855123.941,
+    "with_precip": 1741232.67
+  },
+  {
+    "date": "2025-02-17",
+    "rides": 2458343,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3501145.5,
+    "calendar_only": 3512094.63,
+    "with_precip": 3532941.104
+  },
+  {
+    "date": "2025-02-18",
+    "rides": 3698061,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3842985.0,
+    "calendar_only": 3855003.165,
+    "with_precip": 3877885.015
+  },
+  {
+    "date": "2025-02-19",
+    "rides": 3830039,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3790319.5,
+    "calendar_only": 3802172.964,
+    "with_precip": 3824741.234
+  },
+  {
+    "date": "2025-02-20",
+    "rides": 3822211,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 3877951.5,
+    "calendar_only": 3890079.015,
+    "with_precip": 3913169.063
+  },
+  {
+    "date": "2025-02-21",
+    "rides": 3481093,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3594285.5,
+    "calendar_only": 3605525.907,
+    "with_precip": 3626926.954
+  },
+  {
+    "date": "2025-02-22",
+    "rides": 2492096,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2346032.0,
+    "calendar_only": 2353368.744,
+    "with_precip": 2367337.457
+  },
+  {
+    "date": "2025-02-23",
+    "rides": 1905750,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 1840465.5,
+    "calendar_only": 1846221.187,
+    "with_precip": 1857179.662
+  },
+  {
+    "date": "2025-02-24",
+    "rides": 3722403,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3501145.5,
+    "calendar_only": 3512094.63,
+    "with_precip": 3532941.104
+  },
+  {
+    "date": "2025-02-25",
+    "rides": 4094456,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3842985.0,
+    "calendar_only": 3855003.165,
+    "with_precip": 3877885.015
+  },
+  {
+    "date": "2025-02-26",
+    "rides": 4202962,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3832422.5,
+    "calendar_only": 3844407.632,
+    "with_precip": 3867226.592
+  },
+  {
+    "date": "2025-02-27",
+    "rides": 4123434,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 3877951.5,
+    "calendar_only": 3890079.015,
+    "with_precip": 3913169.063
+  },
+  {
+    "date": "2025-02-28",
+    "rides": 3867670,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3594285.5,
+    "calendar_only": 3605525.907,
+    "with_precip": 3626926.954
+  },
+  {
+    "date": "2025-03-01",
+    "rides": 2655494,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2419620.0,
+    "calendar_only": 2427186.876,
+    "with_precip": 2441593.745
+  },
+  {
+    "date": "2025-03-02",
+    "rides": 1943509,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 1840465.5,
+    "calendar_only": 1846221.187,
+    "with_precip": 1857179.662
+  },
+  {
+    "date": "2025-03-03",
+    "rides": 3783633,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3588898.5,
+    "calendar_only": 3600122.06,
+    "with_precip": 3621491.032
+  },
+  {
+    "date": "2025-03-04",
+    "rides": 4178706,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3979509.5,
+    "calendar_only": 3991954.618,
+    "with_precip": 4015649.36
+  },
+  {
+    "date": "2025-03-05",
+    "rides": 4139402,
+    "mm": 43.4,
+    "group": "wet",
+    "baseline": 3881002.0,
+    "calendar_only": 3893139.055,
+    "with_precip": 3654128.31
+  },
+  {
+    "date": "2025-03-06",
+    "rides": 4177390,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3902536.5,
+    "calendar_only": 3914740.9,
+    "with_precip": 3937977.331
+  },
+  {
+    "date": "2025-03-07",
+    "rides": 3877969,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3614273.0,
+    "calendar_only": 3625575.914,
+    "with_precip": 3647095.97
+  },
+  {
+    "date": "2025-03-08",
+    "rides": 2662053,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2485031.0,
+    "calendar_only": 2492802.436,
+    "with_precip": 2507598.775
+  },
+  {
+    "date": "2025-03-09",
+    "rides": 1991779,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 1849340.5,
+    "calendar_only": 1855123.941,
+    "with_precip": 1866135.26
+  },
+  {
+    "date": "2025-03-10",
+    "rides": 3849712,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3654322.0,
+    "calendar_only": 3665750.159,
+    "with_precip": 3687508.675
+  },
+  {
+    "date": "2025-03-11",
+    "rides": 4220071,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4075778.0,
+    "calendar_only": 4088524.178,
+    "with_precip": 4112792.121
+  },
+  {
+    "date": "2025-03-12",
+    "rides": 4273439,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3934095.5,
+    "calendar_only": 3946398.594,
+    "with_precip": 3969822.934
+  },
+  {
+    "date": "2025-03-13",
+    "rides": 4265918,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4004135.5,
+    "calendar_only": 4016657.63,
+    "with_precip": 4040499.001
+  },
+  {
+    "date": "2025-03-14",
+    "rides": 3926685,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3739783.0,
+    "calendar_only": 3751478.421,
+    "with_precip": 3773745.787
+  },
+  {
+    "date": "2025-03-15",
+    "rides": 2686698,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2489447.5,
+    "calendar_only": 2497232.748,
+    "with_precip": 2512055.383
+  },
+  {
+    "date": "2025-03-16",
+    "rides": 2111229,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 1866274.0,
+    "calendar_only": 1872110.398,
+    "with_precip": 1883222.541
+  },
+  {
+    "date": "2025-03-17",
+    "rides": 3751313,
+    "mm": 23.4,
+    "group": "wet",
+    "baseline": 3709171.5,
+    "calendar_only": 3720771.19,
+    "with_precip": 3492342.592
+  },
+  {
+    "date": "2025-03-18",
+    "rides": 4232297,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4103102.5,
+    "calendar_only": 4115934.13,
+    "with_precip": 4140364.768
+  },
+  {
+    "date": "2025-03-19",
+    "rides": 4274997,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4040197.5,
+    "calendar_only": 4052832.407,
+    "with_precip": 4076888.497
+  },
+  {
+    "date": "2025-03-20",
+    "rides": 4191910,
+    "mm": 26.9,
+    "group": "wet",
+    "baseline": 4093246.5,
+    "calendar_only": 4106047.307,
+    "with_precip": 3853965.526
+  },
+  {
+    "date": "2025-03-21",
+    "rides": 3873120,
+    "mm": 0.8,
+    "group": "other",
+    "baseline": 3858572.5,
+    "calendar_only": 3870639.411,
+    "with_precip": 3893614.073
+  },
+  {
+    "date": "2025-03-22",
+    "rides": 2653512,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2515245.5,
+    "calendar_only": 2523111.426,
+    "with_precip": 2538087.667
+  },
+  {
+    "date": "2025-03-23",
+    "rides": 2007695,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 1894020.5,
+    "calendar_only": 1899943.669,
+    "with_precip": 1911221.021
+  },
+  {
+    "date": "2025-03-24",
+    "rides": 3650582,
+    "mm": 12.2,
+    "group": "wet",
+    "baseline": 3734216.0,
+    "calendar_only": 3745894.011,
+    "with_precip": 3515923.053
+  },
+  {
+    "date": "2025-03-25",
+    "rides": 4214256,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4131069.5,
+    "calendar_only": 4143988.591,
+    "with_precip": 4168585.75
+  },
+  {
+    "date": "2025-03-26",
+    "rides": 4237196,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4160730.0,
+    "calendar_only": 4173741.848,
+    "with_precip": 4198515.612
+  },
+  {
+    "date": "2025-03-27",
+    "rides": 4263378,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4110769.0,
+    "calendar_only": 4123624.605,
+    "with_precip": 4148100.892
+  },
+  {
+    "date": "2025-03-28",
+    "rides": 3878481,
+    "mm": 0.8,
+    "group": "other",
+    "baseline": 3864685.0,
+    "calendar_only": 3876771.027,
+    "with_precip": 3899782.083
+  },
+  {
+    "date": "2025-03-29",
+    "rides": 2887283,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2595953.5,
+    "calendar_only": 2604071.824,
+    "with_precip": 2619528.616
+  },
+  {
+    "date": "2025-03-30",
+    "rides": 2055899,
+    "mm": 1.0,
+    "group": "other",
+    "baseline": 1924629.5,
+    "calendar_only": 1930648.393,
+    "with_precip": 1942107.996
+  },
+  {
+    "date": "2025-03-31",
+    "rides": 3414357,
+    "mm": 31.5,
+    "group": "wet",
+    "baseline": 3734216.0,
+    "calendar_only": 3745894.011,
+    "with_precip": 3515923.053
+  },
+  {
+    "date": "2025-04-01",
+    "rides": 4247056,
+    "mm": 2.0,
+    "group": "other",
+    "baseline": 4164548.0,
+    "calendar_only": 4177571.788,
+    "with_precip": 4202368.285
+  },
+  {
+    "date": "2025-04-02",
+    "rides": 4320984,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4192510.0,
+    "calendar_only": 4205621.234,
+    "with_precip": 4230584.221
+  },
+  {
+    "date": "2025-04-03",
+    "rides": 4286943,
+    "mm": 1.3,
+    "group": "other",
+    "baseline": 4150412.0,
+    "calendar_only": 4163391.581,
+    "with_precip": 4188103.909
+  },
+  {
+    "date": "2025-04-04",
+    "rides": 3990036,
+    "mm": 2.3,
+    "group": "other",
+    "baseline": 3870395.0,
+    "calendar_only": 3882498.884,
+    "with_precip": 3905543.938
+  },
+  {
+    "date": "2025-04-05",
+    "rides": 2658935,
+    "mm": 4.8,
+    "group": "other",
+    "baseline": 2654503.0,
+    "calendar_only": 2662804.426,
+    "with_precip": 2678609.832
+  },
+  {
+    "date": "2025-04-06",
+    "rides": 2059867,
+    "mm": 19.3,
+    "group": "wet",
+    "baseline": 1967644.0,
+    "calendar_only": 1973797.412,
+    "with_precip": 1852620.443
+  },
+  {
+    "date": "2025-04-07",
+    "rides": 3848628,
+    "mm": 3.3,
+    "group": "other",
+    "baseline": 3734216.0,
+    "calendar_only": 3745894.011,
+    "with_precip": 3768128.231
+  },
+  {
+    "date": "2025-04-08",
+    "rides": 4324220,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4196481.0,
+    "calendar_only": 4209604.652,
+    "with_precip": 4234591.284
+  },
+  {
+    "date": "2025-04-09",
+    "rides": 4343794,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4220079.0,
+    "calendar_only": 4233276.45,
+    "with_precip": 4258403.589
+  },
+  {
+    "date": "2025-04-10",
+    "rides": 4299477,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 4184650.0,
+    "calendar_only": 4197736.653,
+    "with_precip": 4222652.841
+  },
+  {
+    "date": "2025-04-11",
+    "rides": 3864826,
+    "mm": 10.4,
+    "group": "wet",
+    "baseline": 3875544.5,
+    "calendar_only": 3887664.488,
+    "with_precip": 3648989.841
+  },
+  {
+    "date": "2025-04-12",
+    "rides": 2528127,
+    "mm": 16.0,
+    "group": "wet",
+    "baseline": 2657214.5,
+    "calendar_only": 2665524.405,
+    "with_precip": 2501880.372
+  },
+  {
+    "date": "2025-04-13",
+    "rides": 2180093,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 1999737.0,
+    "calendar_only": 2005990.776,
+    "with_precip": 2017897.584
+  },
+  {
+    "date": "2025-04-14",
+    "rides": 3598255,
+    "mm": 1.8,
+    "group": "other",
+    "baseline": 3736858.0,
+    "calendar_only": 3748544.274,
+    "with_precip": 3770794.224
+  },
+  {
+    "date": "2025-04-15",
+    "rides": 3997927,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 4217163.5,
+    "calendar_only": 4230351.833,
+    "with_precip": 4255461.612
+  },
+  {
+    "date": "2025-04-16",
+    "rides": 4059487,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4255317.5,
+    "calendar_only": 4268625.152,
+    "with_precip": 4293962.107
+  },
+  {
+    "date": "2025-04-17",
+    "rides": 4077460,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4227644.0,
+    "calendar_only": 4240865.108,
+    "with_precip": 4266037.29
+  },
+  {
+    "date": "2025-04-18",
+    "rides": 3551334,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3875544.5,
+    "calendar_only": 3887664.488,
+    "with_precip": 3910740.204
+  },
+  {
+    "date": "2025-04-19",
+    "rides": 2880379,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2657214.5,
+    "calendar_only": 2665524.405,
+    "with_precip": 2681345.957
+  },
+  {
+    "date": "2025-04-20",
+    "rides": 2100218,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2031797.0,
+    "calendar_only": 2038151.037,
+    "with_precip": 2050248.736
+  },
+  {
+    "date": "2025-04-21",
+    "rides": 3806992,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3736858.0,
+    "calendar_only": 3748544.274,
+    "with_precip": 3770794.224
+  },
+  {
+    "date": "2025-04-22",
+    "rides": 4307321,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4217163.5,
+    "calendar_only": 4230351.833,
+    "with_precip": 4255461.612
+  },
+  {
+    "date": "2025-04-23",
+    "rides": 4402438,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4255317.5,
+    "calendar_only": 4268625.152,
+    "with_precip": 4293962.107
+  },
+  {
+    "date": "2025-04-24",
+    "rides": 4419648,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4227644.0,
+    "calendar_only": 4240865.108,
+    "with_precip": 4266037.29
+  },
+  {
+    "date": "2025-04-25",
+    "rides": 4124744,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3875544.5,
+    "calendar_only": 3887664.488,
+    "with_precip": 3910740.204
+  },
+  {
+    "date": "2025-04-26",
+    "rides": 2696077,
+    "mm": 20.8,
+    "group": "wet",
+    "baseline": 2660494.0,
+    "calendar_only": 2668814.161,
+    "with_precip": 2504968.161
+  },
+  {
+    "date": "2025-04-27",
+    "rides": 2329464,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2057883.0,
+    "calendar_only": 2064318.616,
+    "with_precip": 2076571.636
+  },
+  {
+    "date": "2025-04-28",
+    "rides": 3946503,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3767473.0,
+    "calendar_only": 3779255.016,
+    "with_precip": 3801687.254
+  },
+  {
+    "date": "2025-04-29",
+    "rides": 4350681,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4226184.0,
+    "calendar_only": 4239400.543,
+    "with_precip": 4264564.031
+  },
+  {
+    "date": "2025-04-30",
+    "rides": 4406705,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4274218.0,
+    "calendar_only": 4287584.759,
+    "with_precip": 4313034.251
+  },
+  {
+    "date": "2025-05-01",
+    "rides": 4440098,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4264648.0,
+    "calendar_only": 4277984.831,
+    "with_precip": 4303377.342
+  },
+  {
+    "date": "2025-05-02",
+    "rides": 4120612,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3878225.0,
+    "calendar_only": 3890353.371,
+    "with_precip": 3913445.046
+  },
+  {
+    "date": "2025-05-03",
+    "rides": 2896423,
+    "mm": 24.1,
+    "group": "wet",
+    "baseline": 2674375.5,
+    "calendar_only": 2682739.073,
+    "with_precip": 2518038.183
+  },
+  {
+    "date": "2025-05-04",
+    "rides": 2175053,
+    "mm": 3.8,
+    "group": "other",
+    "baseline": 2080042.5,
+    "calendar_only": 2086547.416,
+    "with_precip": 2098932.377
+  },
+  {
+    "date": "2025-05-05",
+    "rides": 3924272,
+    "mm": 18.8,
+    "group": "wet",
+    "baseline": 3779152.5,
+    "calendar_only": 3790971.041,
+    "with_precip": 3558232.677
+  },
+  {
+    "date": "2025-05-06",
+    "rides": 4289517,
+    "mm": 6.1,
+    "group": "other",
+    "baseline": 4239676.5,
+    "calendar_only": 4252935.238,
+    "with_precip": 4278179.063
+  },
+  {
+    "date": "2025-05-07",
+    "rides": 4438683,
+    "mm": 0.5,
+    "group": "other",
+    "baseline": 4297990.5,
+    "calendar_only": 4311431.603,
+    "with_precip": 4337022.641
+  },
+  {
+    "date": "2025-05-08",
+    "rides": 4380539,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4276430.5,
+    "calendar_only": 4289804.178,
+    "with_precip": 4315266.844
+  },
+  {
+    "date": "2025-05-09",
+    "rides": 3893760,
+    "mm": 17.5,
+    "group": "wet",
+    "baseline": 3902583.0,
+    "calendar_only": 3914787.545,
+    "with_precip": 3674447.738
+  },
+  {
+    "date": "2025-05-10",
+    "rides": 2895080,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2691387.5,
+    "calendar_only": 2699804.274,
+    "with_precip": 2715829.298
+  },
+  {
+    "date": "2025-05-11",
+    "rides": 2177273,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2105723.5,
+    "calendar_only": 2112308.728,
+    "with_precip": 2124846.599
+  },
+  {
+    "date": "2025-05-12",
+    "rides": 3950681,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3779152.5,
+    "calendar_only": 3790971.041,
+    "with_precip": 3813472.821
+  },
+  {
+    "date": "2025-05-13",
+    "rides": 4101901,
+    "mm": 4.1,
+    "group": "other",
+    "baseline": 4268286.5,
+    "calendar_only": 4281634.71,
+    "with_precip": 4307048.885
+  },
+  {
+    "date": "2025-05-14",
+    "rides": 4325655,
+    "mm": 31.0,
+    "group": "wet",
+    "baseline": 4332389.0,
+    "calendar_only": 4345937.677,
+    "with_precip": 4079128.352
+  },
+  {
+    "date": "2025-05-15",
+    "rides": 4226351,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4293210.0,
+    "calendar_only": 4306636.153,
+    "with_precip": 4332198.727
+  },
+  {
+    "date": "2025-05-16",
+    "rides": 3917793,
+    "mm": 2.8,
+    "group": "other",
+    "baseline": 3886120.5,
+    "calendar_only": 3898273.562,
+    "with_precip": 3921412.249
+  },
+  {
+    "date": "2025-05-17",
+    "rides": 2806907,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2788228.0,
+    "calendar_only": 2796947.624,
+    "with_precip": 2813549.254
+  },
+  {
+    "date": "2025-05-18",
+    "rides": 2348810,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2137635.5,
+    "calendar_only": 2144320.526,
+    "with_precip": 2157048.407
+  },
+  {
+    "date": "2025-05-19",
+    "rides": 3859712,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3827810.0,
+    "calendar_only": 3839780.708,
+    "with_precip": 3862572.203
+  },
+  {
+    "date": "2025-05-20",
+    "rides": 4288364,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4268286.5,
+    "calendar_only": 4281634.71,
+    "with_precip": 4307048.885
+  },
+  {
+    "date": "2025-05-21",
+    "rides": 4359486,
+    "mm": 2.3,
+    "group": "other",
+    "baseline": 4334724.5,
+    "calendar_only": 4348280.481,
+    "with_precip": 4374090.24
+  },
+  {
+    "date": "2025-05-22",
+    "rides": 4177436,
+    "mm": 22.9,
+    "group": "wet",
+    "baseline": 4293210.0,
+    "calendar_only": 4306636.153,
+    "with_precip": 4042239.659
+  },
+  {
+    "date": "2025-05-23",
+    "rides": 3867945,
+    "mm": 6.6,
+    "group": "other",
+    "baseline": 3905776.5,
+    "calendar_only": 3917991.032,
+    "with_precip": 3941246.755
+  },
+  {
+    "date": "2025-05-24",
+    "rides": 2613079,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2843643.0,
+    "calendar_only": 2852535.923,
+    "with_precip": 2869467.504
+  },
+  {
+    "date": "2025-05-25",
+    "rides": 2265268,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2176163.0,
+    "calendar_only": 2182968.513,
+    "with_precip": 2195925.794
+  },
+  {
+    "date": "2025-05-26",
+    "rides": 2225230,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3854170.0,
+    "calendar_only": 3866223.143,
+    "with_precip": 3889171.591
+  },
+  {
+    "date": "2025-05-27",
+    "rides": 4131820,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4288940.5,
+    "calendar_only": 4302353.301,
+    "with_precip": 4327890.454
+  },
+  {
+    "date": "2025-05-28",
+    "rides": 4319577,
+    "mm": 12.4,
+    "group": "wet",
+    "baseline": 4351640.0,
+    "calendar_only": 4365248.881,
+    "with_precip": 4097253.987
+  },
+  {
+    "date": "2025-05-29",
+    "rides": 4330609,
+    "mm": 2.5,
+    "group": "other",
+    "baseline": 4293210.0,
+    "calendar_only": 4306636.153,
+    "with_precip": 4332198.727
+  },
+  {
+    "date": "2025-05-30",
+    "rides": 4013939,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3905776.5,
+    "calendar_only": 3917991.032,
+    "with_precip": 3941246.755
+  },
+  {
+    "date": "2025-05-31",
+    "rides": 2703804,
+    "mm": 11.7,
+    "group": "wet",
+    "baseline": 2751492.0,
+    "calendar_only": 2760096.739,
+    "with_precip": 2590646.645
+  },
+  {
+    "date": "2025-06-01",
+    "rides": 2216471,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2178683.0,
+    "calendar_only": 2185496.394,
+    "with_precip": 2198468.679
+  },
+  {
+    "date": "2025-06-02",
+    "rides": 3825105,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3854170.0,
+    "calendar_only": 3866223.143,
+    "with_precip": 3889171.591
+  },
+  {
+    "date": "2025-06-03",
+    "rides": 4277676,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4288940.5,
+    "calendar_only": 4302353.301,
+    "with_precip": 4327890.454
+  },
+  {
+    "date": "2025-06-04",
+    "rides": 4453078,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4351640.0,
+    "calendar_only": 4365248.881,
+    "with_precip": 4391159.358
+  },
+  {
+    "date": "2025-06-05",
+    "rides": 4209248,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4315043.0,
+    "calendar_only": 4328537.431,
+    "with_precip": 4354230.003
+  },
+  {
+    "date": "2025-06-06",
+    "rides": 3971366,
+    "mm": 0.5,
+    "group": "other",
+    "baseline": 3905776.5,
+    "calendar_only": 3917991.032,
+    "with_precip": 3941246.755
+  },
+  {
+    "date": "2025-06-07",
+    "rides": 2746462,
+    "mm": 17.8,
+    "group": "wet",
+    "baseline": 2755355.5,
+    "calendar_only": 2763972.322,
+    "with_precip": 2594284.294
+  },
+  {
+    "date": "2025-06-08",
+    "rides": 2419073,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2198282.0,
+    "calendar_only": 2205156.686,
+    "with_precip": 2218245.667
+  },
+  {
+    "date": "2025-06-09",
+    "rides": 3894637,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 3842408.5,
+    "calendar_only": 3854424.862,
+    "with_precip": 3877303.279
+  },
+  {
+    "date": "2025-06-10",
+    "rides": 4242094,
+    "mm": 10.2,
+    "group": "wet",
+    "baseline": 4283020.0,
+    "calendar_only": 4296414.286,
+    "with_precip": 4032645.341
+  },
+  {
+    "date": "2025-06-11",
+    "rides": 4389844,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4380962.0,
+    "calendar_only": 4394662.58,
+    "with_precip": 4420747.646
+  },
+  {
+    "date": "2025-06-12",
+    "rides": 4389106,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4278480.0,
+    "calendar_only": 4291860.088,
+    "with_precip": 4317334.957
+  },
+  {
+    "date": "2025-06-13",
+    "rides": 4016599,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3944579.5,
+    "calendar_only": 3956915.381,
+    "with_precip": 3980402.144
+  },
+  {
+    "date": "2025-06-14",
+    "rides": 2648754,
+    "mm": 5.8,
+    "group": "other",
+    "baseline": 2776684.5,
+    "calendar_only": 2785368.024,
+    "with_precip": 2801900.922
+  },
+  {
+    "date": "2025-06-15",
+    "rides": 2060343,
+    "mm": 0.8,
+    "group": "other",
+    "baseline": 2240869.5,
+    "calendar_only": 2247877.37,
+    "with_precip": 2261219.925
+  },
+  {
+    "date": "2025-06-16",
+    "rides": 3881697,
+    "mm": 3.8,
+    "group": "other",
+    "baseline": 3877174.5,
+    "calendar_only": 3889299.585,
+    "with_precip": 3912385.006
+  },
+  {
+    "date": "2025-06-17",
+    "rides": 4244501,
+    "mm": 0.5,
+    "group": "other",
+    "baseline": 4283020.0,
+    "calendar_only": 4296414.286,
+    "with_precip": 4321916.187
+  },
+  {
+    "date": "2025-06-18",
+    "rides": 4352533,
+    "mm": 0.8,
+    "group": "other",
+    "baseline": 4396141.0,
+    "calendar_only": 4409889.049,
+    "with_precip": 4436064.493
+  },
+  {
+    "date": "2025-06-19",
+    "rides": 3312985,
+    "mm": 16.5,
+    "group": "wet",
+    "baseline": 4355574.0,
+    "calendar_only": 4369195.184,
+    "with_precip": 4100958.015
+  },
+  {
+    "date": "2025-06-20",
+    "rides": 3917085,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3992652.5,
+    "calendar_only": 4005138.72,
+    "with_precip": 4028911.718
+  },
+  {
+    "date": "2025-06-21",
+    "rides": 2750049,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2725133.0,
+    "calendar_only": 2733655.307,
+    "with_precip": 2749881.258
+  },
+  {
+    "date": "2025-06-22",
+    "rides": 2036654,
+    "mm": 2.5,
+    "group": "other",
+    "baseline": 2240869.5,
+    "calendar_only": 2247877.37,
+    "with_precip": 2261219.925
+  },
+  {
+    "date": "2025-06-23",
+    "rides": 3675099,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3888167.0,
+    "calendar_only": 3900326.462,
+    "with_precip": 3923477.335
+  },
+  {
+    "date": "2025-06-24",
+    "rides": 3857783,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4261088.5,
+    "calendar_only": 4274414.199,
+    "with_precip": 4299785.516
+  },
+  {
+    "date": "2025-06-25",
+    "rides": 4044532,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4374665.0,
+    "calendar_only": 4388345.887,
+    "with_precip": 4414393.459
+  },
+  {
+    "date": "2025-06-26",
+    "rides": 4176259,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4278480.0,
+    "calendar_only": 4291860.088,
+    "with_precip": 4317334.957
+  },
+  {
+    "date": "2025-06-27",
+    "rides": 3745156,
+    "mm": 1.8,
+    "group": "other",
+    "baseline": 3944579.5,
+    "calendar_only": 3956915.381,
+    "with_precip": 3980402.144
+  },
+  {
+    "date": "2025-06-28",
+    "rides": 2779328,
+    "mm": 1.3,
+    "group": "other",
+    "baseline": 2748255.5,
+    "calendar_only": 2756850.118,
+    "with_precip": 2773213.744
+  },
+  {
+    "date": "2025-06-29",
+    "rides": 2443017,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2196872.0,
+    "calendar_only": 2203742.276,
+    "with_precip": 2216822.863
+  },
+  {
+    "date": "2025-06-30",
+    "rides": 3570724,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3870704.5,
+    "calendar_only": 3882809.352,
+    "with_precip": 3905856.249
+  },
+  {
+    "date": "2025-07-01",
+    "rides": 3827420,
+    "mm": 10.9,
+    "group": "wet",
+    "baseline": 4243297.5,
+    "calendar_only": 4256567.562,
+    "with_precip": 3995244.919
+  },
+  {
+    "date": "2025-07-02",
+    "rides": 3850919,
+    "mm": 0.8,
+    "group": "other",
+    "baseline": 4356009.5,
+    "calendar_only": 4369632.046,
+    "with_precip": 4395568.54
+  },
+  {
+    "date": "2025-07-03",
+    "rides": 3599213,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4217799.5,
+    "calendar_only": 4230989.822,
+    "with_precip": 4256103.388
+  },
+  {
+    "date": "2025-07-04",
+    "rides": 2325024,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3917439.0,
+    "calendar_only": 3929690.005,
+    "with_precip": 3953015.168
+  },
+  {
+    "date": "2025-07-05",
+    "rides": 2279010,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2748255.5,
+    "calendar_only": 2756850.118,
+    "with_precip": 2773213.744
+  },
+  {
+    "date": "2025-07-06",
+    "rides": 1991884,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2240869.5,
+    "calendar_only": 2247877.37,
+    "with_precip": 2261219.925
+  },
+  {
+    "date": "2025-07-07",
+    "rides": 3494924,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3842408.5,
+    "calendar_only": 3854424.862,
+    "with_precip": 3877303.279
+  },
+  {
+    "date": "2025-07-08",
+    "rides": 3921235,
+    "mm": 2.3,
+    "group": "other",
+    "baseline": 4186957.0,
+    "calendar_only": 4200050.868,
+    "with_precip": 4224980.792
+  },
+  {
+    "date": "2025-07-09",
+    "rides": 4071286,
+    "mm": 1.3,
+    "group": "other",
+    "baseline": 4339094.0,
+    "calendar_only": 4352663.646,
+    "with_precip": 4378499.422
+  },
+  {
+    "date": "2025-07-10",
+    "rides": 4019506,
+    "mm": 4.6,
+    "group": "other",
+    "baseline": 4193342.0,
+    "calendar_only": 4206455.836,
+    "with_precip": 4231423.777
+  },
+  {
+    "date": "2025-07-11",
+    "rides": 3752472,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3917439.0,
+    "calendar_only": 3929690.005,
+    "with_precip": 3953015.168
+  },
+  {
+    "date": "2025-07-12",
+    "rides": 2696784,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2725133.0,
+    "calendar_only": 2733655.307,
+    "with_precip": 2749881.258
+  },
+  {
+    "date": "2025-07-13",
+    "rides": 2144413,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2240869.5,
+    "calendar_only": 2247877.37,
+    "with_precip": 2261219.925
+  },
+  {
+    "date": "2025-07-14",
+    "rides": 3605195,
+    "mm": 67.1,
+    "group": "wet",
+    "baseline": 3750102.0,
+    "calendar_only": 3761829.692,
+    "with_precip": 3530880.397
+  },
+  {
+    "date": "2025-07-15",
+    "rides": 4039160,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4186957.0,
+    "calendar_only": 4200050.868,
+    "with_precip": 4224980.792
+  },
+  {
+    "date": "2025-07-16",
+    "rides": 4117704,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4336055.0,
+    "calendar_only": 4349615.142,
+    "with_precip": 4375432.823
+  },
+  {
+    "date": "2025-07-17",
+    "rides": 4029813,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4176847.5,
+    "calendar_only": 4189909.753,
+    "with_precip": 4214779.483
+  },
+  {
+    "date": "2025-07-18",
+    "rides": 3739145,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3892515.0,
+    "calendar_only": 3904688.06,
+    "with_precip": 3927864.821
+  },
+  {
+    "date": "2025-07-19",
+    "rides": 2655440,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2700294.0,
+    "calendar_only": 2708738.628,
+    "with_precip": 2724816.682
+  },
+  {
+    "date": "2025-07-20",
+    "rides": 2111747,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2180442.0,
+    "calendar_only": 2187260.895,
+    "with_precip": 2200243.654
+  },
+  {
+    "date": "2025-07-21",
+    "rides": 3671940,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3640147.0,
+    "calendar_only": 3651530.829,
+    "with_precip": 3673204.944
+  },
+  {
+    "date": "2025-07-22",
+    "rides": 4085230,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4085490.0,
+    "calendar_only": 4098266.55,
+    "with_precip": 4122592.321
+  },
+  {
+    "date": "2025-07-23",
+    "rides": 4124410,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4218640.5,
+    "calendar_only": 4231833.452,
+    "with_precip": 4256952.025
+  },
+  {
+    "date": "2025-07-24",
+    "rides": 4079094,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4103036.0,
+    "calendar_only": 4115867.422,
+    "with_precip": 4140297.664
+  },
+  {
+    "date": "2025-07-25",
+    "rides": 3656150,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 3834778.5,
+    "calendar_only": 3846771.0,
+    "with_precip": 3869603.988
+  },
+  {
+    "date": "2025-07-26",
+    "rides": 2790923,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2700294.0,
+    "calendar_only": 2708738.628,
+    "with_precip": 2724816.682
+  },
+  {
+    "date": "2025-07-27",
+    "rides": 2149759,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2128080.0,
+    "calendar_only": 2134735.143,
+    "with_precip": 2147406.129
+  },
+  {
+    "date": "2025-07-28",
+    "rides": 3664264,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3673519.5,
+    "calendar_only": 3685007.695,
+    "with_precip": 3706880.516
+  },
+  {
+    "date": "2025-07-29",
+    "rides": 3942701,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4062195.0,
+    "calendar_only": 4074898.7,
+    "with_precip": 4099085.767
+  },
+  {
+    "date": "2025-07-30",
+    "rides": 3995693,
+    "mm": 7.1,
+    "group": "other",
+    "baseline": 4121057.0,
+    "calendar_only": 4133944.779,
+    "with_precip": 4158482.322
+  },
+  {
+    "date": "2025-07-31",
+    "rides": 3718979,
+    "mm": 8.1,
+    "group": "other",
+    "baseline": 4054453.5,
+    "calendar_only": 4067132.99,
+    "with_precip": 4091273.963
+  },
+  {
+    "date": "2025-08-01",
+    "rides": 3597962,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3748814.0,
+    "calendar_only": 3760537.664,
+    "with_precip": 3782858.802
+  },
+  {
+    "date": "2025-08-02",
+    "rides": 2661432,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2721623.0,
+    "calendar_only": 2730134.33,
+    "with_precip": 2746339.381
+  },
+  {
+    "date": "2025-08-03",
+    "rides": 2109148,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2128080.0,
+    "calendar_only": 2134735.143,
+    "with_precip": 2147406.129
+  },
+  {
+    "date": "2025-08-04",
+    "rides": 3603453,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3668102.0,
+    "calendar_only": 3679573.253,
+    "with_precip": 3701413.817
+  },
+  {
+    "date": "2025-08-05",
+    "rides": 3990441,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3990930.5,
+    "calendar_only": 4003411.334,
+    "with_precip": 4027174.08
+  },
+  {
+    "date": "2025-08-06",
+    "rides": 3994828,
+    "mm": 1.5,
+    "group": "other",
+    "baseline": 4094495.0,
+    "calendar_only": 4107299.712,
+    "with_precip": 4131679.099
+  },
+  {
+    "date": "2025-08-07",
+    "rides": 3944318,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4024659.5,
+    "calendar_only": 4037245.815,
+    "with_precip": 4061209.389
+  },
+  {
+    "date": "2025-08-08",
+    "rides": 3654469,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3742150.5,
+    "calendar_only": 3753853.325,
+    "with_precip": 3776134.788
+  },
+  {
+    "date": "2025-08-09",
+    "rides": 2671051,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2679108.0,
+    "calendar_only": 2687486.373,
+    "with_precip": 2703438.282
+  },
+  {
+    "date": "2025-08-10",
+    "rides": 2201175,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2110447.5,
+    "calendar_only": 2117047.501,
+    "with_precip": 2129613.5
+  },
+  {
+    "date": "2025-08-11",
+    "rides": 3541477,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3634729.5,
+    "calendar_only": 3646096.387,
+    "with_precip": 3667738.245
+  },
+  {
+    "date": "2025-08-12",
+    "rides": 3891327,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3966571.0,
+    "calendar_only": 3978975.655,
+    "with_precip": 4002593.359
+  },
+  {
+    "date": "2025-08-13",
+    "rides": 3880241,
+    "mm": 18.0,
+    "group": "wet",
+    "baseline": 4057909.0,
+    "calendar_only": 4070599.296,
+    "with_precip": 3820693.768
+  },
+  {
+    "date": "2025-08-14",
+    "rides": 3823077,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3981912.0,
+    "calendar_only": 3994364.631,
+    "with_precip": 4018073.679
+  },
+  {
+    "date": "2025-08-15",
+    "rides": 3551008,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3697647.5,
+    "calendar_only": 3709211.151,
+    "with_precip": 3731227.634
+  },
+  {
+    "date": "2025-08-16",
+    "rides": 2568833,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2683917.5,
+    "calendar_only": 2692310.914,
+    "with_precip": 2708291.46
+  },
+  {
+    "date": "2025-08-17",
+    "rides": 2015821,
+    "mm": 16.8,
+    "group": "wet",
+    "baseline": 2128080.0,
+    "calendar_only": 2134735.143,
+    "with_precip": 2003677.755
+  },
+  {
+    "date": "2025-08-18",
+    "rides": 3376936,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3604324.0,
+    "calendar_only": 3615595.8,
+    "with_precip": 3637056.618
+  },
+  {
+    "date": "2025-08-19",
+    "rides": 3788813,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3931968.0,
+    "calendar_only": 3944264.441,
+    "with_precip": 3967676.113
+  },
+  {
+    "date": "2025-08-20",
+    "rides": 3712709,
+    "mm": 13.0,
+    "group": "wet",
+    "baseline": 4020112.5,
+    "calendar_only": 4032684.595,
+    "with_precip": 3785106.757
+  },
+  {
+    "date": "2025-08-21",
+    "rides": 3790576,
+    "mm": 6.9,
+    "group": "other",
+    "baseline": 3981912.0,
+    "calendar_only": 3994364.631,
+    "with_precip": 4018073.679
+  },
+  {
+    "date": "2025-08-22",
+    "rides": 3640772,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3655309.5,
+    "calendar_only": 3666740.747,
+    "with_precip": 3688505.142
+  },
+  {
+    "date": "2025-08-23",
+    "rides": 2669472,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2666241.5,
+    "calendar_only": 2674579.635,
+    "with_precip": 2690454.935
+  },
+  {
+    "date": "2025-08-24",
+    "rides": 2154935,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2128080.0,
+    "calendar_only": 2134735.143,
+    "with_precip": 2147406.129
+  },
+  {
+    "date": "2025-08-25",
+    "rides": 3499592,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3587088.5,
+    "calendar_only": 3598306.4,
+    "with_precip": 3619664.594
+  },
+  {
+    "date": "2025-08-26",
+    "rides": 3934641,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3931968.0,
+    "calendar_only": 3944264.441,
+    "with_precip": 3967676.113
+  },
+  {
+    "date": "2025-08-27",
+    "rides": 3959633,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3995260.5,
+    "calendar_only": 4007754.876,
+    "with_precip": 4031543.403
+  },
+  {
+    "date": "2025-08-28",
+    "rides": 3844830,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3883697.5,
+    "calendar_only": 3895842.985,
+    "with_precip": 3918967.245
+  },
+  {
+    "date": "2025-08-29",
+    "rides": 3559792,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3647620.5,
+    "calendar_only": 3659027.701,
+    "with_precip": 3680746.315
+  },
+  {
+    "date": "2025-08-30",
+    "rides": 2575973,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2665452.0,
+    "calendar_only": 2673787.666,
+    "with_precip": 2689658.265
+  },
+  {
+    "date": "2025-08-31",
+    "rides": 2197950,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2128080.0,
+    "calendar_only": 2134735.143,
+    "with_precip": 2147406.129
+  },
+  {
+    "date": "2025-09-01",
+    "rides": 2092253,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3572465.0,
+    "calendar_only": 3583637.168,
+    "with_precip": 3604908.291
+  },
+  {
+    "date": "2025-09-02",
+    "rides": 3842843,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3938671.0,
+    "calendar_only": 3950988.403,
+    "with_precip": 3974439.986
+  },
+  {
+    "date": "2025-09-03",
+    "rides": 4101293,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3995260.5,
+    "calendar_only": 4007754.876,
+    "with_precip": 4031543.403
+  },
+  {
+    "date": "2025-09-04",
+    "rides": 4258378,
+    "mm": 10.2,
+    "group": "wet",
+    "baseline": 3894574.0,
+    "calendar_only": 3906753.499,
+    "with_precip": 3666906.924
+  },
+  {
+    "date": "2025-09-05",
+    "rides": 4020205,
+    "mm": 4.3,
+    "group": "other",
+    "baseline": 3647620.5,
+    "calendar_only": 3659027.701,
+    "with_precip": 3680746.315
+  },
+  {
+    "date": "2025-09-06",
+    "rides": 2589586,
+    "mm": 25.7,
+    "group": "wet",
+    "baseline": 2665452.0,
+    "calendar_only": 2673787.666,
+    "with_precip": 2509636.329
+  },
+  {
+    "date": "2025-09-07",
+    "rides": 2058463,
+    "mm": 16.0,
+    "group": "wet",
+    "baseline": 2147086.0,
+    "calendar_only": 2153800.581,
+    "with_precip": 2021572.711
+  },
+  {
+    "date": "2025-09-08",
+    "rides": 4051429,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3572465.0,
+    "calendar_only": 3583637.168,
+    "with_precip": 3604908.291
+  },
+  {
+    "date": "2025-09-09",
+    "rides": 4433601,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3938671.0,
+    "calendar_only": 3950988.403,
+    "with_precip": 3974439.986
+  },
+  {
+    "date": "2025-09-10",
+    "rides": 4472327,
+    "mm": 2.0,
+    "group": "other",
+    "baseline": 3995260.5,
+    "calendar_only": 4007754.876,
+    "with_precip": 4031543.403
+  },
+  {
+    "date": "2025-09-11",
+    "rides": 4499093,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3894574.0,
+    "calendar_only": 3906753.499,
+    "with_precip": 3929942.52
+  },
+  {
+    "date": "2025-09-12",
+    "rides": 4196585,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3647620.5,
+    "calendar_only": 3659027.701,
+    "with_precip": 3680746.315
+  },
+  {
+    "date": "2025-09-13",
+    "rides": 2916067,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2658436.0,
+    "calendar_only": 2666749.725,
+    "with_precip": 2682578.55
+  },
+  {
+    "date": "2025-09-14",
+    "rides": 2260774,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2130753.0,
+    "calendar_only": 2137416.503,
+    "with_precip": 2150103.404
+  },
+  {
+    "date": "2025-09-15",
+    "rides": 4046573,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3572465.0,
+    "calendar_only": 3583637.168,
+    "with_precip": 3604908.291
+  },
+  {
+    "date": "2025-09-16",
+    "rides": 4425430,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3938671.0,
+    "calendar_only": 3950988.403,
+    "with_precip": 3974439.986
+  },
+  {
+    "date": "2025-09-17",
+    "rides": 4446829,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3995260.5,
+    "calendar_only": 4007754.876,
+    "with_precip": 4031543.403
+  },
+  {
+    "date": "2025-09-18",
+    "rides": 4488401,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 3894574.0,
+    "calendar_only": 3906753.499,
+    "with_precip": 3929942.52
+  },
+  {
+    "date": "2025-09-19",
+    "rides": 4177680,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3647620.5,
+    "calendar_only": 3659027.701,
+    "with_precip": 3680746.315
+  },
+  {
+    "date": "2025-09-20",
+    "rides": 2907031,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2665452.0,
+    "calendar_only": 2673787.666,
+    "with_precip": 2689658.265
+  },
+  {
+    "date": "2025-09-21",
+    "rides": 2305677,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2152347.0,
+    "calendar_only": 2159078.033,
+    "with_precip": 2171893.509
+  },
+  {
+    "date": "2025-09-22",
+    "rides": 3931188,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3572465.0,
+    "calendar_only": 3583637.168,
+    "with_precip": 3604908.291
+  },
+  {
+    "date": "2025-09-23",
+    "rides": 3913543,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3938671.0,
+    "calendar_only": 3950988.403,
+    "with_precip": 3974439.986
+  },
+  {
+    "date": "2025-09-24",
+    "rides": 4031358,
+    "mm": 2.0,
+    "group": "other",
+    "baseline": 3995260.5,
+    "calendar_only": 4007754.876,
+    "with_precip": 4031543.403
+  },
+  {
+    "date": "2025-09-25",
+    "rides": 4423394,
+    "mm": 6.9,
+    "group": "other",
+    "baseline": 3894574.0,
+    "calendar_only": 3906753.499,
+    "with_precip": 3929942.52
+  },
+  {
+    "date": "2025-09-26",
+    "rides": 4199816,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3647620.5,
+    "calendar_only": 3659027.701,
+    "with_precip": 3680746.315
+  },
+  {
+    "date": "2025-09-27",
+    "rides": 2911538,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 2665452.0,
+    "calendar_only": 2673787.666,
+    "with_precip": 2689658.265
+  },
+  {
+    "date": "2025-09-28",
+    "rides": 2213509,
+    "mm": 2.5,
+    "group": "other",
+    "baseline": 2176442.5,
+    "calendar_only": 2183248.887,
+    "with_precip": 2196207.832
+  },
+  {
+    "date": "2025-09-29",
+    "rides": 4061628,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3572465.0,
+    "calendar_only": 3583637.168,
+    "with_precip": 3604908.291
+  },
+  {
+    "date": "2025-09-30",
+    "rides": 4440014,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3924092.0,
+    "calendar_only": 3936363.81,
+    "with_precip": 3959728.587
+  },
+  {
+    "date": "2025-10-01",
+    "rides": 4339922,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4013093.0,
+    "calendar_only": 4025643.143,
+    "with_precip": 4049537.848
+  },
+  {
+    "date": "2025-10-02",
+    "rides": 3815531,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4101348.0,
+    "calendar_only": 4114174.143,
+    "with_precip": 4138594.335
+  },
+  {
+    "date": "2025-10-03",
+    "rides": 4066815,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3837337.0,
+    "calendar_only": 3849337.502,
+    "with_precip": 3872185.723
+  },
+  {
+    "date": "2025-10-04",
+    "rides": 2104373,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2670261.5,
+    "calendar_only": 2678612.207,
+    "with_precip": 2694511.443
+  },
+  {
+    "date": "2025-10-05",
+    "rides": 2193758,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2199562.5,
+    "calendar_only": 2206441.19,
+    "with_precip": 2219537.796
+  },
+  {
+    "date": "2025-10-06",
+    "rides": 3927545,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3736332.5,
+    "calendar_only": 3748017.13,
+    "with_precip": 3770263.952
+  },
+  {
+    "date": "2025-10-07",
+    "rides": 4212383,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3924092.0,
+    "calendar_only": 3936363.81,
+    "with_precip": 3959728.587
+  },
+  {
+    "date": "2025-10-08",
+    "rides": 4237976,
+    "mm": 6.9,
+    "group": "other",
+    "baseline": 4066325.5,
+    "calendar_only": 4079042.117,
+    "with_precip": 4103253.779
+  },
+  {
+    "date": "2025-10-09",
+    "rides": 4452806,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4051604.0,
+    "calendar_only": 4064274.579,
+    "with_precip": 4088398.585
+  },
+  {
+    "date": "2025-10-10",
+    "rides": 4043304,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4043510.0,
+    "calendar_only": 4056155.266,
+    "with_precip": 4080231.08
+  },
+  {
+    "date": "2025-10-11",
+    "rides": 2732324,
+    "mm": 2.3,
+    "group": "other",
+    "baseline": 2629529.0,
+    "calendar_only": 2637752.324,
+    "with_precip": 2653409.031
+  },
+  {
+    "date": "2025-10-12",
+    "rides": 1968515,
+    "mm": 16.8,
+    "group": "wet",
+    "baseline": 2195854.0,
+    "calendar_only": 2202721.093,
+    "with_precip": 2067489.856
+  },
+  {
+    "date": "2025-10-13",
+    "rides": 2788416,
+    "mm": 22.9,
+    "group": "wet",
+    "baseline": 3929366.5,
+    "calendar_only": 3941654.805,
+    "with_precip": 3699665.542
+  },
+  {
+    "date": "2025-10-14",
+    "rides": 4190034,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4073512.0,
+    "calendar_only": 4086251.092,
+    "with_precip": 4110505.543
+  },
+  {
+    "date": "2025-10-15",
+    "rides": 4328358,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4169634.5,
+    "calendar_only": 4182674.195,
+    "with_precip": 4207500.978
+  },
+  {
+    "date": "2025-10-16",
+    "rides": 4462590,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4340886.0,
+    "calendar_only": 4354461.25,
+    "with_precip": 4380307.696
+  },
+  {
+    "date": "2025-10-17",
+    "rides": 4113843,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4055059.5,
+    "calendar_only": 4067740.885,
+    "with_precip": 4091885.467
+  },
+  {
+    "date": "2025-10-18",
+    "rides": 2931765,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2700898.0,
+    "calendar_only": 2709344.517,
+    "with_precip": 2725426.168
+  },
+  {
+    "date": "2025-10-19",
+    "rides": 2264572,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2195854.0,
+    "calendar_only": 2202721.093,
+    "with_precip": 2215795.618
+  },
+  {
+    "date": "2025-10-20",
+    "rides": 3601800,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 3929366.5,
+    "calendar_only": 3941654.805,
+    "with_precip": 3965050.987
+  },
+  {
+    "date": "2025-10-21",
+    "rides": 4461061,
+    "mm": 0.8,
+    "group": "other",
+    "baseline": 4201208.5,
+    "calendar_only": 4214346.937,
+    "with_precip": 4239361.717
+  },
+  {
+    "date": "2025-10-22",
+    "rides": 4523614,
+    "mm": 6.9,
+    "group": "other",
+    "baseline": 4283167.0,
+    "calendar_only": 4296561.745,
+    "with_precip": 4322064.522
+  },
+  {
+    "date": "2025-10-23",
+    "rides": 4559508,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4438100.0,
+    "calendar_only": 4451979.267,
+    "with_precip": 4478404.544
+  },
+  {
+    "date": "2025-10-24",
+    "rides": 4276483,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4090329.0,
+    "calendar_only": 4103120.683,
+    "with_precip": 4127475.266
+  },
+  {
+    "date": "2025-10-25",
+    "rides": 2949713,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2819677.5,
+    "calendar_only": 2828495.476,
+    "with_precip": 2845284.362
+  },
+  {
+    "date": "2025-10-26",
+    "rides": 2286150,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2205729.5,
+    "calendar_only": 2212627.476,
+    "with_precip": 2225760.802
+  },
+  {
+    "date": "2025-10-27",
+    "rides": 4127115,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3929366.5,
+    "calendar_only": 3941654.805,
+    "with_precip": 3965050.987
+  },
+  {
+    "date": "2025-10-28",
+    "rides": 4530266,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4318906.5,
+    "calendar_only": 4332413.014,
+    "with_precip": 4358128.589
+  },
+  {
+    "date": "2025-10-29",
+    "rides": 4602493,
+    "mm": 0.5,
+    "group": "other",
+    "baseline": 4334140.0,
+    "calendar_only": 4347694.153,
+    "with_precip": 4373500.432
+  },
+  {
+    "date": "2025-10-30",
+    "rides": 4324588,
+    "mm": 46.5,
+    "group": "wet",
+    "baseline": 4457698.0,
+    "calendar_only": 4471638.556,
+    "with_precip": 4197112.101
+  },
+  {
+    "date": "2025-10-31",
+    "rides": 4432080,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4145761.5,
+    "calendar_only": 4158726.537,
+    "with_precip": 4183411.176
+  },
+  {
+    "date": "2025-11-01",
+    "rides": 3100676,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2909284.5,
+    "calendar_only": 2918382.704,
+    "with_precip": 2935705.127
+  },
+  {
+    "date": "2025-11-02",
+    "rides": 2832239,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2237141.5,
+    "calendar_only": 2244137.711,
+    "with_precip": 2257458.069
+  },
+  {
+    "date": "2025-11-03",
+    "rides": 4161669,
+    "mm": 1.0,
+    "group": "other",
+    "baseline": 3988880.5,
+    "calendar_only": 4001354.923,
+    "with_precip": 4025105.463
+  },
+  {
+    "date": "2025-11-04",
+    "rides": 4115365,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4429515.5,
+    "calendar_only": 4443367.921,
+    "with_precip": 4469742.084
+  },
+  {
+    "date": "2025-11-05",
+    "rides": 4481565,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4393375.5,
+    "calendar_only": 4407114.9,
+    "with_precip": 4433273.879
+  },
+  {
+    "date": "2025-11-06",
+    "rides": 4476845,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4457698.0,
+    "calendar_only": 4471638.556,
+    "with_precip": 4498180.522
+  },
+  {
+    "date": "2025-11-07",
+    "rides": 4143987,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4187132.5,
+    "calendar_only": 4200226.917,
+    "with_precip": 4225157.886
+  },
+  {
+    "date": "2025-11-08",
+    "rides": 2998303,
+    "mm": 4.1,
+    "group": "other",
+    "baseline": 2913802.5,
+    "calendar_only": 2922914.833,
+    "with_precip": 2940264.157
+  },
+  {
+    "date": "2025-11-09",
+    "rides": 2170348,
+    "mm": 4.8,
+    "group": "other",
+    "baseline": 2262673.0,
+    "calendar_only": 2269749.056,
+    "with_precip": 2283221.433
+  },
+  {
+    "date": "2025-11-10",
+    "rides": 4042262,
+    "mm": 5.6,
+    "group": "other",
+    "baseline": 3988880.5,
+    "calendar_only": 4001354.923,
+    "with_precip": 4025105.463
+  },
+  {
+    "date": "2025-11-11",
+    "rides": 3805525,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4318906.5,
+    "calendar_only": 4332413.014,
+    "with_precip": 4358128.589
+  },
+  {
+    "date": "2025-11-12",
+    "rides": 4490139,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4393375.5,
+    "calendar_only": 4407114.9,
+    "with_precip": 4433273.879
+  },
+  {
+    "date": "2025-11-13",
+    "rides": 4514518,
+    "mm": 0.3,
+    "group": "other",
+    "baseline": 4457698.0,
+    "calendar_only": 4471638.556,
+    "with_precip": 4498180.522
+  },
+  {
+    "date": "2025-11-14",
+    "rides": 4202637,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4160833.5,
+    "calendar_only": 4173845.672,
+    "with_precip": 4198620.052
+  },
+  {
+    "date": "2025-11-15",
+    "rides": 2916948,
+    "mm": 1.8,
+    "group": "other",
+    "baseline": 2921651.5,
+    "calendar_only": 2930788.379,
+    "with_precip": 2948184.438
+  },
+  {
+    "date": "2025-11-16",
+    "rides": 2244614,
+    "mm": 1.5,
+    "group": "other",
+    "baseline": 2239040.5,
+    "calendar_only": 2246042.65,
+    "with_precip": 2259374.315
+  },
+  {
+    "date": "2025-11-17",
+    "rides": 4073219,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 3986725.0,
+    "calendar_only": 3999192.683,
+    "with_precip": 4022930.388
+  },
+  {
+    "date": "2025-11-18",
+    "rides": 4478041,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4201208.5,
+    "calendar_only": 4214346.937,
+    "with_precip": 4239361.717
+  },
+  {
+    "date": "2025-11-19",
+    "rides": 4485722,
+    "mm": 4.3,
+    "group": "other",
+    "baseline": 4410743.5,
+    "calendar_only": 4424537.215,
+    "with_precip": 4450799.606
+  },
+  {
+    "date": "2025-11-20",
+    "rides": 4507934,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4457698.0,
+    "calendar_only": 4471638.556,
+    "with_precip": 4498180.522
+  },
+  {
+    "date": "2025-11-21",
+    "rides": 4136195,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4171901.5,
+    "calendar_only": 4184948.285,
+    "with_precip": 4209788.566
+  },
+  {
+    "date": "2025-11-22",
+    "rides": 2789019,
+    "mm": 5.1,
+    "group": "other",
+    "baseline": 2924356.5,
+    "calendar_only": 2933501.838,
+    "with_precip": 2950914.003
+  },
+  {
+    "date": "2025-11-23",
+    "rides": 2214468,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2229061.5,
+    "calendar_only": 2236032.443,
+    "with_precip": 2249304.691
+  },
+  {
+    "date": "2025-11-24",
+    "rides": 4093423,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4051945.0,
+    "calendar_only": 4064616.645,
+    "with_precip": 4088742.682
+  },
+  {
+    "date": "2025-11-25",
+    "rides": 4220008,
+    "mm": 18.8,
+    "group": "wet",
+    "baseline": 4326198.5,
+    "calendar_only": 4339727.818,
+    "with_precip": 4073299.733
+  },
+  {
+    "date": "2025-11-26",
+    "rides": 3810090,
+    "mm": 3.0,
+    "group": "other",
+    "baseline": 4483643.5,
+    "calendar_only": 4497665.195,
+    "with_precip": 4524361.646
+  },
+  {
+    "date": "2025-11-27",
+    "rides": 1828134,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4469717.5,
+    "calendar_only": 4483695.645,
+    "with_precip": 4510309.177
+  },
+  {
+    "date": "2025-11-28",
+    "rides": 2812012,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4140091.0,
+    "calendar_only": 4153038.304,
+    "with_precip": 4177689.179
+  },
+  {
+    "date": "2025-11-29",
+    "rides": 2451340,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2924356.5,
+    "calendar_only": 2933501.838,
+    "with_precip": 2950914.003
+  },
+  {
+    "date": "2025-11-30",
+    "rides": 1870396,
+    "mm": 2.8,
+    "group": "other",
+    "baseline": 2229541.0,
+    "calendar_only": 2236513.442,
+    "with_precip": 2249788.546
+  },
+  {
+    "date": "2025-12-01",
+    "rides": 4006207,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4057740.5,
+    "calendar_only": 4070430.269,
+    "with_precip": 4094590.814
+  },
+  {
+    "date": "2025-12-02",
+    "rides": 4133004,
+    "mm": 19.8,
+    "group": "wet",
+    "baseline": 4216195.5,
+    "calendar_only": 4229380.806,
+    "with_precip": 3969727.234
+  },
+  {
+    "date": "2025-12-03",
+    "rides": 4602770,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4483643.5,
+    "calendar_only": 4497665.195,
+    "with_precip": 4524361.646
+  },
+  {
+    "date": "2025-12-04",
+    "rides": 4625030,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4469717.5,
+    "calendar_only": 4483695.645,
+    "with_precip": 4510309.177
+  },
+  {
+    "date": "2025-12-05",
+    "rides": 4245175,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4140091.0,
+    "calendar_only": 4153038.304,
+    "with_precip": 4177689.179
+  },
+  {
+    "date": "2025-12-06",
+    "rides": 3167060,
+    "mm": 0.5,
+    "group": "other",
+    "baseline": 2924356.5,
+    "calendar_only": 2933501.838,
+    "with_precip": 2950914.003
+  },
+  {
+    "date": "2025-12-07",
+    "rides": 2417625,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2229541.0,
+    "calendar_only": 2236513.442,
+    "with_precip": 2249788.546
+  },
+  {
+    "date": "2025-12-08",
+    "rides": 4146910,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4057740.5,
+    "calendar_only": 4070430.269,
+    "with_precip": 4094590.814
+  },
+  {
+    "date": "2025-12-09",
+    "rides": 4498157,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4205021.0,
+    "calendar_only": 4218171.36,
+    "with_precip": 4243208.84
+  },
+  {
+    "date": "2025-12-10",
+    "rides": 4570883,
+    "mm": 1.8,
+    "group": "other",
+    "baseline": 4487930.5,
+    "calendar_only": 4501965.602,
+    "with_precip": 4528687.579
+  },
+  {
+    "date": "2025-12-11",
+    "rides": 4654787,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4492389.5,
+    "calendar_only": 4506438.547,
+    "with_precip": 4533187.073
+  },
+  {
+    "date": "2025-12-12",
+    "rides": 4342252,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4173312.0,
+    "calendar_only": 4186363.196,
+    "with_precip": 4211211.875
+  },
+  {
+    "date": "2025-12-13",
+    "rides": 3223814,
+    "mm": 0.8,
+    "group": "other",
+    "baseline": 2940739.0,
+    "calendar_only": 2949935.571,
+    "with_precip": 2967445.28
+  },
+  {
+    "date": "2025-12-14",
+    "rides": 2275321,
+    "mm": 13.0,
+    "group": "wet",
+    "baseline": 2254593.0,
+    "calendar_only": 2261643.787,
+    "with_precip": 2122795.12
+  },
+  {
+    "date": "2025-12-15",
+    "rides": 4071120,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4083321.0,
+    "calendar_only": 4096090.767,
+    "with_precip": 4120403.623
+  },
+  {
+    "date": "2025-12-16",
+    "rides": 4478870,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4340534.5,
+    "calendar_only": 4354108.651,
+    "with_precip": 4379953.004
+  },
+  {
+    "date": "2025-12-17",
+    "rides": 4493497,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4506876.5,
+    "calendar_only": 4520970.852,
+    "with_precip": 4547805.636
+  },
+  {
+    "date": "2025-12-18",
+    "rides": 4499832,
+    "mm": 0.5,
+    "group": "other",
+    "baseline": 4511226.0,
+    "calendar_only": 4525333.954,
+    "with_precip": 4552194.636
+  },
+  {
+    "date": "2025-12-19",
+    "rides": 3888599,
+    "mm": 29.5,
+    "group": "wet",
+    "baseline": 4223906.0,
+    "calendar_only": 4237115.419,
+    "with_precip": 3976986.998
+  },
+  {
+    "date": "2025-12-20",
+    "rides": 2981831,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2974008.0,
+    "calendar_only": 2983308.613,
+    "with_precip": 3001016.412
+  },
+  {
+    "date": "2025-12-21",
+    "rides": 2390530,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2259967.5,
+    "calendar_only": 2267035.095,
+    "with_precip": 2280491.363
+  },
+  {
+    "date": "2025-12-22",
+    "rides": 3869528,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4083321.0,
+    "calendar_only": 4096090.767,
+    "with_precip": 4120403.623
+  },
+  {
+    "date": "2025-12-23",
+    "rides": 3602331,
+    "mm": 5.6,
+    "group": "other",
+    "baseline": 4349024.5,
+    "calendar_only": 4362625.202,
+    "with_precip": 4388520.106
+  },
+  {
+    "date": "2025-12-24",
+    "rides": 2853461,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4491818.0,
+    "calendar_only": 4505865.26,
+    "with_precip": 4532610.383
+  },
+  {
+    "date": "2025-12-25",
+    "rides": 1511985,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4503883.0,
+    "calendar_only": 4517967.99,
+    "with_precip": 4544784.951
+  },
+  {
+    "date": "2025-12-26",
+    "rides": 2695535,
+    "mm": 6.9,
+    "group": "other",
+    "baseline": 4173312.0,
+    "calendar_only": 4186363.196,
+    "with_precip": 4211211.875
+  },
+  {
+    "date": "2025-12-27",
+    "rides": 2219293,
+    "mm": 5.6,
+    "group": "other",
+    "baseline": 2990067.0,
+    "calendar_only": 2999417.835,
+    "with_precip": 3017221.252
+  },
+  {
+    "date": "2025-12-28",
+    "rides": 2180348,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 2259967.5,
+    "calendar_only": 2267035.095,
+    "with_precip": 2280491.363
+  },
+  {
+    "date": "2025-12-29",
+    "rides": 3297161,
+    "mm": 2.0,
+    "group": "other",
+    "baseline": 4072169.5,
+    "calendar_only": 4084904.393,
+    "with_precip": 4109150.851
+  },
+  {
+    "date": "2025-12-30",
+    "rides": 3554107,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4176506.0,
+    "calendar_only": 4189567.185,
+    "with_precip": 4214434.881
+  },
+  {
+    "date": "2025-12-31",
+    "rides": 3084643,
+    "mm": 0.0,
+    "group": "other",
+    "baseline": 4487930.5,
+    "calendar_only": 4501965.602,
+    "with_precip": 4528687.579
+  }
+]

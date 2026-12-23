@@ -15,6 +15,7 @@ from api.routes.agent import router as agent_router
 from api.routes.auth import router as auth_router
 from api.routes.dashboard import router as dashboard_router
 from api.routes.data import router as data_router
+from api.routes.dev_board import router as dev_board_router
 from api.routes.pipeline import router as pipeline_router
 from api.routes.portfolio import router as portfolio_router
 from api.routes.research import router as research_router
@@ -213,8 +214,10 @@ async def _scheduled_loop():
                                     if not plan.sells and not plan.buys:
                                         print("[scheduler] Rebalance: portfolio already aligned")
                                     else:
-                                        from api.routes.portfolio import rebalance_execute
-                                        resp = await rebalance_execute(db)
+                                        from api.routes.portfolio import _execute_rebalance
+                                        resp = await _execute_rebalance(db, expected_inputs=result["inputs"])
+                                        if resp.get("skipped_reason") or resp.get("error"):
+                                            raise RuntimeError(resp.get("error") or resp["skipped_reason"])
                                         sells = sum(1 for o in resp.get("orders", []) if o["side"] == "sell")
                                         buys = sum(1 for o in resp.get("orders", []) if o["side"] == "buy")
                                         print(f"[scheduler] Rebalanced: {sells} sells, {buys} buys")
@@ -342,6 +345,7 @@ app.include_router(agent_router)
 app.include_router(dashboard_router)
 app.include_router(pipeline_router)
 app.include_router(data_router)
+app.include_router(dev_board_router)
 app.include_router(portfolio_router)
 from api.routes.recovered_daily import create_router as create_recovery_router
 from api.research.recovery_files import load_recovery
