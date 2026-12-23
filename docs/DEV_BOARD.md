@@ -1,6 +1,6 @@
 # Dev Board
 
-Open **Dev Board** after **System** in Sigil, or use the phone's More menu. The protected route is /dev-board. It reads /api/dev-board every five seconds after the previous request finishes. A failed read marks the last view disconnected and disables changes. An authorization failure clears the displayed board.
+Open **Dev Board** after **System** in Sigil, or use the phone's More menu. The protected route is /dev-board. It reads /api/dev-board every five seconds after the previous request finishes. A failed read marks the last view disconnected and disables changes. If a read or save returns 401 or 403, the page clears the board and draft and pauses polling. Choose **Reload board** to check access again. Reloading never resubmits a save.
 
 Enter a unique session label and choose **New card**. Queue work to leave it available or claim it to reserve the listed files. Enter one project path per line. Use **Take** for a queued card or **Update** to record progress, a blocker, an approach change, a handoff or completion. Updates include the revision you opened. If another agent posts first, cancel the draft, read the new history and reopen the card. After an interrupted save, check history before retrying.
 

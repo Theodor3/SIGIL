@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface DataSource {
   name: string;
@@ -12,6 +12,18 @@ interface DataSource {
   last_fetch_count: number;
   last_error: string | null;
   config: Record<string, unknown>;
+}
+
+function isDataSource(value: unknown): value is DataSource {
+  if (!value || typeof value !== "object") return false;
+  const row = value as Partial<DataSource>;
+  return typeof row.name === "string" && typeof row.provider === "string"
+    && typeof row.status === "string" && typeof row.category === "string"
+    && typeof row.description === "string" && typeof row.requires_key === "boolean"
+    && typeof row.key_env_var === "string" && Number.isFinite(row.last_fetch_count)
+    && (row.last_error === null || typeof row.last_error === "string")
+    && (row.last_fetch === null || typeof row.last_fetch === "string")
+    && !!row.config && typeof row.config === "object" && !Array.isArray(row.config);
 }
 
 const CATEGORY_ORDER = [
@@ -192,6 +204,8 @@ function AddSourceModal({
 export default function Data() {
   const [sources, setSources] = useState<DataSource[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const request = useRef<AbortController | null>(null);
   const [showAdd, setShowAdd] = useState(false);
   const [testing, setTesting] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<{
@@ -200,19 +214,30 @@ export default function Data() {
   } | null>(null);
 
   const fetchSources = useCallback(async () => {
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
     try {
-      const res = await fetch("/api/data/sources");
-      const json = await res.json();
+      const res = await fetch("/api/data/sources", { signal: controller.signal });
+      if (!res.ok) throw new Error("Source list unavailable");
+      const json: unknown = await res.json();
+      if (!Array.isArray(json) || !json.every(isDataSource)) throw new Error("Invalid source list");
+      if (controller.signal.aborted) return;
       setSources(json);
+      setLoadError(false);
     } catch {
-      /* ignore */
+      if (controller.signal.aborted) return;
+      setSources([]);
+      setTestResult(null);
+      setLoadError(true);
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchSources();
+    void fetchSources();
+    return () => request.current?.abort();
   }, [fetchSources]);
 
   async function testSource(name: string) {
@@ -249,6 +274,18 @@ export default function Data() {
   }
 
   if (loading) return <div className="text-sigil-muted">Loading sources...</div>;
+  if (loadError) return (
+    <div className="space-y-4">
+      <h1 className="text-xl font-bold">Data Sources</h1>
+      <p role="alert" className="text-sigil-muted">Couldn’t load data sources. Provider status is unavailable.</p>
+      <button
+        className="rounded-lg bg-sigil-accent px-4 py-2 text-sm font-semibold text-sigil-bg"
+        onClick={() => { setLoading(true); void fetchSources(); }}
+      >
+        Retry
+      </button>
+    </div>
+  );
 
   const grouped = CATEGORY_ORDER.reduce(
     (acc, cat) => {
@@ -315,7 +352,7 @@ export default function Data() {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-3 mb-1">
+                    <div className="flex flex-wrap items-center gap-3 mb-1">
                       <span className="font-semibold text-sigil-text">
                         {source.provider}
                       </span>

@@ -22,6 +22,7 @@ export default function DevBoard() {
   const [board, setBoard] = useState<Board>();
   const [file, setFile] = useState("");
   const [online, setOnline] = useState(false);
+  const [denied, setDenied] = useState<401 | 403>();
   const [status, setStatus] = useState("Connecting…");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -32,8 +33,20 @@ export default function DevBoard() {
   const [edit, setEdit] = useState<Card | "new">();
   const [category, setCategory] = useState<Category>("work");
 
+  // A successful poll cannot establish write access after a rejected save.
+  // Clear the protected view immediately and let a reload recheck the session.
+  function restrict(code: 401 | 403) {
+    setDenied(code);
+    setOnline(false);
+    setBoard(undefined);
+    setEdit(undefined);
+    setError("");
+    setOwner("");
+    setQuery("");
+  }
+
   useEffect(() => {
-    if (file || busy) return;
+    if (file || busy || denied) return;
     let active = true;
     let timer = 0;
     let controller: AbortController;
@@ -45,10 +58,7 @@ export default function DevBoard() {
           signal: controller.signal, mode: "same-origin", redirect: "error" });
         if (!active) return;
         if (res.status === 401 || res.status === 403) {
-          setBoard(undefined);
-          setEdit(undefined);
-          setOnline(false);
-          setStatus("Restricted · Sign in or use direct loopback");
+          restrict(res.status);
           return;
         }
         if (!res.ok) throw Error();
@@ -70,7 +80,7 @@ export default function DevBoard() {
     }
     void poll();
     return () => { active = false; controller?.abort(); window.clearTimeout(timer); };
-  }, [file, busy]);
+  }, [file, busy, denied]);
 
   function switchSource(name: string, next?: Board) {
     setEdit(undefined);
@@ -102,7 +112,7 @@ export default function DevBoard() {
   const cards = board?.tasks ?? [];
   const filtered = cards.filter(c => (kind === "all" || c.kind === kind) && matches(c, query));
   const visible = filtered.filter(c => filter === "all" || c.status === filter);
-  const writable = !file && online && !busy;
+  const writable = !file && !denied && online && !busy;
   const existing = edit && edit !== "new" ? edit : undefined;
   const stale = existing && cards.find(c => c.id === existing.id)?.revision !== existing.revision;
   const actions = existing ? actionsFor(existing, owner) : [];
@@ -126,6 +136,10 @@ export default function DevBoard() {
         mode: "same-origin", redirect: "error", signal: AbortSignal.timeout(12000),
         body: JSON.stringify({ ...target, cmd, owner: owner.trim(), note: field("note") }),
       });
+      if (res.status === 401 || res.status === 403) {
+        restrict(res.status);
+        return;
+      }
       if (!res.ok) {
         const body = await res.json().catch(() => null);
         setError(typeof body?.detail === "string" ? body.detail : "Check the card fields and your session.");
@@ -148,7 +162,7 @@ export default function DevBoard() {
     <header className="db-row">
       <div><h1>Dev Board</h1><p>Agent assignments, file claims and handoffs</p></div>
       <div className="db-source">
-        <span className={online ? "db-live" : ""}>{status}</span>
+        <span className={online ? "db-live" : ""}>{!file && denied ? "Restricted" : status}</span>
         {file ? <button onClick={() => switchSource("")}>Return to board</button> :
           <label className="db-import">Open snapshot
             <input type="file" accept=".json,application/json" disabled={busy || !!edit}
@@ -157,6 +171,12 @@ export default function DevBoard() {
       </div>
     </header>
 
+    {!file && denied && <div className="db-row">
+      <p role="alert">{denied === 401
+        ? "Sign-in required. Reload the board to check your session."
+        : "Access denied. Open the board from the Sigil dashboard and check your permissions."}</p>
+      <button type="button" onClick={() => window.location.reload()}>Reload board</button>
+    </div>}
     <div className="db-tools">
       <input aria-label="Search tasks" type="search" placeholder="Find a task, owner or path"
         value={query} onChange={e => setQuery(e.target.value)} />
@@ -165,7 +185,7 @@ export default function DevBoard() {
         {Object.entries(categories).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
       </select>
       {!file && <>
-        <input aria-label="Your session label" placeholder="Your session label" disabled={busy}
+        <input aria-label="Your session label" placeholder="Your session label" disabled={busy || !!denied}
           maxLength={80} autoComplete="off" value={owner} onChange={e => setOwner(e.target.value)} />
         <button className="db-primary" disabled={!writable || !!edit}
           onClick={() => { setCategory("work"); setEdit("new"); setError(""); }}>+ New card</button>
