@@ -72,6 +72,9 @@
 .gm-bars i { position:absolute; inset:10% auto 10% 0; background:#544d89; border-radius:3px; z-index:-1 }
 .gm-bars button[aria-pressed=true] i { background:#215c5d }
 .gm #gas-earnings { scroll-margin-top:75px }
+.gm-replay { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0 0; font-size:13px; color:var(--muted) }
+.gm-replay a { color:#0b2626; background:var(--mint); border-radius:8px; padding:10px 14px; font-weight:650; text-decoration:none }
+.gm-replay a:hover { background:#c5f8e7 }
 .gm #gas-earnings .gm-controls { margin:18px 0 }
 .gm summary { cursor:pointer; color:var(--mint); font-size:14px; font-weight:600 }
 .gm details { margin:16px 0 }

@@ -74,7 +74,7 @@ function Reports({week,choose}:{week:string;choose:(date:string)=>void}) {
   </section>;
 }
 
-function Method({snap:{w,s}}:{snap:Week}) {
+function Method({snap:{w,s},credits}:{snap:Week;credits:string}) {
   const link=(url:string,name:string)=><a href={url} target="_blank" rel="noreferrer">{name}</a>;
   return <details className="gm-card">
     <summary>Data sources, dates and limitations</summary>
@@ -105,18 +105,20 @@ function Method({snap:{w,s}}:{snap:Week}) {
       Sources differ across weeks. January 17 uses the midpoint of a published range. Dates come from publications.
       Historical records can change and we cannot verify when a trader first saw them.</p>
     <p>Company releases and filings appear above. Footprints show production locations. The map does not track individual shipments.
-      {" "}{link("/research/corn-planting/licenses.txt","Map credits")}</p>
+      {" "}<a href={credits} download="map-credits.txt">Map credits</a></p>
   </details>;
 }
 
-export default function GasMap() {
+export default function GasMap({credits="/research/corn-planting/licenses.txt"}:{credits?:string}) {
   const [params,setParams]=useSearchParams();
   const active=states.find(st=>st.code===params.get("state"))??states.find(st=>st.code==="PA")!;
   const week=weekEnds.find(date=>date===params.get("week"))??weekEnds[1];
   const key=params.get("layer")??"";
   const layer:Layer=Object.prototype.hasOwnProperty.call(layers,key)?key as Layer:"heating";
+  const ticker=params.get("ticker")??"";
   function update(values:Record<string,string>) {
-    setParams({week,state:active.code,layer,...values},{replace:true,preventScrollReset:true});
+    const keep=ticker && (!values.state || values.state===active.code);
+    setParams({week,state:active.code,layer,...(keep?{ticker}:{}),...values},{replace:true,preventScrollReset:true});
   }
   const snap=readWeek(week);
   if (!snap) return <article className="gm"><Link to="/experiments">All studies</Link>
@@ -129,7 +131,7 @@ export default function GasMap() {
   const end=dates.indexOf(week)+1;
   const pick=(state:string)=>update({state});
   return <article className="gm">
-    <div className="gm-eyebrow"><Link to="/experiments">← All studies</Link> · January 2025 replay</div>
+    <div className="gm-eyebrow"><Link to="/experiments">← All studies</Link> · January 2025 · Retrospective</div>
     <div className="gm-top">
       <h1>Natural gas map</h1>
       <div className="gm-controls" role="group" aria-label="Weather and storage week">
@@ -164,9 +166,15 @@ export default function GasMap() {
           <li className={layer==="storage"?"gm-lit":""}><small>{day(s.release)} · {region} storage</small>
             <b>{draw} Bcf drawn</b><span>Entire region · week ending {day(week)}</span></li>
           <li className={layer==="producers"?"gm-lit":""}><small>Q1 2025 · Producer earnings</small>
-            <a href="#gas-earnings">{tickers.length?tickers.join(" + "):"Compare four producers"} ↓</a>
+            <a href="#gas-earnings" onClick={e=>{
+              e.preventDefault();
+              document.getElementById("gas-earnings")?.focus();
+            }}>{tickers.length?tickers.join(" + "):"Compare four producers"} ↓</a>
             <span>{tickers.length?"Operations in "+state:"No local match in this sample"}</span></li>
         </ol>
+        {tickers.length>0 && <div className="gm-replay">{tickers.map(t=>
+          <Link key={t} to={`/experiments/catalyst?state=${code}&ticker=${t}&week=${week}`}>Compare {t} scenarios →</Link>
+        )}</div>}
       </section>
     </div>
     <div className="gm-pair">
@@ -183,11 +191,11 @@ export default function GasMap() {
       <Storage snap={snap} code={code} pick={state=>update({state,layer:"storage"})}/>
     </div>
     <Reports week={week} choose={date=>update({week:date})}/>
-    <section id="gas-earnings" className="gm-card">
+    <section id="gas-earnings" className="gm-card" tabIndex={-1}>
       <div className="gm-eyebrow">{state} · Quarterly results</div>
-      <ProducerStage state={code} region={region}/>
+      <ProducerStage state={code} region={region} ticker={ticker} week={week} onSelect={ticker=>update({ticker})}/>
     </section>
-    <Method snap={snap}/>
+    <Method snap={snap} credits={credits}/>
     <p className="gm-note">Historical research only. This replay does not change rankings or trigger trades.</p>
   </article>;
 }

@@ -1,19 +1,14 @@
-import { useState } from "react";
+import { Link } from "react-router-dom";
 import { producers, producerMatches, quarterBcf, settlementCents, type Producer } from "./producers";
 
-type Props = { state:string; region:string };
+type Props = { state:string; region:string; ticker:string; week:string; onSelect:(ticker:string)=>void };
 const income = (amount:number) => (amount<0?"−":"")+"$"+Math.abs(amount).toFixed(1)+"M";
 const price = (n:number|null) => n===null?"Unavailable":"$"+n.toFixed(2);
 const gas = (p:Producer) => ("mmcfDaily" in p.gas?"≈":"")+quarterBcf(p).toFixed(2)+" Bcf";
 
-export default function ProducerStage({state,region}:Props) {
-  // A new map location must clear any company override from another state.
-  return <StateEarnings key={state} state={state} region={region} />;
-}
-
-function StateEarnings({state,region}:Props) {
+export default function ProducerStage({state,region,ticker,week,onSelect}:Props) {
   const local=producerMatches(state);
-  const [selected,select]=useState<Producer|null>(()=>local[0]??null);
+  const selected=producers.find(p=>p.ticker===ticker)??local[0]??null;
   const change=selected ? settlementCents(selected) : null;
   return <div>
     <h3>What did producers earn in Q1 2025?</h3>
@@ -22,10 +17,14 @@ function StateEarnings({state,region}:Props) {
       {region && <> The {region} storage region cannot tell us where a producer sold its gas.</>}</p>
     <div className="gm-controls" role="group" aria-label="Producer earnings">
       {producers.map(p=><button type="button" key={p.ticker}
-        aria-pressed={selected===p} onClick={()=>select(p)}>{p.ticker}</button>)}
+        aria-pressed={selected===p} onClick={()=>onSelect(p.ticker)}>{p.ticker}</button>)}
     </div>
     {selected && <>
       <h3>{selected.name} · {selected.basin}</h3>
+      {local.includes(selected) && <div className="gm-replay">
+        <Link to={`/experiments/catalyst?state=${state}&ticker=${selected.ticker}&week=${week}`}>Compare scenarios →</Link>
+        <span>Replay the evidence and try a fictional covered call.</span>
+      </div>}
       <p className="gm-note">{!local.includes(selected) && "Outside the selected state · "}
         {selected.states.join(" / ")} · Results released <time dateTime={selected.released}>{selected.released}</time></p>
       <dl className="gm-stats" aria-live="polite" aria-atomic="true">

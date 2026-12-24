@@ -82,6 +82,7 @@ export function StockIdeasView({ data, loading = false, error = null, refetch, r
           : <span role="status">Loading all ranks. Showing top ideas for now.</span>)}
       </>}
       <Link to="/experiments/rankings">Test saved ranks</Link>
+      <Link to="/experiments/catalyst">Catalyst replay</Link>
       <Link to="/experiments?kind=Idea">Vote on ideas</Link>
       <Link to="/experiments?votes=mine">My votes</Link>
     </div>}

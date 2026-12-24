@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { saveDesk } from '../../lib/deskExport';
 import { optionsTable } from '../../lib/deskTables';
 import { greekNames, names, parseReport, type Report } from './report';
@@ -99,6 +100,8 @@ export default function OptionScenarios() {
     <div className="os-kicker">OPTION SCENARIOS &middot; HYPOTHETICAL USD</div>
     <h2>What changes an option’s value?</h2>
     <p>See how a rising stock can still leave a call buyer with a loss. These hypothetical prices carry no probabilities.</p>
+    <div className="os-actions"><Link to="/experiments/catalyst">Compare cash, shares and a covered call</Link>
+      <span>Separate $10,000 example with a one-day exit</span></div>
     <details className="os-tools"><summary>Change example or load your own report</summary>
     <p>{bundled?'The QuantLib example was priced offline. The browser formula uses the same hypothetical inputs.':
         'Explore the browser example or import a locally priced QuantLib report.'}</p>

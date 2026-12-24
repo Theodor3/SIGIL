@@ -11,6 +11,9 @@ import Experiments from '../src/pages/Experiments';
 import CottonForecast from '../src/components/CottonForecast';
 import StrategyDesk from '../src/pages/StrategyDesk';
 import Replay from '../src/pages/Replay';
+import GasMap from '../src/components/GasMap';
+import credits from '../public/research/corn-planting/licenses.txt';
+import Catalyst from '../src/components/Catalyst';
 import DiversifiedStrategy from '../src/pages/DiversifiedStrategy';
 import FreightEvidence from '../src/pages/FreightEvidence';
 import GuidanceAudit from '../src/pages/GuidanceAudit';
@@ -53,6 +56,8 @@ function PrivateWorkspace() {
         <Route path="/etfs" element={<div className="stock-home"><EtfHistory/></div>}/>
         <Route path="/experiments/:experimentId?" element={<Experiments publication={archive['/research/experiments.json']}/>}/>
         <Route path="/experiments/replay/:track" element={<Replay/>}/>
+        <Route path="/experiments/natural-gas" element={<GasMap credits={credits}/>}/>
+        <Route path="/experiments/catalyst" element={<Catalyst/>}/>
         <Route path="/experiments/cotton-forecast" element={<div className="experiment-research">
           <Link className="research-back" to="/experiments">← All studies</Link>
           <h1>Cotton forecast revisions</h1>

@@ -62,6 +62,7 @@ const plugin={name:'sigil-private-copy',setup(bundle){
   });
 }};
 const result=await build({absWorkingDir:root,entryPoints:['offline/private.tsx'],outfile:'offline/bundle.js',write:false,plugins:[plugin],bundle:true,
+  loader:{'.txt':'dataurl'},
   jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},target:'es2022',minify:true,format:'iife',legalComments:'none'});
 const js=result.outputFiles.find(f=>f.path.endsWith('.js')).text;
 const componentCSS=result.outputFiles.find(f=>f.path.endsWith('.css')).text;

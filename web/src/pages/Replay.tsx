@@ -111,6 +111,41 @@ function Fed(){
   </>;
 }
 
+// Convert the receipt to UTC before formatting. A timestamp without a zone
+// cannot identify a point in time, even if the current archive uses +00:00.
+function receiptUtc(value:string, clockOnly=false){
+  if (!/(?:Z|[+-]\d\d:\d\d)$/i.test(value) || !Number.isFinite(Date.parse(value))) return "Unknown";
+  const utc=new Date(value).toISOString();
+  return clockOnly ? utc.slice(11,23) : utc.slice(0,19).replace("T"," ")+" UTC";
+}
+
+function Coverage({event,select}:{event:string;select:(event:string)=>void}){
+  const rows=tape.odds.meetings;
+  const max=Math.max(1,...rows.map(row=>row.total));
+  const total=rows.reduce((n,row)=>n+row.total,0);
+  const both=rows.reduce((n,row)=>n+row.twoSided,0);
+  return <figure className="rp-coverage">
+    <figcaption><strong>{both} of {total} thresholds showed both sides</strong>
+      <span>One page received {receiptUtc(tape.sources["kalshi.json"].received)}</span>
+    </figcaption>
+    <div className="rp-coverage-key"><span>Two-sided</span><span>One-sided or empty</span></div>
+    <div role="group" aria-label="Quote coverage by Fed event">
+      {rows.map(row=><button type="button" key={row.event} aria-pressed={row.event===event}
+        aria-label={row.event+", "+row.twoSided+" of "+row.total+" thresholds two-sided"}
+        onClick={()=>select(row.event)}>
+        <span>{row.event}</span>
+        <span className="rp-coverage-track" aria-hidden="true">
+          <i style={{width:100*row.twoSided/max+"%"}}/>
+          <i style={{width:100*(row.total-row.twoSided)/max+"%"}}/>
+        </span>
+        <strong>{row.twoSided} / {row.total}</strong>
+      </button>)}
+    </div>
+    <p>Pick a row to inspect that event. Bar lengths count thresholds on this page. Other pages may contain more.
+      A two-sided quote shows a Yes bid above 0¢, an ask below 100¢ and positive size on both sides.</p>
+  </figure>;
+}
+
 function Depth({depth}:{depth?:PrivateOdds["depth"]}){
   const [size,setSize]=useState("100");
   const [sample,setSample]=useState("First");
@@ -120,22 +155,23 @@ function Depth({depth}:{depth?:PrivateOdds["depth"]}){
   const outcome=summary.sizes.find(x=>x.requested===Number(size))!;
   const price=(n:number|null)=>n===null?"—":n.toFixed(3).replace(/\.?0+$/,"")+"¢";
   return <>
-    <h2>How many contracts were actually offered?</h2>
-    <p>Two near-term meetings, five thresholds each. Each hypothetical order buys up to ten displayed levels. These captures are separate from the meeting list above.</p>
+    <h2>Separate order book snapshots</h2>
+    <p>Each capture checked five thresholds for each of two near-term meetings, one book at a time.
+      The meeting selector above does not change these samples. Compare the requested size with up to ten displayed price levels.</p>
     <div className="rp-control">
       <div className="rp-control">Capture <Switch label="Book capture" options={["First","Second"]} value={sample} change={setSample}/></div>
       <div className="rp-control">Yes contracts <Switch label="Hypothetical size" options={["10","100"]} value={size} change={setSize}/></div>
     </div>
-    <Stats items={[["Orders tested",String(summary.total)],["Fully fillable",String(outcome.full)],["At best ask",String(outcome.atBest)]]}/>
-    {book && <Table heads={["Threshold contract","Bid","Best ask","At best ask","Fillable","Avg. paid","Impact","Received UTC"]}>{book.rows.map(q=>{
+    <Stats items={[["Books sampled",String(summary.total)],["Enough displayed",String(outcome.full)],["At best ask",String(outcome.atBest)]]}/>
+    {book && <Table heads={["Threshold contract","Bid","Best ask","At best ask","Size covered / requested","Modeled average","Impact","Received UTC"]}>{book.rows.map(q=>{
       const f=q.fills.find(x=>x.requested===Number(size))!;
-      return <tr key={q.ticker}><th scope="row">{q.ticker}</th><td>{price(q.bidCents)}</td><td>{price(q.askCents)}</td><td>{number(q.offers[0]?.size??0)}</td><td>{number(f.filled)} / {size}</td><td>{price(f.averageCents)}</td><td>{price(f.impactCents)}</td><td>{q.receivedUtc.slice(11,23)}</td></tr>;
+      return <tr key={q.ticker}><th scope="row">{q.ticker}</th><td>{price(q.bidCents)}</td><td>{price(q.askCents)}</td><td>{number(q.offers[0]?.size??0)}</td><td>{number(f.filled)} / {size}</td><td>{price(f.averageCents)}</td><td>{price(f.impactCents)}</td><td>{receiptUtc(q.receivedUtc,true)}</td></tr>;
     })}</Table>}
-    <p>Capture began {summary.startedUtc.slice(0,19).replace("T"," ")} UTC. The calculation excludes fees, latency and cancellations. Liquidity between observations is unknown. <a href="https://docs.kalshi.com/api-reference/market/get-market-orderbook" target="_blank" rel="noreferrer">Order book specification</a></p>
+    <p>Capture began {receiptUtc(summary.startedUtc)}. The calculation excludes fees, latency and cancellations. Liquidity between observations is unknown. <a href="https://docs.kalshi.com/api-reference/market/get-market-orderbook" target="_blank" rel="noreferrer">Order book specification</a></p>
   </>;
 }
 
-function Odds(){
+export function Odds(){
   const [local,setLocal]=useState<PrivateOdds>();
   const [loading,setLoading]=useState(false);
   const [error,fail]=useState(false);
@@ -153,9 +189,12 @@ function Odds(){
   const view=liquid?active:all;
   return <>
     <h1>Where are both sides quoting?</h1>
-    <p>Kalshi’s Fed contracts settle on whether the upper bound exceeds a threshold. Each row is a separate yes contract. The thresholds overlap, so adding prices gives a meaningless total.</p>
+    <p>Each Kalshi contract asks whether the Fed's target range will have an upper bound above a specific rate.
+      Several thresholds can settle Yes at the same meeting, so their prices cannot be added together.</p>
+    <Coverage event={event} select={set}/>
     <div className="rp-control"><label>Meeting <select value={event} onChange={e=>set(e.target.value)}>{meetings.map(k=><option key={k}>{k}</option>)}</select></label>{local && <label><input type="checkbox" checked={liquid} onChange={e=>toggle(e.target.checked)}/> Two-sided only</label>}</div>
     <Stats items={[["Thresholds on page",String(stats.total)],["Two-sided",String(stats.twoSided)],["24h contracts",number(stats.dayVolume)]]}/>
+    <p className="rp-note">This snapshot records displayed quotes. It gives no sequence of quote changes, executable trade record or event probability.</p>
     {!local && <p>Open both original December 22 files to inspect individual contracts and depth. Files stay in this tab.</p>}
     {local ? <button onClick={()=>setLocal(undefined)}>Clear local quotes</button> :
       <label>Load crossMarket.json and fedDepth.json <input type="file" accept=".json" multiple disabled={loading} onChange={e=>{
@@ -163,7 +202,6 @@ function Odds(){
       }}/></label>}
     {error && <p role="alert">Select both matching files from the original study. Only the summary is shown.</p>}
     {local && <>
-    <p className="rp-note">Saved {tape.sources["kalshi.json"].received.slice(0,16).replace("T"," ")} UTC · {local.quotes.length} contracts on one API page. Coverage may be partial. No live feed, independent fair odds or fill guarantee.</p>
     {view.length?<Table heads={["Above","Yes bid → ask","Spread","Bid size","Ask size","24h vol.","Open interest"]}>{view.map(q=><tr key={q.ticker}><th scope="row">{q.strike.toFixed(2)}%</th><td>{q.twoSided?<>{q.bid}¢ → {q.ask}¢<span className="rp-spread"><i style={{left:q.bid+"%",width:(q.ask-q.bid)+"%"}}/></span></>:"One-sided / empty"}</td><td>{q.twoSided?number(q.ask-q.bid)+"¢":"—"}</td><td>{number(q.bidSize)}</td><td>{number(q.askSize)}</td><td>{number(q.dayVolume)}</td><td>{number(q.oi)}</td></tr>)}</Table>:<p>No two-sided quotes for this expiry on the captured page.</p>}
     <details><summary>Resolution rules by contract</summary>{all.map(q=><p key={q.ticker}><b>{q.ticker}</b> · {q.rules}</p>)}</details>
     <p>Top-of-book sizes can disappear. Historical volume measures activity, not the amount available to buy now. A paper order would need a fresh timestamped book, fees and a limit price.</p>

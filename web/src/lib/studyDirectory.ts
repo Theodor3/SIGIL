@@ -25,6 +25,7 @@ export const ideas = [
   tool("Idea","Did the business improve or did accounting change?", "Compare cash growth before and after adjusting equipment spending. Start with the ServiceNow study.", "NOW-CASH?question=cash","earnings cash flow sensitivity","Proposed"),
 ];
 export const destinations: Item[] = [
+  tool("Replay","Catalyst replay","Follow a gas producer to earnings. Compare cash, shares and a covered call on a fictional stock.","catalyst","options cost stock volatility NOAA EIA natural gas storage EQT CRK SM CRC earnings timeline event contracts","4 producers · Synthetic prices"),
   tool("Replay","Fed decisions","Track the dollar and SPY across 32 rate decisions.","replay/fed","federal reserve fomc monetary policy interest rates cut hike FX","32 meetings"),
   tool("Map","NYC subway map","Explore station traffic and compare wet days with the calendar baseline.","replay/transit","new york city transit ridership MTA stations NOAA rainfall weather","19 stations · Apr 2026"),
   tool("Map","Natural gas map","Compare cold forecasts, heating demand, gas deliveries, storage surprises and producer earnings.","natural-gas","NOAA EIA temperature weather HDD heating degree days withdrawal gas inventory EQT CRK SM CRC energy cold winter producers","Jan 2025 · 48 states"),

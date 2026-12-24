@@ -13,4 +13,18 @@
 @media(max-width:600px){.rp{padding-top:6px}.rp-plot{padding:14px 10px 8px}.rp nav{gap:1px 14px;margin:14px 0 21px}.rp nav a{font-size:12px}.rp .rp-control h1{font-size:28px}.rp-stats dt{font-size:11px;min-height:32px}.rp-legend b{width:100%}.rp-legend{font-size:12px}.rp svg text{font-size:23px}.rp svg{overflow:visible;width:95%;margin-left:4%}.rp select,.rp button{padding:9px}.rp td,.rp th{padding:10px}.rp p{font-size:13px}}
 .rp-stats:has(>div:nth-child(4)){grid-template-columns:repeat(4,1fr)}
 .rp input[type=file]{display:block;max-width:100%;margin-top:6px}
+.rp-coverage{--other:#678698;margin:18px 0;padding:16px;border:1px solid var(--rule);border-radius:12px;background:#101b19}
+.rp-coverage figcaption,.rp-coverage-key{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 18px}
+.rp-coverage figcaption strong{font-size:16px;color:#eef4e8}
+.rp-coverage-key{justify-content:flex-start;margin:10px 0 8px;font-size:12px;color:#b3c5b9}
+.rp-coverage-key span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+.rp .rp-coverage button{width:100%;display:grid;grid-template-columns:8em minmax(0,1fr) 4.5em;align-items:center;gap:10px;background:transparent;border-color:transparent;color:#c9d8d0;font-size:13px;min-height:34px;text-align:left;padding:5px 8px}
+.rp .rp-coverage button:hover{background:#1b2b26;border-color:var(--rule)}
+.rp .rp-coverage button[aria-pressed=true]{background:#263928;border-color:#7a9d62;color:var(--mint)}
+.rp-coverage button strong{text-align:right}
+.rp-coverage-track{display:flex;height:10px}
+.rp-coverage-track i:first-child,.rp-coverage-key span:first-child:before{background:var(--mint)}
+.rp-coverage-track i:last-child,.rp-coverage-key span:last-child:before{background:var(--other)}
+.rp .rp-coverage p{font-size:12px;margin:10px 0 0;max-width:none}
+@media(max-width:600px){.rp-coverage{padding:10px}.rp .rp-coverage button{font-size:12px;min-height:40px;padding:5px 3px;gap:5px;grid-template-columns:7.6em minmax(0,1fr) 4em}}
 @media(max-width:680px){.rp-stats:has(>div:nth-child(4)){grid-template-columns:repeat(2,1fr);row-gap:18px}.rp-stats:has(>div:nth-child(4)) dt{min-height:0}}

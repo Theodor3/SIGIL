@@ -16,6 +16,7 @@ const System = lazy(() => import("./pages/System"));
 const DevBoard = lazy(() => import("./pages/DevBoard"));
 const Experiments = lazy(() => import("./pages/Experiments"));
 const GasMap = lazy(() => import("./components/GasMap"));
+const Catalyst = lazy(() => import("./components/Catalyst"));
 const CornChain = lazy(() => import("./components/CropChain"));
 const WeatherMap = lazy(() => import("./components/ResearchMaps/WeatherMap"));
 const ResearchSignals = lazy(() => import("./components/ResearchSignals"));
@@ -61,6 +62,7 @@ export default function App() {
           <Route path="lab" element={<Lab />} />
           <Route path="experiments" element={<Experiments />} />
           <Route path="experiments/natural-gas" element={<GasMap />} />
+          <Route path="experiments/catalyst" element={<Catalyst />} />
           <Route path="experiments/corn-chain" element={<CornChain />} />
           <Route path="experiments/weather-map" element={<WeatherMap />} />
           <Route path="experiments/research-signals" element={<ResearchSignals />} />
