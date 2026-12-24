@@ -50,8 +50,9 @@ for(const width of [1380,390]) {
     await directory.getByRole("button",{name:"Remove vote for Fed decisions",exact:true}).click();
     await directory.getByText("No votes to show").waitFor();
     await clear();
-    await filter(/Maps 4/);
-    assert.equal(await rows.count(),4);
+    await filter(/Maps 5/);
+    assert.equal(await rows.count(),5);
+    assert.equal(await directory.getByRole("link",{name:"Natural gas map"}).getAttribute("href"),"/experiments/natural-gas");
     await directory.getByRole("link",{name:"NYC subway map"}).waitFor();
     await clear();
     await filter(/Ideas 3/);

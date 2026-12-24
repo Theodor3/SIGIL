@@ -16,7 +16,7 @@ test("the index includes every published ID and each unique destination once",()
   assert.deepEqual(items.filter(i=>i.record).map(i=>i.record.id),registry.map(i=>i.id));
   for(const [q,path] of [["Fed decisions","replay/fed"],["MTA subway","replay/transit"],
     ["first 5 minutes","opening"],["option scenarios","?desk=options"],["combined factor","?focus=factor-blend"],
-    ["weather map","weather-map"],["cotton map","cotton-forecast"]]){
+    ["gas storage","natural-gas"],["weather map","weather-map"],["cotton map","cotton-forecast"]]){
     assert.ok(find({q}).some(i=>i.url.endsWith(path)),q);
   }
 });
@@ -26,7 +26,7 @@ test("format, status, search, votes and stable ordering work together",()=>{
   assert.deepEqual(find({votes:"mine"},votes).map(i=>i.key),[items[4].key]);
   const transit=items.find(i=>i.url==="/experiments/replay/transit");
   assert.equal(find({q:"weather",sort:"votes"},new Set([transit.key]))[0].key,transit.key);
-  assert.equal(find({kind:"Map"}).length,4);
+  assert.equal(find({kind:"Map"}).length,5);
   assert.equal(find({kind:"Study"}).length,registry.length);
   assert.equal(find({q:"fed decisions"},votes)[0].url,"/experiments/replay/fed");
   assert.equal(find({status:"__proto__"}).length,0);

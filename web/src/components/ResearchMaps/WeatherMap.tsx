@@ -62,6 +62,7 @@ export default function WeatherMap() {
       <span className="rm-kicker">NOAA CPC · Archive · Issued July 24, 2023</span>
     </div>
     <h1>US weather outlook</h1>
+    <p><Link to="/experiments/natural-gas">Explore winter heating demand and natural gas storage →</Link></p>
     <p>Where did NOAA expect warmer, wetter or drier weather? Compare two overlapping windows from one forecast. Both describe expected conditions across a period. Neither shows observed weather.</p>
     <div className="rm-rail">
       <div className="rm-switch" role="group" aria-label="Weather layer">
