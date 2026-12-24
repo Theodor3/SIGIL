@@ -1,3 +1,4 @@
+import { sectorSpread } from "../lib/researchSignals";
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDashboard } from '../hooks/useDashboard';
@@ -57,6 +58,7 @@ export function StockIdeasView({ data, loading = false, error = null, refetch, r
   const scope = useSavedUniverse(data, preview);
   const market = useMarketScreen(savedIdeas(scope.run?.rows ?? data?.top_ideas ?? [], data?.score_status), preview, startOnMap);
   const {visible: ideas, selected: stock, select: setSelected} = market;
+  const relative = stock && scope.run ? sectorSpread(stock, market.rows, data?.pipeline.universe_size) : null;
   const assessments = stock ? programAssessments(stock) : [];
   const availableResearch = research.items.filter(item => researchFilter === 'all' || item.status === researchFilter);
 
@@ -80,10 +82,12 @@ export function StockIdeasView({ data, loading = false, error = null, refetch, r
           : <span role="status">Loading all ranks. Showing top ideas for now.</span>)}
       </>}
       <Link to="/experiments/rankings">Test saved ranks</Link>
+      <Link to="/experiments?kind=Idea">Vote on ideas</Link>
+      <Link to="/experiments?votes=mine">My votes</Link>
     </div>}
     <MarketControls market={market} run={data?.pipeline.run_id} universe={data?.pipeline.universe_size} full={!!scope.run}/>
     {market.tab === 'Equity returns' ? <EquityTape/> : market.tab === 'ETF history' ? <EtfHistory/> : <div className={market.tab === 'Sector map'?'home-ranking map-open':'home-ranking'}>
-      {market.tab === 'Sector map' ? (ideas.length ? <SectorMap market={market}/> : <p role="status">No ideas match these filters.</p>) :
+      {market.tab === 'Sector map' ? (ideas.length ? <SectorMap market={market}/> : loading ? null : <p role="status">{market.rows.length ? "No ideas match these filters." : "No saved ranks available for the map."}</p>) :
       <section className="home-panel" aria-labelledby="ranking-heading"><div className="home-section-title"><h2 id="ranking-heading">Saved stock ranking</h2><span>{ideas.length} shown</span></div><p className="home-caption">Score × 100, not a return or probability. Rank is separate from portfolio inclusion.</p>
         {!loading && !market.rows.length && <div className="home-empty"><h3>{scoreStatusLabel(data?.score_status)}</h3><p>No ranking is invented or rebuilt from today's weights. A completed run with a valid saved snapshot is needed.</p></div>}
         {market.rows.length>0 && !ideas.length && <p role="status">No ideas match these filters.</p>}
@@ -93,6 +97,12 @@ export function StockIdeasView({ data, loading = false, error = null, refetch, r
         <button className="market-star" aria-pressed={market.stars.includes(stock.ticker)} onClick={()=>market.toggle(stock.ticker)}>{market.stars.includes(stock.ticker)?'Unstar':'Star'} {stock.ticker}</button>
         <h3>Why this ranks here</h3><p>{preview?'Synthetic ranking':'Saved pipeline'} · Rank {stock.rank} · {stock.sector||'Sector missing'} · {reading(stock,'')===null?'No score evidence':'Score '+formatSavedScore(stock.final_score)}. Exact contribution parts were not retained. Individual programs cannot explain a precise share of the total.</p>
         <p className="home-caption">Saved eligibility {stock.eligible === undefined ? 'unknown' : stock.eligible ? 'met' : 'not met'}. Market cap {savedCap(stock)?.toLocaleString('en-US')??'unavailable'}. Currency and effective date unverified. Stars last for this page only.</p>
+        {!preview&&<div className="sector-reading">
+          <strong>Sector comparison</strong>
+          {relative ? <p>{stock.ticker} scores <b>{Math.abs(relative.gap)<0.005 ? "at" : Math.abs(relative.gap).toFixed(2)+" points "+(relative.gap>0?"above":"below")}</b> the median of {relative.n} other {stock.sector} stocks ({relative.median.toFixed(2)}). This uses the full saved run, even when you filter the map.</p> :
+            <p>{!scope.run && scope.enabled ? "Choose All saved ranks to compare this stock with its sector." : "Requires the full run and at least three other scored stocks in the same sector."}</p>}
+          <Link to="/experiments/research-signals">See signal research →</Link>
+        </div>}
         <h3>Where programs differ</h3><p className="home-caption">Recorded raw scores × 100. These use different heuristics and shared inputs, not independent votes or weighted contributions.</p>
         {assessments.length ? <div className="home-assessments">{assessments.map(([name, value]) => <div key={name}><span>{name.replace(/_/g, ' ')}</span><strong>{formatSavedScore(value)}</strong></div>)}</div> : <p>No raw program scores were retained.</p>}
         <details><summary>Missing inputs and scoring limits</summary><p>The saved summary does not retain per-program input dates, confidence, exclusion reasons, effective weights or the score denominator. A raw zero is a recorded value, not missing data. Do not infer freshness or program availability from a connected page.</p><p>Confidence-gate status is only the saved gate decision. It is not a calibrated chance of profit or a full portfolio suitability check.</p></details>
@@ -103,7 +113,12 @@ export function StockIdeasView({ data, loading = false, error = null, refetch, r
       <div className="home-filters" aria-label="Filter research">{['all', 'qualified', 'negative', 'inconclusive', 'pending'].map(status => <button key={status} aria-pressed={researchFilter === status} onClick={() => setResearchFilter(status)}>{status === 'all' ? 'All findings' : status}</button>)}</div>
       <div className="home-research-grid">{availableResearch.map(item => <article className="home-panel" key={item.id}><p className="home-eyebrow">{item.ticker} / {item.status === 'pending' ? 'Outcome pending in snapshot' : item.status}</p><h3>{item.title}</h3><p>{item.finding}</p><details><summary>Limits and next evidence</summary><p>{item.limitation}</p><p>{item.nextStep}</p><p>Recorded: {item.recordedAt}<br />Period: {item.period}</p></details><a href={item.source.url} target="_blank" rel="noreferrer">Read source ↗</a></article>)}</div>
     </section>
-    <section className="home-panel" aria-labelledby="idea-voting-heading"><p className="home-eyebrow">Voting demo / separate from the model</p><h2 id="idea-voting-heading">Which question deserves more research?</h2><p>Personal idea votes are kept only while this page is open. They are not sent to a server, do not launch work, and never change stock scores, signals or trades.</p><div className="home-voting">{questions.map(question => <article key={question.id}><h3>{question.title}</h3><p>{question.detail}</p><button aria-pressed={votes.includes(question.id)} onClick={() => setVotes(current => toggleIdeaVote(current, question.id))}>{votes.includes(question.id) ? 'Voted · Undo' : 'Vote for this idea'}</button></article>)}</div><p role="status" className="home-caption">{votes.length} personal {votes.length === 1 ? 'vote' : 'votes'} selected on this page.</p></section>
+    {!preview && <section className="home-panel" aria-labelledby="vote-link-heading">
+      <h2 id="vote-link-heading">What should we research next?</h2>
+      <p>Vote for proposed questions or any entry in Studies. Your votes stay in this browser. They never change the model.</p>
+      <nav className="home-secondary" aria-label="Research voting"><Link to="/experiments?kind=Idea">See proposed ideas →</Link><Link to="/experiments?votes=mine">View my votes →</Link></nav>
+    </section>}
+    {preview && <section className="home-panel" aria-labelledby="idea-voting-heading"><p className="home-eyebrow">Voting demo / separate from the model</p><h2 id="idea-voting-heading">Which question deserves more research?</h2><p>Personal idea votes are kept only while this page is open. They are not sent to a server, do not launch work, and never change stock scores, signals or trades.</p><div className="home-voting">{questions.map(question => <article key={question.id}><h3>{question.title}</h3><p>{question.detail}</p><button aria-pressed={votes.includes(question.id)} onClick={() => setVotes(current => toggleIdeaVote(current, question.id))}>{votes.includes(question.id) ? 'Voted · Undo' : 'Vote for this idea'}</button></article>)}</div><p role="status" className="home-caption">{votes.length} personal {votes.length === 1 ? 'vote' : 'votes'} selected on this page.</p></section>}
     {!preview && <nav className="home-secondary" aria-label="Research tools"><Link to="/overview">Previous overview</Link><Link to="/signals">Signals</Link><Link to="/data">Source health</Link><Link to="/compare">Compare companies</Link><Link to="/lab">Lab</Link></nav>}
   </div>;
 }

@@ -105,6 +105,14 @@ export function MarketControls({ market, run, universe, full = false }: { market
         <button onClick={() => { filter(initialFilters); market.choose(''); market.setEqual(false); }}>Reset</button>
         <button onClick={download} disabled={!visible.length}>CSV</button>
       </div>
+      {tab === "Sector map" && <div className="map-guide">
+        <div><strong>{program ? signalName(program) : "Final score"} × 100</strong>
+        <span>{market.signed ? "Red is negative, green is positive." : "Green means a higher score. Red means a lower score."} The numbers are model scores. Prices and returns are separate.</span></div>
+        <div><strong>{market.equal ? "Equal tiles" : "Larger tiles rank higher"}</strong>
+        <span>{market.equal ? "Every stock has the same area within its sector." : "Within each sector, ranks 1–5 get four times the area of ranks 16+. Ranks 6–15 get twice the area."} Size ignores market cap.</span></div>
+        <div><strong>{!preview&&!full&&universe && universe>rows.length ? "Viewing the shortlist" : "Reading a sector"}</strong>
+        <span>{!preview&&!full&&universe && universe>rows.length ? "Choose All saved ranks to see the full distribution. " : ""}The sector count shows how many scored 70 or higher out of those measured. Select a sector to zoom in or a ticker for details.</span></div>
+      </div>}
       <div className="market-counts" aria-live="polite">
         {tab === 'Sector map' && <><strong>{program ? 'Raw ' + signalName(program) : 'Final score'}</strong>
           <span>{high} at 70+</span><span>{readings.length - high - low} from 45 to under 70</span>
@@ -155,14 +163,13 @@ function Sector({ name, rows, market }: { name: string; rows: Ranked[]; market: 
 
 export function SectorMap({ market }: { market: Screen }) {
   return <section className="market-map" aria-label="Sector map">
-    <div className="market-groups">{sectorGroups(market.visible).map(([name, rows]) =>
-      <Sector key={name} name={name} rows={rows} market={market}/>)}</div>
+
     <div className="market-scale"><span>{market.signed?'≤ −70':'Low'}</span>
       {(market.signed?[-.7,-.45,-.22,-.05,0,.05,.22,.45,.7]:[0,.25,.35,.4,.5,.59,.65,.7,.8]).map(n => <i key={n} style={{backgroundColor:tone(n,market.signed)}}/>)}
       <span>{market.signed?'≥ +70':'High'}</span><span>Striped = missing</span>
     </div>
-    <p className="home-caption">Within each sector, {market.equal ? 'every stock has equal area' :
-      'ranks 1–5, 6–15 and 16+ use area weights of 4, 2 and 1'}. Sector size follows the layout.
-      Counts use recorded values only. Select a sector to focus it.</p>
+    <div className="market-groups">{sectorGroups(market.visible).map(([name, rows]) =>
+      <Sector key={name} name={name} rows={rows} market={market}/>)}</div>
+    <p className="home-caption">Sector totals exclude missing scores. Choose the sector name again to zoom out.</p>
   </section>;
 }

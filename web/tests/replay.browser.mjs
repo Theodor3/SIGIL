@@ -45,7 +45,7 @@ for(const width of [1380,390])test('Study navigation, controls, links, and local
     await page.goto(base+'/experiments');
     await page.getByRole('searchbox',{name:"Find a study"}).waitFor();
     await check('studies');
-    await page.locator('.recent-replay a').first().click();
+    await page.getByRole('link',{name:'Corn planting replay',exact:true}).click();
     await page.getByRole('heading',{name:/How much corn/}).waitFor();
     await check('corn');
     await page.getByRole('combobox',{name:/Season/}).selectOption('2019');

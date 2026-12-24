@@ -1,3 +1,5 @@
+import Plot from "../components/ReplayChart";
+import SubwayMap from "../components/ResearchMaps/SubwayMap";
 import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import fed from "../data/fedEvents.json";
@@ -12,7 +14,6 @@ import stock from "../data/volumeHistory.json";
 import "./Replay.css";
 
 const tracks = { corn: "Corn planting", cross: "Dollar and CORN", fed: "Fed decisions", odds: "Rate thresholds", sterling: "Sterling", transit: "NYC subway", volume:"Equities" };
-const colors = ["#bade8f", "#7fcbeb", "#edb975", "#bda5fc"];
 const pct = (v:number|null) => v === null ? "—" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
 const number = (v:number) => v.toLocaleString("en-US",{maximumFractionDigits:2});
 const mean = (values:number[]) => values.reduce((a,b)=>a+b,0)/values.length;
@@ -25,36 +26,6 @@ function Switch({label,value,options,change}:{label:string,value:string,options:
 }
 function Table({heads,children}:{heads:string[],children:ReactNode}) {
   return <div className="rp-scroll" tabIndex={0} role="region" aria-label={heads.join(", ")}><table><thead><tr>{heads.map(k=><th key={k} scope="col">{k}</th>)}</tr></thead><tbody>{children}</tbody></table></div>;
-}
-
-type Trace={name:string,values:number[]};
-function Plot({series,dates,unit,domain,description}:{series:Trace[],dates:string[],unit:string,domain?:[number,number],description:string}){
-  const [pos,set]=useState<number|null>(null);
-  const i=Math.min(pos??dates.length-1,dates.length-1);
-  const values=series.flatMap(s=>s.values);
-  const low=domain?.[0]??Math.floor(Math.min(0,...values)/5)*5;
-  const high=domain?.[1]??Math.max(5,Math.ceil(Math.max(0,...values)/5)*5);
-  const x=(k:number)=>64+792*k/Math.max(dates.length-1,1);
-  const y=(v:number)=>230-205*(v-low)/(high-low);
-  return <figure className="rp-plot">
-    <figcaption>{description}</figcaption>
-    <div className="rp-legend"><b>{dates[i]}</b>{series.map((s,j)=><span key={s.name} style={{color:colors[j]}}>{s.name} <strong>{number(s.values[i])}{unit}</strong></span>)}</div>
-    <svg viewBox="0 0 890 267" role="img" aria-label={description} onPointerMove={event=>{
-      const box=event.currentTarget.getBoundingClientRect();
-      set(Math.max(0,Math.min(dates.length-1,Math.round(((event.clientX-box.left)*890/box.width-64)/792*(dates.length-1)))));
-    }}>
-      {[0,1,2,3,4].map(j=>{const v=low+(high-low)*j/4;return <g key={j}><path d={`M64 ${y(v)} H856`} stroke="#34463e"/><text x={53} y={y(v)+5} textAnchor="end">{number(v)}{unit}</text></g>})}
-      {low<0 && <path d={`M64 ${y(0)} H856`} stroke="#91a99a" strokeDasharray="3 4"/>}
-      {series.map((s,j)=><g key={s.name}>
-        <polyline fill="none" stroke={colors[j]} strokeWidth={j===0?3.1:2.3} strokeDasharray={["","8 4","2 4","11 4 2 4"][j]} strokeLinejoin="round" points={s.values.map((v,k)=>x(k)+","+y(v)).join(" ")}/>
-        {dates.length<25&&s.values.map((v,k)=><circle key={k} cx={x(k)} cy={y(v)} r="3" fill={colors[j]}/>)}
-      </g>)}
-      <path stroke="#e1ecde" strokeDasharray="2 4" d={`M${x(i)} 22 V234`}/>
-      {series.map((s,j)=><circle key={s.name} cx={x(i)} cy={y(s.values[i])} r="5" fill={colors[j]} stroke="#111c18" strokeWidth="2"/>)}
-      {[...new Set([0,Math.floor(dates.length/2),dates.length-1])].map(k=><text key={k} x={x(k)} y="257" textAnchor={k===0?"start":k===dates.length-1?"end":"middle"}>{dates[k]}</text>)}
-    </svg>
-    <input type="range" min={0} max={dates.length-1} value={i} onChange={e=>set(Number(e.target.value))} aria-label="Inspect date" aria-valuetext={dates[i]+" "+series.map(s=>s.name+" "+number(s.values[i])+unit).join(", ")}/>
-  </figure>;
 }
 
 type Summary = Record<string,{n:number,trades:number,hit:number,meanBp:number|null,totalPct:number|null,drawdownPct:number|null}>;
@@ -133,7 +104,7 @@ function Fed(){
     <p>{fed.method} Measure from the first observation after the meeting through the fifth observation after entry.</p>
     <Switch label="Decision type" options={["All","Raise","Cut","Hold"]} value={filter} change={set}/>
     <Stats items={[["Meetings",String(rows.length)],["Positive moves",active.length?active.filter(r=>r.signed_basket_pct!>0).length+" / "+active.length:"No trade"],["Mean signed move",active.length?pct(mean(active.map(r=>r.signed_basket_pct!))):"—"]]}/>
-    {active.length>0&&<Plot key={filter} description="Five-observation basket move · equally spaced decisions" unit="%" dates={active.map(r=>r.date)} series={[{name:"After decision",values:active.map(r=>r.signed_basket_pct!)},{name:"Earlier comparison",values:active.map(r=>r.placebo_pct!)}]}/>}
+    {active.length>0&&<Plot kind="events" key={filter} description="Five-observation basket move · equally spaced decisions" unit="%" dates={active.map(r=>r.date)} series={[{name:"After decision",values:active.map(r=>r.signed_basket_pct!)},{name:"Earlier comparison",values:active.map(r=>r.placebo_pct!)}]}/>}
     <p className="rp-note">The rule failed across all rate changes. The earlier comparison uses the later decision’s sign and could never have been traded. Market expectations and execution costs are missing.</p>
     <Table heads={["Fed release","Move","Target","EUR/USD","GBP/USD","USD/JPY","SPY","Basket"]}>{rows.map(r=><tr key={r.date}><td><a href={r.source} target="_blank" rel="noreferrer">{r.date}</a></td><td>{r.action}</td><td>{r.lower_pct}–{r.upper_pct}%</td><td>{pct(r.eurusd_pct)}</td><td>{pct(r.gbpusd_pct)}</td><td>{pct(r.usdjpy_pct)}</td><td>{pct(r.spy_pct)}</td><td>{pct(r.signed_basket_pct)}</td></tr>)}</Table>
     <p>All 32 statements were checked against implementation notes. Local Gemma extracted {fed.model.matched} of {fed.model.total} selected decisions correctly. The study uses deterministic parsing. FX and SPY use different observation clocks.</p>
@@ -206,12 +177,14 @@ function Transit(){
   const rows=rides.filter(r=>group==="All days"||r.group===(group==="Wet days"?"wet":"other"));
   const mae=(k:"calendar_only"|"with_precip")=>number(Math.round(mean(rows.map(r=>Math.abs(r.rides-r[k])))));
   return <>
-    <h1>Does rainfall explain subway demand?</h1>
+    <h1>NYC subway</h1>
+    <SubwayMap />
+    <h2>Does rainfall explain subway demand?</h2>
     <p>Join MTA citywide subway trips with Central Park precipitation on 1,096 dates. Start with the median of the last eight matching weekdays. Learn separate adjustments for days with at least 10 mm of precipitation and all other days in 2023–24. Check 2025 separately.</p>
     <Switch label="Weather filter" options={["All days","Wet days","Other days"]} value={group} change={set}/>
     <Stats items={[["2025 days",String(rows.length)],["Calendar error",mae("calendar_only")],["Weather error",mae("with_precip")]]}/>
     <Plot key={group} description="Daily subway rides · millions · selected days evenly spaced" dates={rows.map(r=>r.date)} unit="m" series={[{name:"Actual",values:rows.map(r=>r.rides/1e6)},{name:"Calendar",values:rows.map(r=>r.calendar_only/1e6)},{name:"Weather",values:rows.map(r=>r.with_precip/1e6)}]}/>
-    <p className="rp-note">The weather adjustment increased mean absolute error by 0.94% overall and 15.70% on wet days. Actual precipitation is only known after the fact. Citywide trips cannot establish visits to a specific business.</p>
+    <p className="rp-note">The weather adjustment increased mean absolute error by 0.93% overall and 15.70% on wet days. Actual precipitation is only known after the fact. Citywide trips cannot establish visits to a specific business.</p>
     <details><summary>Daily observations and estimates</summary><Table heads={["Day","Total rides","Precipitation","Calendar","Adjusted"]}>{rows.map(r=><tr key={r.date}><td>{r.date}</td><td>{number(r.rides)}</td><td>{r.mm} mm</td><td>{number(Math.round(r.calendar_only))}</td><td>{number(Math.round(r.with_precip))}</td></tr>)}</Table></details>
   </>;
 }
@@ -226,7 +199,7 @@ function Sterling(){
     <p>Use the one-month overnight index swap change around each Bank of England announcement. For moves of at least one basis point, follow the direction in GBP/USD. Measure from the next US noon reference rate to five observations later.</p>
     <div className="rp-control"><Switch label="Period" options={Object.keys(uk.periods)} value={period} change={choose}/>
       {period==="2020-26"&&<label><input type="checkbox" checked={omit} onChange={e=>change(e.target.checked)}/> Exclude March 2020</label>}</div>
-    <Plot key={period+omit} description="Gross move per event · basis points" dates={rows.map(r=>r.event)} unit="" series={strategies.map(([name,k])=>({name,values:rows.map(r=>r[k])}))}/>
+    <Plot kind="events" key={period+omit} description="Gross move per event · basis points" dates={rows.map(r=>r.event)} unit=" bp" series={strategies.map(([name,k])=>({name,values:rows.map(r=>r[k])}))}/>
     <Table heads={["Rule","Events","Gross wins","Mean bp","Net at 5 bp","Net at 15 bp"]}>{strategies.map(([name,k])=>{
       const net=(fee:number)=>mean(rows.map(r=>r[k]-(k==="momentum_bp"&&!r.momentum_active?0:fee))).toFixed(2);
       return <tr key={k}><th scope="row">{name}</th><td>{rows.length}</td><td>{rows.filter(r=>r[k]>0).length}</td><td>{net(0)}</td><td>{net(5)}</td><td>{net(15)}</td></tr>;
@@ -254,7 +227,7 @@ function VolumeHistory(){
     <Stats items={[["Schedules ahead",deltas.filter(v=>v>0).length+" of 21"],["Median annual gap",deltas[10].toFixed(2)+" pp"],["Best gap","+"+deltas[20].toFixed(2)+" pp"],["Worst gap",deltas[0].toFixed(2)+" pp"]]}/>
     <div className="rp-control"><Switch label="View" options={["Timing","Growth"]} value={view} change={pick}/>
       {view==="Growth"&&<Switch label="Window range" options={["All 100","First 50","Last 50"]} value={span} change={select}/>}</div>
-    {view==="Timing"?<Plot key="timing" description="Annualized lead of the combined rule, percentage points. Each date is the final exit of a different 100-period schedule." unit=" pp"
+    {view==="Timing"?<Plot kind="comparison" key="timing" description="Annualized lead of the combined rule, percentage points. Each date is the final exit of a different 100-period schedule." unit=" pp"
       dates={schedule.map(t=>t.end)} series={[{name:"vs. momentum",values:schedule.map(t=>100*t.deltaMomentum)},{name:"vs. basket",values:schedule.map(t=>100*t.deltaBasket)}]}/>:
       <Plot key={span} description="Growth of 100 after costs, sampled every 21 trading sessions" unit="" dates={[period.start,...rows.map(r=>r.exit)]} series={series}/>}
     <h2>Original schedule · {period.start} to {period.end}</h2>

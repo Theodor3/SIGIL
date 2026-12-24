@@ -51,6 +51,9 @@ export default function Signals() {
   return (
     <div className="space-y-6">
       <h1 className="text-xl font-bold">Signal Health</h1>
+      <Link to="/experiments/research-signals" className="block rounded-lg border border-sigil-border p-4 text-sigil-accent">
+        Research signals → <span className="text-sigil-muted">See the Fed, planting, transit and volume tests against their baselines. Excluded from scoring.</span>
+      </Link>
       <SignalHorizons key={data?.pipeline?.run_id ?? "no-run"} runId={data?.pipeline?.run_id ?? undefined} signals={data?.signals ?? []} />
       <Link to="/experiments/rankings" className="block text-sigil-accent">Compare saved ranks and frozen forecasts →</Link>
       <Link className="inline-block rounded-lg border border-sigil-border px-4 py-3 text-sigil-accent" to="/experiments/freight-evidence">Explore freight evidence → <span className="text-sigil-muted text-xs">Research preview · No active signal</span></Link>

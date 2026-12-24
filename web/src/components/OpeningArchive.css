@@ -24,7 +24,7 @@
 .opening-archive figure {background: #11211e; border: 1px solid #344a48; border-radius: 10px; padding: clamp(12px,2vw,20px); margin: 0}
 .opening-archive figcaption {font-size: 16px; margin-bottom: 14px}
 .opening-archive figcaption span, .opening-archive .ia-axis {font-size: 12px; color: #a4bcb0}
-.opening-archive .ia-row {display: grid; grid-template-columns: 7.35em minmax(0,1fr) 5em; gap: 10px; align-items: center; min-height: 30px; font-size: 13px}
+.opening-archive .ia-row {display: grid; grid-template-columns: 7.35em minmax(0,1fr) 6em; gap: 10px; align-items: center; min-height: 30px; font-size: 13px}
 .opening-archive .ia-row>strong, .opening-archive .ia-axis>span:last-child {text-align: right}
 .opening-archive .ia-track {position: relative; background: #213831; height: 10px; border-radius: 2px}
 .opening-archive .ia-track i {position: absolute; height: 100%; border-radius: 2px}
@@ -36,11 +36,22 @@
 .opening-archive figure p b {white-space: nowrap; margin-left: 4px}
 .opening-archive p.ia-take {border-left: 2px solid #efc678; padding-left: 12px; color: #f0d8ac; margin: 16px 0}
 .opening-archive summary {color: #c1e9a8; cursor: pointer; font-size: 13px}
+.opening-archive .ia-clock {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;border-block:1px solid #324744;padding:16px 0;margin-top:16px;color:#b3c9bf;font-size:13px}
+.opening-archive .ia-clock b {display:block;color:#c1e9a8;font-size:17px;margin-bottom:3px}
+.opening-archive .ia-take b {color:#ffe9bf}
+.opening-archive .ia-row>strong {white-space:nowrap}
 @media (max-width: 820px) {
+  .opening-archive .ia-clock {grid-template-columns:minmax(0,1fr);gap:10px}
+  .opening-archive .ia-clock li {display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:6px}
+  .opening-archive .ia-clock b {font-size:14px}
   .opening-archive .ia-grid {grid-template-columns: minmax(0,1fr)}
   .opening-archive .ia-measures {display: grid; grid-template-columns: repeat(2,minmax(0,1fr))}
 }
 @media (max-width: 440px) {
   .opening-archive .ia-row {font-size: 12px; gap: 5px}
+  .opening-archive .ia-row:not(.ia-axis) {grid-template-columns:1fr auto;margin-top:10px}
+  .opening-archive .ia-row:not(.ia-axis) .ia-track {grid-column:1/-1;grid-row:2;margin-bottom:6px}
+  .opening-archive .ia-axis {grid-template-columns:1fr auto}
+  .opening-archive .ia-axis>span:first-child {display:none}
   .opening-archive .ia-measures button {padding: 8px 2px; font-size: 12px}
 }

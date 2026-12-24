@@ -4,16 +4,8 @@ import "./StudyLinks.css";
 
 const ResearchDesk = lazy(() => import("./ResearchDesk"));
 
-export const studyTools = {
-  rankings: { title: "Saved rankings", text: "Compare each pick with eligible stocks in its sector.", tag: "01 / Model",
-    records: ["PROFITABLE-GROWTH-Q2-001", "PROFITABLE-GROWTH-BUSINESS-001"] },
-  opening: { title: "First five minutes", text: "Replay the IBM pilot or test a minute-by-minute file.", tag: "02 / Intraday",
-    records: ["SPY-2022-INTRADAY-001","IBM-KIBOT-30M-DEV-001"] },
-  "sector-risk": { title: "Sector momentum", text: "Test sector selection and risk weights side by side.", tag: "03 / New study",
-    records: ["PROFITABLE-GROWTH-Q2-001","SPY-TREND-QC-001"] },
-  concentration: { title: "Top five stress test", text: "Remove Microsoft and Nvidia across 20 start dates.", tag: "04 / Portfolio",
-    records: ["SPY-TREND-QC-001","SPY-FOMC-OVERNIGHT-001","DIVERSIFIED-WORKBENCH-001"] }
-};
+import { destinations, studyTools } from "../lib/studyDirectory";
+export { studyTools };
 export type StudyTool = keyof typeof studyTools;
 export function StudyLinks({search = ""}: {search?: string}) {
   const desk = new URLSearchParams(search).get("desk");
@@ -23,34 +15,9 @@ export function StudyLinks({search = ""}: {search?: string}) {
     </Suspense>;
   }
   return <nav className="sl-launch" aria-label="Strategy tests">
-    {Object.entries(studyTools).map(([id,tool])=><Link key={id} to={"/experiments/"+id}>
-      <span>{tool.tag} <b aria-hidden="true">↗</b></span>
-      <strong>{tool.title}</strong>{tool.text}
-    </Link>)}
-    <Link className="sl-feature" to="/experiments/diversified-strategy?focus=factor-lens">
-      <span>05 / DuckDB <b aria-hidden="true">↗</b></span>
-      <strong>Factor comparison</strong>See what moves with Sigil’s ETF strategy across 212 published factors.
-    </Link>
-    <Link className="sl-feature" to="/experiments/CROP-SPATIAL-ALIGNMENT-001?focus=planting-map">
-      <span>06 / Agriculture <b aria-hidden="true">↗</b></span>
-      <strong>Corn planting map</strong>Compare 18 states with their five-year average for May 12, 2024.
-    </Link>
-    <Link className="sl-feature" to="/experiments/cotton-forecast">
-      <span>07 / Agriculture <b aria-hidden="true">↗</b></span>
-      <strong>Cotton forecast revisions</strong>See how USDA changed its production and export forecasts for eight countries from November to December 2026.
-    </Link>
-    <Link className="sl-feature" to="/experiments?desk=filings">
-      <span>08 / EdgarTools + OpenBB <b aria-hidden="true">↗</b></span>
-      <strong>Fund holdings</strong>Compare two SEC reports and see which positions changed weight.
-    </Link>
-    <Link className="sl-feature" to="/experiments?desk=options">
-      <span>09 / QuantLib <b aria-hidden="true">↗</b></span>
-      <strong>Options scenarios</strong>Explore how price, time and volatility affect each position.
-    </Link>
-    <Link className="sl-feature" to="/experiments?desk=workspace">
-      <span>10 / Perspective + FINOS <b aria-hidden="true">↗</b></span>
-      <strong>Research workspace</strong>Export study tables for local pivot charts and agent dashboards.
-    </Link>
+    {destinations.map(item=>item.external
+      ? <a href={item.url} key={item.key}>{item.title}</a>
+      : <Link key={item.key} to={item.url}><span>{item.kind}</span><strong>{item.title}</strong>{item.text}</Link>)}
   </nav>;
 }
 const links: [string, string, string[]][] = [

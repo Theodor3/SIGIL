@@ -85,9 +85,9 @@ function clean(problems) { assert.deepEqual(problems, { external: [], errors: []
 const search = page => page.getByRole('searchbox', { name: 'Find a study' });
 const status = page => page.getByRole('combobox', { name: /^Status/ });
 const sort = page => page.getByRole('combobox', { name: /^Sort/ });
-const catalog = page => page.getByRole('region', { name: 'Published studies' });
-const cards = page => catalog(page).locator('article');
-const loaded = page => catalog(page).waitFor();
+const catalog = page => page.getByRole('region', { name: 'Research directory' });
+const cards = page => catalog(page).locator('li[data-format=Study]');
+const loaded = page => catalog(page).getByText(/published studies reviewed/).waitFor();
 
 test('mismatched content fingerprint rejects cold load and preserves a valid prior refresh', async () => {
   const { page, problems } = await openPage();
@@ -132,7 +132,7 @@ test('filters survive dossier navigation, in-app Back, and browser Back/Forward'
   await page.goto(`${origin}/experiments`); await loaded(page);
   await search(page).fill('freight'); await status(page).selectOption('negative_result'); await sort(page).selectOption('title');
   assert.equal(await cards(page).count(), 1);
-  await page.getByRole('link', { name: 'Read evidence and limitations' }).click();
+  await cards(page).getByRole('link', { name: 'Gamma freight study' }).click();
   await page.getByRole('heading', { level: 1, name: 'Gamma freight study' }).waitFor();
   await page.getByRole('link', { name: /All experiments/ }).click(); await loaded(page);
   assert.equal(await search(page).inputValue(), 'freight');
@@ -156,7 +156,7 @@ test('bookmarked filters reload accurately and typing does not create history en
   await search(page).fill('Gamma'); await search(page).fill('freight');
   assert.equal(await page.evaluate(() => history.length), before);
   assert.equal(new URL(page.url()).searchParams.get('ref'), 'notes');
-  await page.getByRole('link', { name: 'Read evidence and limitations' }).click();
+  await cards(page).getByRole('link', { name: 'Gamma freight study' }).click();
   await page.getByRole('heading', { level: 1, name: 'Gamma freight study' }).waitFor();
   await page.goBack(); await loaded(page);
   assert.equal(await search(page).inputValue(), 'freight'); assert.equal(await cards(page).count(), 1);
@@ -182,7 +182,8 @@ test('initial publication failure offers retry without losing bookmarked filters
   fx.responses.push([{}, 503]);
   const { page, problems } = await openPage();
   await page.goto(`${origin}/experiments?q=freight&sort=title`);
-  await page.getByRole('alert').waitFor(); assert.equal(await catalog(page).count(), 0);
+  await page.getByRole('alert').waitFor(); assert.equal(await cards(page).count(), 0);
+  await catalog(page).getByRole('link',{name:'Inside the freight network', exact:true}).waitFor();
   await page.getByRole('button', { name: 'Try again' }).click(); await loaded(page);
   assert.equal(await search(page).inputValue(), 'freight'); assert.equal(await cards(page).count(), 2);
   clean(problems);
@@ -229,7 +230,7 @@ test('missing dossier keeps a working return link with its filter context', asyn
 test('mobile filter and dossier controls remain usable', async () => {
   const { page, problems } = await openPage(375);
   await page.goto(`${origin}/experiments?q=freight&status=negative_result&sort=title`); await loaded(page);
-  await page.getByRole('link', { name: 'Read evidence and limitations' }).click();
+  await cards(page).getByRole('link', { name: 'Gamma freight study' }).click();
   await page.getByRole('heading', { level: 1, name: 'Gamma freight study' }).waitFor();
   await page.getByRole('link', { name: /All experiments/ }).click(); await loaded(page);
   assert.equal(await cards(page).count(), 1); assert.equal(await search(page).inputValue(), 'freight');

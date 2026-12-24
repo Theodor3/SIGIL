@@ -99,46 +99,39 @@ export default function Experiments({ publication }: { publication?: unknown }) 
     return () => { current = false; controller.abort(); clearTimeout(timeout); };
   }, [attempt, publication]);
   const selected = data?.experiments.find(item => item.id === experimentId);
+  const desk = new URLSearchParams(search).get("desk");
+  if (!experimentId && desk && ["filings","options","workspace","cases","proposal"].includes(desk)) {
+    return <div className="experiment-research">
+      {desk==="cases" || desk==="proposal" ? <>
+        <Link className="research-back" to="/experiments">← All studies</Link>
+        {desk==="cases" ? <CompanyStudies /> : <article className="research-panel">
+          <p className="research-kicker">Rejected in review</p><h1>Diversified proposal review</h1>
+          <p>The proposed portfolio lacked allocation rules, realistic cash returns and consistent benchmark fees. It was never tested.</p>
+          <Link className="research-button" to="/experiments/diversified-strategy">Compare the tested ETF strategy</Link>
+        </article>}
+      </> : <StudyLinks search={search} />}
+    </div>;
+  }
   return <div className="experiment-research">
     <header className="research-heading">
-      <p className="research-kicker">SIGIL FIELDNOTES / EXPERIMENTS</p>
+      <p className="research-kicker">Sigil / Research</p>
       <h1>{selected ? selected.title : "Studies"}</h1>
-      <p>{selected ? "A research dossier. Recorded results, limitations and next steps." : "Explore forecasts, check their results against a baseline and inspect the data behind each decision."}</p>
+      {selected && <p>Recorded results, limitations and next steps.</p>}
     </header>
-    {!experimentId && <StudyLinks search={search} />}
-    {!experimentId && data && <EvidenceExplorer studies={data.experiments} />}
-    {!experimentId && <section className="recent-replay" aria-label="Historical replays">
-      <Link to="/experiments/replay/corn"><span>01 / USDA</span><strong>Corn planting</strong>Forecast vs. actual and the ETF reaction →</Link>
-      <Link to="/experiments/replay/cross"><span>02 / FX + commodity</span><strong>Dollar and CORN</strong>Compare four trading rules after costs →</Link>
-      <Link to="/experiments/replay/fed"><span>03 / Policy</span><strong>Fed decisions</strong>Check FX and SPY over 32 meetings →</Link>
-      <Link to="/experiments/replay/odds"><span>04 / Kalshi</span><strong>Rate thresholds</strong>Inspect both sides of the market →</Link>
-      <Link to="/experiments/replay/sterling"><span>05 / Bank of England</span><strong>Sterling surprises</strong>Test sensitivity to March 2020 →</Link>
-      <Link to="/experiments/replay/transit"><span>06 / MTA + NOAA</span><strong>NYC subway</strong>Compare wet days with other days →</Link>
-      <Link to="/experiments/replay/volume"><span>07 / Equities</span><strong>Momentum and volume</strong>How much did the rebalance date matter? →</Link>
-    </section>}
-    {error && <section className="research-panel" role="alert"><h2>Studies could not be refreshed</h2><p>{data ? "The previously loaded publication is still shown. It may be out of date." : "The published study registry could not be loaded. This does not mean studies were deleted. Archived context and standalone reports remain available below."}</p><button className="research-button" onClick={() => setAttempt(n => n + 1)}>Try again</button></section>}
+    {error && <section className="research-panel" role="alert"><h2>Studies could not be refreshed</h2><p>{data ? "The previously loaded publication is still shown. It may be out of date." : "The published study registry could not be loaded. Standalone tools remain available in Studies."}</p><button className="research-button" onClick={() => setAttempt(n => n + 1)}>Try again</button></section>}
     {loading && <p role="status">{data ? "Refreshing the published studies..." : "Loading the published studies..."}</p>}
-    {!experimentId && data && <StudyCatalog studies={data.experiments} reviewedOn={data.reviewedOn} refresh={() => setAttempt(n => n + 1)} refreshing={loading} />}
-    {!experimentId && <details className="research-panel study-context"><summary>Archived highlights and curated updates</summary><p>Supplementary reading, not a list of the latest studies. These sections are maintained separately from the registry.</p><ResearchCheckpoint />{data && <ResearchUpdates registry={data} />}<CompanyStudies /></details>}
-    {!experimentId && <section className="research-section" aria-label="Strategy experiments">
-      <div className="research-section-title"><h2>Research tools and standalone reports</h2><span>Research only · No live trading</span></div>
-      <div className="research-findings">
-        <article className="research-panel"><p className="research-kicker">FROZEN BUSINESS FORECAST / OUTCOME PENDING</p><h2>Can Boeing's sales growth last?</h2><p>For January–March 2027, compare last year’s sales level ($22.217 billion) with continued recent growth ($23.093 billion). Frozen November 4 before the quarter begins. This tests a business forecast, not stock returns.</p><a className="research-button" href="/research/company-growth/index.html">Open the frozen forecast</a></article>
-        <article className="research-panel"><p className="research-kicker">REAL SOURCE / RESEARCH PREVIEW</p><h2>Inside the freight network</h2><p>Click through terminal dwell observations, inspect workbook cells and see where publication timing or trend evidence is missing.</p><Link className="research-button" to="/experiments/freight-evidence">Explore freight evidence →</Link></article>
-        <article className="research-panel"><p className="research-kicker">PRIMARY SOURCES / EVIDENCE INTAKE</p><h2>When company guidance changes</h2><p>Inspect a fixed sample of 30 disclosure slots before looking at returns. Compare source receipts, missing evidence, and the checks required before testing a possible delayed reaction.</p><Link className="research-button" to="/experiments/guidance-audit">Open evidence ledger ↗</Link></article>
-        <article className="research-panel"><p className="research-kicker">REAL DATA / DIVERSIFIED TEST</p><h2>Four assets, one monthly decision</h2><p>Test equal sleeves of US stocks, international stocks, Treasuries and gold, with a Treasury-bill ETF as the defensive allocation. Compare with fixed diversification at two cost assumptions.</p><Link className="research-button" to="/experiments/diversified-strategy">Explore diversified results ↗</Link></article>
-        <article className="research-panel"><p className="research-kicker">REAL DATA / HISTORICAL TEST</p><h2>SPY trend versus simpler portfolios</h2><p>Compare a fixed trend rule, buy-and-hold and an initial 70/30 stock/cash mix. The trend rule reduced drawdowns but lagged both alternatives in annualized return.</p><Link className="research-button" to="/experiments/market-strategy">Explore results ↗</Link></article>
-        <article className="research-panel"><p className="research-kicker">SYNTHETIC DEMO / IMPORT WORKBENCH</p><h2>Freight strategy workbench</h2><p>Define a CSX/cash rule, account for costs, and save reproducible runs. The supplied sample is invented; imported source timing still needs verification.</p><Link className="research-button" to="/experiments/freight-strategy">Open workbench ↗</Link></article>
-        <article className="research-panel"><p className="research-kicker">SCENARIOS / HYPOTHESES</p><h2>Market Ripple Lab</h2><p>Explore assumed freight effects and record hypotheses before observing outcomes. Scenario sensitivities are illustrative, not forecasts.</p><Link className="research-button" to="/experiments/ripple-lab">Explore scenarios ↗</Link></article>
-        <article className="research-panel"><p className="research-kicker">DIVERSIFIED PROPOSAL / REJECTED IN REVIEW</p><h2>A proposal that needs better rules</h2><p>The local swarm's multi-asset design omitted allocation rules, realistic cash returns and consistent benchmark fees. It was not implemented or tested. The finding is retained without a performance claim.</p></article>
-      </div>
-    </section>}
+    {!experimentId && <StudyCatalog studies={data?.experiments??[]} reviewedOn={data?.reviewedOn} refresh={() => setAttempt(n => n + 1)} refreshing={loading} />}
+    {!experimentId && <details className="research-panel study-context" open={new URLSearchParams(search).has("evidence")}>
+      <summary>Evidence breakdown and archived highlights</summary>
+      {data && <EvidenceExplorer studies={data.experiments} />}<ResearchCheckpoint />{data && <ResearchUpdates registry={data}/>}
+    </details>}
     {data && <>
         <div className="research-publication"><span>Reviewed snapshot · {data.reviewedOn}</span><span>Published with the app · Not a live swarm feed</span></div>
         {experimentId && !selected ? <section className="research-panel"><h2>Experiment not found</h2><Link to={`/experiments${search}`}>Back to all experiments →</Link></section>
           : selected ? <>
             <Link className="research-back" to={`/experiments${search}`}>← All experiments</Link>
             <RelatedTools id={selected.id} />
+            {selected.id==="BA-Q1-2027-FORECAST-001" && <p className="research-caption"><a className="research-button" href="/research/company-growth/index.html">Open the frozen Boeing forecast</a> Q1 2027 business results · outcome pending in this snapshot</p>}
             <div className="research-dossier">
               <section className="research-panel research-thesis">
                 <p className="research-kicker">{selected.ticker} / {selected.stage.replace(/_/g, " ")} / {selected.id}</p>

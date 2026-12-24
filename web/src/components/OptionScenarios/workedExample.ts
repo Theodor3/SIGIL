@@ -53,7 +53,7 @@ export const workedExample:Report={
   dates:as_of+' to '+exit+' | Expires '+expiry,
   description:'Spot $'+spot_usd+' | IV '+volatility_pct+'% | Strikes $'+strike_usd+' / $'+upper_strike_usd+
     ' | '+multiplier+'x | Rate '+rate_pct+'% | Dividend yield '+dividend_yield_pct+'%',
-  base,spots,vols,
+  base,spots,vols,flatIndex:vol_shocks_pp.indexOf(0)*spots.length+spot_shocks_pct.indexOf(0),
   cells:vols.flatMap(vol=>spots.map(spot=>{
     const marks=price(spot,vol,holding_days);
     const positions=Object.fromEntries(Object.entries(marks).map(([key,p])=>

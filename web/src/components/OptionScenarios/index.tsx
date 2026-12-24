@@ -5,6 +5,8 @@ import { greekNames, names, parseReport, type Report } from './report';
 import example from './example.json';
 import quantlibExample from './quantlib-example.json';
 import { workedExample } from './workedExample';
+import StrategyComparison from './StrategyComparison';
+import { startingCell } from './comparison';
 import './options.css';
 
 const money=(v:number)=>v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
@@ -25,7 +27,7 @@ const bundled=bundledReport(quantlibExample);
 
 function ScenarioGrid({report:r}:{report:Report}) {
   const [leg,selectLeg]=useState('call');
-  const [cell,selectCell]=useState(Math.floor(r.cells.length/2));
+  const [cell,selectCell]=useState(() => startingCell(r));
   const [display,setDisplay]=useState<'pnl'|'mark'>('pnl');
   const entry=r.base[leg];
   const current=r.cells[cell], position=current.positions[leg];
@@ -33,6 +35,8 @@ function ScenarioGrid({report:r}:{report:Report}) {
   return <div className="os-results">
     <div className="os-caption"><strong>{r.label}</strong> &middot; {r.engine}</div>
     <div>{r.dates}</div><p>{r.description}</p>
+    <StrategyComparison report={r} cell={cell} leg={leg} selectCell={selectCell} selectLeg={selectLeg}/>
+    <h3>Explore the full grid</h3>
     <div className="os-controls">
       <button type="button" onClick={()=>saveDesk(...optionsTable(r,names))}>Export grid to workspace</button>
       <label>Position <select value={leg} onChange={e=>selectLeg(e.target.value)}>
@@ -44,7 +48,7 @@ function ScenarioGrid({report:r}:{report:Report}) {
       <span>Entry value <b>{money(entry.mark)}</b></span>
     </div>
     <div className="os-heat" tabIndex={0} role="region" aria-label="Scrollable option scenarios">
-      <table><caption>Exit spot across columns and implied volatility down rows. Color shows gross change.</caption>
+      <table><caption>Choose a cell to update the comparison above. Columns show stock price and rows show IV. Green means a gain and red means a loss, even when displaying exit values.</caption>
         <thead><tr><th scope="col">IV / spot</th>{r.spots.map((v,i)=><th key={i} scope="col">${readable(v)}</th>)}</tr></thead>
         <tbody>{r.vols.map((v,i)=><tr key={i}><th scope="row">{readable(v)}%</th>
           {r.spots.map((s,j)=>{
@@ -94,8 +98,9 @@ export default function OptionScenarios() {
   return <section className="os-lab" aria-label="Option scenarios">
     <div className="os-kicker">OPTION SCENARIOS &middot; HYPOTHETICAL USD</div>
     <h2>What changes an option’s value?</h2>
-    <p>Compare a long call, a put, a call spread and a straddle as spot, time and implied volatility change.
-      {' '}{bundled?'The QuantLib example was priced offline. The browser formula uses the same hypothetical inputs.':
+    <p>See how a rising stock can still leave a call buyer with a loss. These hypothetical prices carry no probabilities.</p>
+    <details className="os-tools"><summary>Change example or load your own report</summary>
+    <p>{bundled?'The QuantLib example was priced offline. The browser formula uses the same hypothetical inputs.':
         'Explore the browser example or import a locally priced QuantLib report.'}</p>
     {quantlibExample!==null&&!bundled&&<p role="status">The bundled QuantLib report could not be read.</p>}
     <div className="os-actions">
@@ -112,6 +117,7 @@ export default function OptionScenarios() {
       <p>Load option-report.json above. The original output from research/offline/option_scenarios.py also works. The file stays in the current tab.</p>
     </details>
     {error&&<p role="alert">{error}</p>}
+    </details>
     <ScenarioGrid key={data.key} report={data.report}/>
     <p className="os-foot">European exercise, constant volatility per scenario and continuous yields. No quotes, execution costs, financing or early exercise. Positions use unequal starting capital. The grid assigns no probabilities.</p>
   </section>;

@@ -30,6 +30,7 @@
 .opening-study code {display:block;padding:12px;background:#132320;border-radius:6px;overflow-wrap:anywhere;font-size:13px}
 .opening-study :is(.os-source,[role=alert]) {padding:10px 14px;border-left:3px solid #e0b378;background:#222620;max-width:none}
 .opening-study .os-source b,.opening-study [role=alert] {color:#f5d6a9}
+.opening-study .os-outcome {border-left:2px solid #96d7b4;padding-left:12px;color:#cee3d9}
 .opening-study .os-chart {margin:20px 0;padding:18px 20px;background:linear-gradient(130deg,#182b29,#101b1b);border:1px solid var(--os-edge);border-radius:12px}
 .opening-study figcaption {color:var(--os-ink);font-size:16px;margin-bottom:18px;line-height:1.35}
 .opening-study .os-chart>div {display:grid;grid-template-columns:105px 1fr 65px 115px;gap:12px;align-items:center;color:var(--os-moody);font-size:13px;margin-top:9px;text-align:right}

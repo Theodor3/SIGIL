@@ -7,6 +7,7 @@ type Point = {spot:number; vol:number; positions:Record<string,Result>};
 export type Report = {
   label:string; engine:string; description:string; legacy:boolean;
   dates:string; spots:number[]; vols:number[]; base:Record<string,Position>; cells:Point[]; hash?:string;
+  flatIndex:number;
 };
 export const names:Record<string,string>={cash:'Cash',one_share:'One share',call:'Long call',put:'Long put',
   call_spread:'Call spread',straddle:'Straddle'};
@@ -58,6 +59,7 @@ export function parseReport(value:unknown):Report {
   const vol=legacy?50:num(s.volatility_pct);
   const spots=ds.map(p=>start*(1+p/100));
   const vols=dv.map(p=>vol+p);
+  const flatIndex=dv.indexOf(0)*ds.length+ds.indexOf(0);
   if([...spots,...vols].some(n=>!Number.isFinite(n)||n<=0)) fail();
   const rows=r.scenarios;
   if(!Array.isArray(rows) || rows.length!==spots.length*vols.length) return fail();
@@ -84,12 +86,12 @@ export function parseReport(value:unknown):Report {
     }
     return {spot:spots[col],vol:vols[row],positions};
   });
-  if(legacy) return {engine,base,legacy,cells,spots,vols,label:'Original synthetic study',dates:'30 days to expiry · 1 calendar day held',
+  if(legacy) return {engine,base,legacy,cells,spots,vols,flatIndex,label:'Original synthetic study',dates:'30 days to expiry · 1 calendar day held',
     description:text(r.entry)+' · '+text(r.model)};
   const from=iso(s.as_of),to=iso(r.exit_date),expiry=iso(s.expiry);
   if(s.format!=='sigil.option-input.v1' || !(from<to && to<expiry)
     || Date.parse(to)-Date.parse(from)!==num(s.holding_days)*86400000 || !/^[a-f0-9]{64}$/.test(text(r.input_sha256))) fail();
-  return {engine,base,legacy,cells,spots,vols,label:text(s.label),hash:text(r.input_sha256),
+  return {engine,base,legacy,cells,spots,vols,flatIndex,label:text(s.label),hash:text(r.input_sha256),
     dates:from+' → '+to+' · Expires '+expiry,
     description:'Spot $'+start+' · IV '+vol+'% · Strikes $'+num(s.strike_usd)+' / $'+num(s.upper_strike_usd)
       +' · '+num(s.multiplier)+'× · Rate '+num(s.rate_pct)+'% · Dividend yield '+num(s.dividend_yield_pct)+'%'};

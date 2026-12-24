@@ -4,6 +4,7 @@ import { compareFactors, minMonths, type Mode, type Match } from '../lib/factorC
 import type { DiversifiedResult } from '../lib/diversifiedStrategy';
 import { useStudyFocus } from '../hooks/useStudyFocus';
 import { saveDesk } from '../lib/deskExport';
+import FactorBlend from './FactorBlend';
 import './FactorLens.css';
 
 const FactorChart=lazy(()=>import('./FactorChart'));
@@ -34,7 +35,7 @@ export default function FactorLens({result, cost}:{result:DiversifiedResult;cost
   const {factor,points,r}=selected;
   const end=points[points.length-1];
   const list=matches.filter(({factor:f})=>[f.id,f.name,f.category,f.authors].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
-  return <section id="factor-lens" className="fl" tabIndex={-1} aria-label="Factor comparison">
+  return <><section id="factor-lens" className="fl" tabIndex={-1} aria-label="Factor comparison">
     <div className="fl-title"><div><p className="strategy-kicker">DUCKDB / MONTHLY RETURNS</p>
       <h2>What moves with the strategy?</h2></div>
       <button className="fl-save" type="button" disabled={!list.length} onClick={() => saveDesk(
@@ -51,6 +52,11 @@ export default function FactorLens({result, cost}:{result:DiversifiedResult;cost
       {' '}The selected period has {eligible} complete return months within the archive. It ends in December 2025.</p>
     <div className="fl-modes" role="group" aria-label="Strategy return series">
       {modes.map(k=><button key={k} type="button" aria-pressed={mode===k} onClick={()=>modeSet(k)}>{labels[k]}</button>)}
+      <button type="button" onClick={() => {
+        const blend = document.getElementById('factor-blend');
+        blend?.focus({ preventScroll: true });
+        blend?.scrollIntoView({ block: 'start' });
+      }}>Combine factors ↓</button>
     </div>
     <div className="fl-grid">
       <div className="fl-detail">
@@ -87,5 +93,7 @@ export default function FactorLens({result, cost}:{result:DiversifiedResult;cost
       <p>Andrew Y. Chen and Tom Zimmermann, <a href="https://www.openassetpricing.com/data/" target="_blank" rel="noreferrer">Open Source Cross-Sectional Asset Pricing</a> (2022).
         {' '}<a href="https://huggingface.co/datasets/OpenSourceAP/CrossSection" target="_blank" rel="noreferrer">Release {panel.release}</a>, filtered and rounded to nine decimal places under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
     </details>
-  </section>;
+  </section>
+    <FactorBlend result={result} cost={cost} mode={mode} setMode={modeSet} />
+  </>;
 }

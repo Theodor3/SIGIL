@@ -1,0 +1,1032 @@
+{
+  "issued": "2023-07-24T19:00:00Z",
+  "windows": [
+    {
+      "horizon": "6-10",
+      "start": "2023-07-30",
+      "end": "2023-08-03",
+      "places": [
+        {
+          "code": "AL",
+          "regions": [
+            {
+              "name": "ALABAMA",
+              "temperature": "A",
+              "precipitation": "B"
+            }
+          ]
+        },
+        {
+          "code": "AZ",
+          "regions": [
+            {
+              "name": "ARIZONA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "AR",
+          "regions": [
+            {
+              "name": "ARKANSAS",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "CA",
+          "regions": [
+            {
+              "name": "NRN CALIF",
+              "temperature": "N",
+              "precipitation": "N"
+            },
+            {
+              "name": "SRN CALIF",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "CO",
+          "regions": [
+            {
+              "name": "COLORADO",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "CT",
+          "regions": [
+            {
+              "name": "CONN",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "DE",
+          "regions": [
+            {
+              "name": "DELAWARE",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "FL",
+          "regions": [
+            {
+              "name": "FL PNHDL",
+              "temperature": "A",
+              "precipitation": "B"
+            },
+            {
+              "name": "FL PENIN",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "GA",
+          "regions": [
+            {
+              "name": "GEORGIA",
+              "temperature": "A",
+              "precipitation": "B"
+            }
+          ]
+        },
+        {
+          "code": "ID",
+          "regions": [
+            {
+              "name": "IDAHO",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "IL",
+          "regions": [
+            {
+              "name": "ILLINOIS",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "IN",
+          "regions": [
+            {
+              "name": "INDIANA",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "IA",
+          "regions": [
+            {
+              "name": "IOWA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "KS",
+          "regions": [
+            {
+              "name": "KANSAS",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "KY",
+          "regions": [
+            {
+              "name": "KENTUCKY",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "LA",
+          "regions": [
+            {
+              "name": "LOUISIANA",
+              "temperature": "A",
+              "precipitation": "B"
+            }
+          ]
+        },
+        {
+          "code": "ME",
+          "regions": [
+            {
+              "name": "MAINE",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "MD",
+          "regions": [
+            {
+              "name": "MARYLAND",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "MA",
+          "regions": [
+            {
+              "name": "MASS",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "MI",
+          "regions": [
+            {
+              "name": "MICHIGAN",
+              "temperature": "B",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "MN",
+          "regions": [
+            {
+              "name": "MINNESOTA",
+              "temperature": "N",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "MS",
+          "regions": [
+            {
+              "name": "MISSISSIPPI",
+              "temperature": "A",
+              "precipitation": "B"
+            }
+          ]
+        },
+        {
+          "code": "MO",
+          "regions": [
+            {
+              "name": "MISSOURI",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "MT",
+          "regions": [
+            {
+              "name": "W MONTANA",
+              "temperature": "A",
+              "precipitation": "A"
+            },
+            {
+              "name": "E MONTANA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NE",
+          "regions": [
+            {
+              "name": "NEBRASKA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NV",
+          "regions": [
+            {
+              "name": "NEVADA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NH",
+          "regions": [
+            {
+              "name": "NEW HAMP",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NJ",
+          "regions": [
+            {
+              "name": "NEW JERSEY",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NM",
+          "regions": [
+            {
+              "name": "NEW MEXICO",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NY",
+          "regions": [
+            {
+              "name": "NEW YORK",
+              "temperature": "B",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "NC",
+          "regions": [
+            {
+              "name": "N CAROLINA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "ND",
+          "regions": [
+            {
+              "name": "N DAKOTA",
+              "temperature": "N",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "OH",
+          "regions": [
+            {
+              "name": "OHIO",
+              "temperature": "B",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "OK",
+          "regions": [
+            {
+              "name": "OKLAHOMA",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "OR",
+          "regions": [
+            {
+              "name": "OREGON",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "PA",
+          "regions": [
+            {
+              "name": "PENN",
+              "temperature": "B",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "RI",
+          "regions": [
+            {
+              "name": "RHODE IS",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "SC",
+          "regions": [
+            {
+              "name": "S CAROLINA",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "SD",
+          "regions": [
+            {
+              "name": "S DAKOTA",
+              "temperature": "N",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "TN",
+          "regions": [
+            {
+              "name": "TENNESSEE",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "TX",
+          "regions": [
+            {
+              "name": "N TEXAS",
+              "temperature": "A",
+              "precipitation": "B"
+            },
+            {
+              "name": "S TEXAS",
+              "temperature": "A",
+              "precipitation": "N"
+            },
+            {
+              "name": "W TEXAS",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "UT",
+          "regions": [
+            {
+              "name": "UTAH",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "VT",
+          "regions": [
+            {
+              "name": "VERMONT",
+              "temperature": "B",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "VA",
+          "regions": [
+            {
+              "name": "VIRGINIA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "WA",
+          "regions": [
+            {
+              "name": "WASHINGTON",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "WV",
+          "regions": [
+            {
+              "name": "W VIRGINIA",
+              "temperature": "N",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "WI",
+          "regions": [
+            {
+              "name": "WISCONSIN",
+              "temperature": "N",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "WY",
+          "regions": [
+            {
+              "name": "WYOMING",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "horizon": "8-14",
+      "start": "2023-08-01",
+      "end": "2023-08-07",
+      "places": [
+        {
+          "code": "AL",
+          "regions": [
+            {
+              "name": "ALABAMA",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "AZ",
+          "regions": [
+            {
+              "name": "ARIZONA",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "AR",
+          "regions": [
+            {
+              "name": "ARKANSAS",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "CA",
+          "regions": [
+            {
+              "name": "NRN CALIF",
+              "temperature": "A",
+              "precipitation": "N"
+            },
+            {
+              "name": "SRN CALIF",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "CO",
+          "regions": [
+            {
+              "name": "COLORADO",
+              "temperature": "N",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "CT",
+          "regions": [
+            {
+              "name": "CONN",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "DE",
+          "regions": [
+            {
+              "name": "DELAWARE",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "FL",
+          "regions": [
+            {
+              "name": "FL PNHDL",
+              "temperature": "A",
+              "precipitation": "N"
+            },
+            {
+              "name": "FL PENIN",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "GA",
+          "regions": [
+            {
+              "name": "GEORGIA",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "ID",
+          "regions": [
+            {
+              "name": "IDAHO",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "IL",
+          "regions": [
+            {
+              "name": "ILLINOIS",
+              "temperature": "N",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "IN",
+          "regions": [
+            {
+              "name": "INDIANA",
+              "temperature": "N",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "IA",
+          "regions": [
+            {
+              "name": "IOWA",
+              "temperature": "N",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "KS",
+          "regions": [
+            {
+              "name": "KANSAS",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "KY",
+          "regions": [
+            {
+              "name": "KENTUCKY",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "LA",
+          "regions": [
+            {
+              "name": "LOUISIANA",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "ME",
+          "regions": [
+            {
+              "name": "MAINE",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "MD",
+          "regions": [
+            {
+              "name": "MARYLAND",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "MA",
+          "regions": [
+            {
+              "name": "MASS",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "MI",
+          "regions": [
+            {
+              "name": "MICHIGAN",
+              "temperature": "B",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "MN",
+          "regions": [
+            {
+              "name": "MINNESOTA",
+              "temperature": "N",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "MS",
+          "regions": [
+            {
+              "name": "MISSISSIPPI",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "MO",
+          "regions": [
+            {
+              "name": "MISSOURI",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "MT",
+          "regions": [
+            {
+              "name": "W MONTANA",
+              "temperature": "A",
+              "precipitation": "A"
+            },
+            {
+              "name": "E MONTANA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NE",
+          "regions": [
+            {
+              "name": "NEBRASKA",
+              "temperature": "N",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NV",
+          "regions": [
+            {
+              "name": "NEVADA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NH",
+          "regions": [
+            {
+              "name": "NEW HAMP",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NJ",
+          "regions": [
+            {
+              "name": "NEW JERSEY",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NM",
+          "regions": [
+            {
+              "name": "NEW MEXICO",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "NY",
+          "regions": [
+            {
+              "name": "NEW YORK",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "NC",
+          "regions": [
+            {
+              "name": "N CAROLINA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "ND",
+          "regions": [
+            {
+              "name": "N DAKOTA",
+              "temperature": "N",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "OH",
+          "regions": [
+            {
+              "name": "OHIO",
+              "temperature": "B",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "OK",
+          "regions": [
+            {
+              "name": "OKLAHOMA",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "OR",
+          "regions": [
+            {
+              "name": "OREGON",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "PA",
+          "regions": [
+            {
+              "name": "PENN",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "RI",
+          "regions": [
+            {
+              "name": "RHODE IS",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "SC",
+          "regions": [
+            {
+              "name": "S CAROLINA",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "SD",
+          "regions": [
+            {
+              "name": "S DAKOTA",
+              "temperature": "N",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "TN",
+          "regions": [
+            {
+              "name": "TENNESSEE",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "TX",
+          "regions": [
+            {
+              "name": "N TEXAS",
+              "temperature": "A",
+              "precipitation": "N"
+            },
+            {
+              "name": "S TEXAS",
+              "temperature": "A",
+              "precipitation": "N"
+            },
+            {
+              "name": "W TEXAS",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "UT",
+          "regions": [
+            {
+              "name": "UTAH",
+              "temperature": "A",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "VT",
+          "regions": [
+            {
+              "name": "VERMONT",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "VA",
+          "regions": [
+            {
+              "name": "VIRGINIA",
+              "temperature": "B",
+              "precipitation": "A"
+            }
+          ]
+        },
+        {
+          "code": "WA",
+          "regions": [
+            {
+              "name": "WASHINGTON",
+              "temperature": "A",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "WV",
+          "regions": [
+            {
+              "name": "W VIRGINIA",
+              "temperature": "B",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "WI",
+          "regions": [
+            {
+              "name": "WISCONSIN",
+              "temperature": "N",
+              "precipitation": "N"
+            }
+          ]
+        },
+        {
+          "code": "WY",
+          "regions": [
+            {
+              "name": "WYOMING",
+              "temperature": "N",
+              "precipitation": "A"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sha256": "f46ffc0dc2cf22d16c897a40288cd1cb0cb0f06ef0071f67c0fc12105d0f962a",
+  "source": "https://www.cpc.ncep.noaa.gov/products/archives/short_range/2023/07/24/PMDMRD.20230724.txt",
+  "retrieved": "2026-10-29T07:04:51.324575+00:00"
+}

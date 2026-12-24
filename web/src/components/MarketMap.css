@@ -12,3 +12,12 @@
 .stock-home .market-scope button{background:#16212a;border:1px solid #334754;border-radius:7px;color:#d5e0ed;padding:7px 10px;cursor:pointer}
 .stock-home .market-scope button[aria-pressed=true]{background:#133d38;border-color:#368c7c;color:#9cebd6}
 .stock-home .market-scope a{margin-left:auto;color:#9cebd6;font-weight:600}
+
+.map-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 16px;padding:14px 16px;background:#101f29;border-left:3px solid #68caaa;border-radius:5px}
+.map-guide strong{display:block;color:#d8ede4;font-size:13px;margin-bottom:3px}
+.map-guide span{font-size:12px;color:#afc4d0;line-height:1.55}
+.market-map>.market-scale{margin:0 0 12px}
+@media(max-width:800px){.map-guide{grid-template-columns:1fr;gap:9px}.map-guide strong{display:inline;margin-right:6px}}
+
+.sector-reading{margin:16px 0 4px;border-block:1px solid #30404e;padding:12px 0;font-size:13px}
+.sector-reading b{color:#b1e3dd}.sector-reading p{color:#adbecd;margin:4px 0}

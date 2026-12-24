@@ -118,6 +118,15 @@ function Results({ sample }: { sample: Sample }) {
         <div><dt>Always buy · {matched.count} trades</dt><dd>{pct(matched.net)}</dd></div>
         <div><dt>Filter minus always buy</dt><dd>{pct(edge, " pp")}</dd></div>
       </dl>
+      {edge !== null && <p className="os-outcome" aria-live="polite">
+        <b>{synthetic ? "Fictional example." : "In this file."}</b>{" "}
+        {Math.abs(edge) < 0.000005
+          ? "Both rules had the same average net return to three decimal places."
+          : <>Buying only after a green open {edge > 0 ? "beat" : "trailed"} buying every session
+            {" "}by {Math.abs(edge * 100).toFixed(3)} percentage points per symbol-day after costs.</>}
+        {" "}The rule skipped {skipped.count} of {matched.count} opportunities.
+        {synthetic && " These prices only demonstrate the calculation."}
+      </p>}
       <p>Average net return per complete symbol-day. The filter holds cash at 0% after a flat or negative open.
         Both rules pay {fee} bp once per trade. The chart above counts price rises before costs.</p>
       {(!signal.count || !skipped.count) && <p role="status">Only one opening direction group has data. This sample cannot compare the two groups.</p>}
@@ -169,9 +178,10 @@ export default function OpeningStudy() {
     }
   }
   return <section className="opening-study" aria-label="First five minutes">
-    <small>US STOCKS / NEW YORK TIME / RESEARCH ONLY</small>
-    <h2>Does a strong first five minutes carry through the day?</h2>
-    <p>Buy only when the first five minutes finish above the opening price. Compare with buying every complete session.</p>
+    <small>02 / MINUTE REPLAY · US STOCKS · NEW YORK TIME</small>
+    <h2>Try the rule on your own minute data</h2>
+    <p>This separate test uses one-minute bars. It buys at 09:36 after a green open and holds until the close.
+      The IBM replay above enters at 09:40 and exits at 15:55. Compare each test with its own daily baseline.</p>
     <ol className="os-clock">
       <li><b>09:30–09:35</b>Measure the move</li>
       <li><b>09:36</b>Enter after a minute</li>

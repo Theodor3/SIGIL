@@ -18,3 +18,61 @@
 .os-greeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin:12px 0}.os-greeks div{display:grid;gap:6px;padding:13px;background:#172e2c;border-radius:7px}
 .os-greeks strong{text-transform:capitalize;color:#c1ecb5}.os-greeks span{font-size:13px}.os-greeks small{color:#aeccc3}
 @media(max-width:640px){.os-lab .os-actions label{width:100%}.os-lab .os-controls select{font-size:16px}.os-lab .os-heat th:first-child{position:sticky;left:0;background:#101f20;z-index:1}}
+.os-lab h3{color:#f2faf2;font-size:20px;font-weight:600;line-height:1.3}
+.os-lab .os-tools>summary{color:#c1ecb5}
+.os-lab :is(.os-controls,.os-actions,.osc-reference) button,.osc-inputs select{
+  padding:8px 10px;border-radius:6px;border:1px solid #507166;background:#1b3731;color:#e1f3e5;
+  font:600 13px/1.5 system-ui,sans-serif;max-width:100%;cursor:pointer
+}
+.os-lab .os-actions button[aria-pressed=true]{color:#142a1f;background:#c1ecb5}
+.os-lab .osc-reference button:disabled{opacity:.55;cursor:default}
+.osc{border-block:1px solid #355049;margin:16px 0 22px;padding:17px 0}
+.osc-inputs,.osc-reference{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;margin-top:14px}
+.osc-inputs label{display:grid;gap:4px;flex:1 1 160px;color:#b9cec8;font-size:12px;min-width:0}
+.osc-reference{color:#b9cec8;font-size:13px;margin-bottom:18px}
+.osc-reference strong{color:#ffe3a9;margin-left:5px}
+.osc :is(.osc-key,.osc-row){
+  display:grid;grid-template-columns:minmax(112px,1.15fr) minmax(90px,2fr) repeat(3,minmax(80px,1fr));
+  gap:9px;align-items:center;text-align:right;width:100%;padding:10px;line-height:1.4
+}
+.osc :is(.osc-key,.osc-row)>span:first-child{text-align:left}
+.osc-key{font-size:12px;color:#aecac3}
+.osc-key>span:nth-child(2){display:flex;justify-content:center;align-items:center;gap:8px}
+.osc-key i{height:12px;border-right:1px solid #aac2b9}
+.osc .osc-row{background:#152929;border:1px solid transparent;border-radius:7px;cursor:pointer;margin-bottom:4px;color:#eff9ef;font-size:13px}
+.osc .osc-row[aria-pressed=true]{border-color:#add4b7;background:#203b35}
+.osc .osc-row:hover{border-color:#7bada0}
+.osc-row small{color:#b7cfca;font-size:11px;display:block}
+.osc-row>span:first-child{font-weight:650}
+.osc-row>span:first-child small{font-weight:400}
+.osc-track{display:block;background:#2f4743;height:11px;position:relative;border-radius:3px}
+.osc-track::before,.osc-track em{content:"";width:1px;position:absolute;top:-4px;bottom:-4px;background:#93aba5;left:50%}
+.osc-track i{height:100%;position:absolute;top:0;border-radius:2px}
+.osc-track em{background:#ffe3a9;width:3px;transform:translateX(-50%);box-shadow:0 0 0 1px #142623}
+.os-lab .osc-note,.osc-steps p{font-size:12px}
+.osc-steps{padding:14px 16px;background:#0b191a;border:1px solid #355049;border-radius:9px;margin-top:15px}
+.osc-steps h4{font-weight:600;font-size:16px;color:#fff4d9}
+.osc-steps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 0;list-style:none;padding:0}
+.osc-steps li{color:#b9cec8;font-size:12px}
+.osc-steps b{display:block;font-size:18px;color:#f2faf2;font-weight:550}
+.osc-steps li:last-child b{color:#c1ecb5}
+.osc-steps p{margin:10px 0 0}
+@media(min-width:961px){
+  .osc-row>span:nth-child(n+3) small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:960px){
+  .osc .osc-key{display:none}
+  .osc .osc-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:left}
+  .osc .osc-row>span:first-child{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center}
+  .osc .osc-row>span:nth-child(2){grid-column:1/-1;margin-block:4px}
+  .osc .osc-row>span:nth-child(4){text-align:center}
+  .osc .osc-row>span:last-child{text-align:right}
+  .osc-steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .osc-inputs select{font-size:16px}
+  .osc .osc-row{font-size:12px;gap:6px;padding:9px}
+  .osc-steps ol{grid-template-columns:minmax(0,1fr)}
+  .osc-steps li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px}
+  .osc-steps b{font-size:16px}
+}
