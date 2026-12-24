@@ -68,6 +68,7 @@ export default function ResearchSignals(){
       series={[{name:entry.label,values:entry.points.map(p=>p.value)}]} dates={entry.points.map(p=>p.date)} unit={entry.unit} />
     <p className="rp-note">{entry.decision}</p>
     <Link className="rp-link" to={"/experiments/replay/"+entry.link}>Open the full study and sources →</Link>
+    {entry.link==="corn" && <Link className="rp-link" to="/experiments/corn-chain">Follow the weather, planting reports and company feed costs →</Link>}
     <details key={entry.name}><summary>Inspect all {entry.points.length} observations</summary>
       <div className="rp-scroll" tabIndex={0}><table><thead><tr><th>Date</th><th>Input</th><th>{entry.label}</th><th>Observed result</th></tr></thead>
         <tbody>{entry.points.map(p=><tr key={p.date}><td>{p.date}</td><td>{p.input}</td>

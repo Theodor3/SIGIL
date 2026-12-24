@@ -28,6 +28,7 @@ export const destinations: Item[] = [
   tool("Replay","Fed decisions","Track the dollar and SPY across 32 rate decisions.","replay/fed","federal reserve fomc monetary policy interest rates cut hike FX","32 meetings"),
   tool("Map","NYC subway map","Explore station traffic and compare wet days with the calendar baseline.","replay/transit","new york city transit ridership MTA stations NOAA rainfall weather","19 stations · Apr 2026"),
   tool("Map","Weather outlooks","Compare NOAA temperature and precipitation forecasts for two time windows.","weather-map","CPC climate rain heat drought predictors","NOAA · Jul 2023"),
+  tool("Replay","From Iowa weather to feed costs","Follow two planting weeks, test the CORN fund across 88 reports and explore company feed costs.","corn-chain","weather crop chain companies company commodity corn planting USDA NOAA fieldwork map Cal-Maine Pilgrim Tyson CALM PPC TSN supply chain eggs chicken","2 weeks · 3 companies"),
   tool("Tool","Combined factor comparison","Blend two to four factors and compare their results on the same months.","diversified-strategy?focus=factor-blend","multi factor correlation basket momentum value quality ETF","2–4 of 212 factors"),
   tool("Tool","Options scenarios","Compare how price, volatility and time affect positions.","?desk=options","option P&L quantlib premium call put","Modeled exits"),
   tool("Tool",studyTools.opening.title,studyTools.opening.text,"opening","first 5 minutes intraday opening bell 5m","IBM + file import"),

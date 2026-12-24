@@ -15,6 +15,7 @@ const Lab = lazy(() => import("./pages/Lab"));
 const System = lazy(() => import("./pages/System"));
 const DevBoard = lazy(() => import("./pages/DevBoard"));
 const Experiments = lazy(() => import("./pages/Experiments"));
+const CornChain = lazy(() => import("./components/CropChain"));
 const WeatherMap = lazy(() => import("./components/ResearchMaps/WeatherMap"));
 const ResearchSignals = lazy(() => import("./components/ResearchSignals"));
 const CottonStudy = lazy(() => import("./pages/CottonStudy"));
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="backtest" element={<Performance />} />
           <Route path="lab" element={<Lab />} />
           <Route path="experiments" element={<Experiments />} />
+          <Route path="experiments/corn-chain" element={<CornChain />} />
           <Route path="experiments/weather-map" element={<WeatherMap />} />
           <Route path="experiments/research-signals" element={<ResearchSignals />} />
           <Route path="experiments/cotton-forecast" element={<CottonStudy />} />

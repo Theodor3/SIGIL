@@ -25,7 +25,19 @@ for(const width of [1380,390]) {
     const directory=page.getByRole("region",{name:"Research directory"});
     await directory.getByText(/published studies reviewed/).waitFor();
     const rows=directory.locator("li[data-format]");
+    // URL-driven filters commit on the next React render. A click can resolve first.
+    const filter=async name=>{
+      await directory.getByRole("button",{name}).click();
+      await directory.getByRole("button",{name,pressed:true}).waitFor();
+    };
+    const clear=async()=>{
+      await directory.getByRole("button",{name:"Clear filters"}).click();
+      await directory.getByRole("button",{name:/^All /,pressed:true}).waitFor();
+      await directory.getByRole("button",{name:"Clear filters"}).waitFor({state:"hidden"});
+    };
     assert.equal(await rows.count(),total);
+    const chain=directory.getByRole("link",{name:"From Iowa weather to feed costs",exact:true});
+    assert.equal(await chain.getAttribute("href"),"/experiments/corn-chain");
     await check(page,width,"directory");
     const search=page.getByRole("searchbox",{name:"Find a study"});
     await search.fill("Fed decisions");
@@ -33,19 +45,19 @@ for(const width of [1380,390]) {
     assert.equal(await fed.getAttribute("href"),"/experiments/replay/fed");
     await directory.getByRole("button",{name:"Vote for Fed decisions",exact:true}).click();
     await page.reload();
-    await directory.getByRole("button",{name:/My votes 1/}).click();
+    await filter(/My votes 1/);
     assert.equal(await rows.count(),1);
     await directory.getByRole("button",{name:"Remove vote for Fed decisions",exact:true}).click();
     await directory.getByText("No votes to show").waitFor();
-    await directory.getByRole("button",{name:"Clear filters"}).click();
-    await directory.getByRole("button",{name:/Maps 4/}).click();
+    await clear();
+    await filter(/Maps 4/);
     assert.equal(await rows.count(),4);
     await directory.getByRole("link",{name:"NYC subway map"}).waitFor();
-    await directory.getByRole("button",{name:"Clear filters"}).click();
-    await directory.getByRole("button",{name:/Ideas 3/}).click();
+    await clear();
+    await filter(/Ideas 3/);
     assert.equal(await rows.count(),3);
     await directory.getByRole("button",{name:/Vote for Can an early warning/}).click();
-    await directory.getByRole("button",{name:"Clear filters"}).click();
+    await clear();
     await directory.getByRole("link",{name:"Combined factor comparison"}).click();
     const blend=page.getByRole("region",{name:"Combined factor comparison"});
     await blend.getByRole("heading",{name:"Combined factor comparison"}).waitFor();
