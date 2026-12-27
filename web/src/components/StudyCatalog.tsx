@@ -6,12 +6,13 @@ import "./StudyCatalog.css";
 
 const formats = ["All","Map","Replay","Tool","Report","Study","Idea"];
 const labels = ["All","Maps","Replays","Tools","Reports","Studies","Ideas"];
-export default function StudyCatalog({ studies, reviewedOn, refresh, refreshing }: {
+export default function StudyCatalog({ studies, reviewedOn, refresh, refreshing, offline }: {
+  offline?: boolean;
   studies: Study[]; reviewedOn?: string; refresh: () => void; refreshing: boolean;
 }) {
   const [params, setParams] = useSearchParams();
   const { votes,saved,toggle }=useResearchVotes();
-  const items=directory(studies);
+  const items=directory(studies,offline);
   const query=params.get("q")??"", status=params.get("status")||"all", order=params.get("sort")||"featured";
   const kind=params.get("kind")||"All", mine=params.get("votes")==="mine";
   const statuses = [...new Set(studies.map(study => study.status))].sort();

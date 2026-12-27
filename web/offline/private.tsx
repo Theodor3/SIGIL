@@ -15,6 +15,7 @@ import GasMap from '../src/components/GasMap';
 import credits from '../public/research/corn-planting/licenses.txt';
 import Catalyst from '../src/components/Catalyst';
 import DiversifiedStrategy from '../src/pages/DiversifiedStrategy';
+import { Workspace, etfSnapshot } from '../src/components/Relationships';
 import FreightEvidence from '../src/pages/FreightEvidence';
 import GuidanceAudit from '../src/pages/GuidanceAudit';
 import MarketStrategy from '../src/pages/MarketStrategy';
@@ -25,6 +26,7 @@ import '../src/components/MarketMap.css';
 import './private.css';
 
 const saved = checkTape(snapshot);
+const relationshipArchive = etfSnapshot(archive['/research/diversified-history.json']);
 setStudyTape(saved);
 
 function Prices() {
@@ -66,6 +68,7 @@ function PrivateWorkspace() {
         {(Object.keys(studyTools) as StudyTool[]).map(tool=>
           <Route key={tool} path={'/experiments/'+tool} element={<StrategyDesk tool={tool} offline/>}/>)}
         <Route path="/experiments/diversified-strategy" element={<DiversifiedStrategy/>} />
+        <Route path="/experiments/relationships" element={<Workspace datasets={[relationshipArchive]}/>} />
         <Route path="/experiments/freight-evidence" element={<FreightEvidence/>} />
         <Route path="/experiments/guidance-audit" element={<GuidanceAudit/>} />
         <Route path="/experiments/market-strategy" element={<MarketStrategy/>} />

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "publicationMode": "reviewed_snapshot",
-  "reviewedOn": "2026-11-21",
-  "contentSha256": "e97b29d1df720067b8ee4fc686b3b3956dbab226cfc0128405b1579118e6f957",
+  "reviewedOn": "2026-12-27",
+  "contentSha256": "54bc0b91add7be65873bb0e1711e81f89e16dab755543903509ef09a12dba7bb",
   "experiments": [
     {
       "id": "DSM-TEMP-PAPER-001",
@@ -1785,6 +1785,44 @@
           "url": "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/power-reactor-status-reports/2025/20251104ps"
         }
       ]
+    },
+    {
+      "id": "MARKET-LEAD-LAG-001",
+      "title": "Market relationships across 741 pairs",
+      "type": "reviewed_summary",
+      "ticker": "39 tickers",
+      "stage": "retrospective lead-lag analysis",
+      "status": "negative_result",
+      "hypothesisVersion": "lead-lag-39-v1",
+      "hypothesis": "When one ticker moved first, did the strongest lead-lag correlation persist in later data? We also compared same-day and delayed covariance for Exxon (XOM) and Chevron (CVX).",
+      "createdAt": "2026-12-27",
+      "nextAction": "Keep these lags out of the stock rankings. Before another test, fix the ticker universe, delay and scoring rule, then collect new observations.",
+      "originalPublicationTimesVerified": false,
+      "predictiveResultsAvailable": false,
+      "sourceSamples": 2300,
+      "findings": [
+        {
+          "id": "F001",
+          "status": "method",
+          "summary": "Each ticker contributed 2,300 daily returns from December 23, 2016 through February 19, 2026. For each of 741 pairs we tried 1 to 20 sessions in both directions. We kept the largest absolute correlation over the first 1,610 sessions and measured that same delay on the last 690. Both observations had to fall within the same period."
+        },
+        {
+          "id": "F002",
+          "status": "negative_result",
+          "summary": "Across 29,640 candidate delays, the median absolute correlation of the selected delays fell from 0.119 to 0.030. Of the 741 pairs, 393 kept the same sign and 348 switched. Sign agreement alone says little about the size of the relationship."
+        },
+        {
+          "id": "F003",
+          "status": "example",
+          "summary": "Exxon moving seven sessions before Chevron gave a training correlation of +0.145. It fell to −0.042 after May 18, 2023. During that later period, same-day correlation was +0.811. None of the 38 Exxon comparisons kept its sign and beat the 0.125 threshold from 199 shifts of Exxon’s later returns."
+        },
+        {
+          "id": "F004",
+          "status": "limitations",
+          "summary": "A retrospective Yahoo Finance archive supplied adjusted closes for 36 stocks, SPY and two commodity funds, CORN and DBA. Choosing surviving tickers can bias results. This review used one historical split and was recorded after the analysis. It cannot establish a trading edge. The shift check covers one focus and search range only."
+        }
+      ],
+      "publicSources": []
     }
   ]
 }

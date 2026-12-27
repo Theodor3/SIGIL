@@ -8,6 +8,7 @@ import EvidenceExplorer from "../components/EvidenceExplorer";
 import { StudyLinks, RelatedTools } from "../components/StudyLinks";
 import StudyCatalog from "../components/StudyCatalog";
 import CornPlantingChart from "../components/CornPlantingChart";
+import RelationshipStudy from "../components/Relationships/Study";
 
 // Reviewed citation exceptions only; do not normalize variants into permission.
 const exactSourceUrls = [
@@ -120,7 +121,7 @@ export default function Experiments({ publication }: { publication?: unknown }) 
     </header>
     {error && <section className="research-panel" role="alert"><h2>Studies could not be refreshed</h2><p>{data ? "The previously loaded publication is still shown. It may be out of date." : "The published study registry could not be loaded. Standalone tools remain available in Studies."}</p><button className="research-button" onClick={() => setAttempt(n => n + 1)}>Try again</button></section>}
     {loading && <p role="status">{data ? "Refreshing the published studies..." : "Loading the published studies..."}</p>}
-    {!experimentId && <StudyCatalog studies={data?.experiments??[]} reviewedOn={data?.reviewedOn} refresh={() => setAttempt(n => n + 1)} refreshing={loading} />}
+    {!experimentId && <StudyCatalog offline={publication!==undefined} studies={data?.experiments??[]} reviewedOn={data?.reviewedOn} refresh={() => setAttempt(n => n + 1)} refreshing={loading} />}
     {!experimentId && <details className="research-panel study-context" open={new URLSearchParams(search).has("evidence")}>
       <summary>Evidence breakdown and archived highlights</summary>
       {data && <EvidenceExplorer studies={data.experiments} />}<ResearchCheckpoint />{data && <ResearchUpdates registry={data}/>}
@@ -131,6 +132,7 @@ export default function Experiments({ publication }: { publication?: unknown }) 
           : selected ? <>
             <Link className="research-back" to={`/experiments${search}`}>← All experiments</Link>
             <RelatedTools id={selected.id} />
+            {selected.id === "MARKET-LEAD-LAG-001" && selected.hypothesisVersion === "lead-lag-39-v1" && <RelationshipStudy />}
             {selected.id==="BA-Q1-2027-FORECAST-001" && <p className="research-caption"><a className="research-button" href="/research/company-growth/index.html">Open the frozen Boeing forecast</a> Q1 2027 business results · outcome pending in this snapshot</p>}
             <div className="research-dossier">
               <section className="research-panel research-thesis">

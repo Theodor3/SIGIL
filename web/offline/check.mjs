@@ -13,7 +13,7 @@ const replays=['corn','cross','sterling','transit','fed','odds','volume'];
 const classic=['market-strategy','diversified-strategy','freight-evidence','guidance-audit','freight-strategy','ripple-lab'];
 const paths=new Set(['/','/etfs','/experiments',...[
   ...catalog.experiments.map(({id})=>id), ...classic,...replays.map(page=>'replay/'+page),
-  'company-growth','cotton-forecast','rankings','opening','sector-risk','concentration',
+  'company-growth','cotton-forecast','rankings','opening','sector-risk','concentration','relationships','catalyst','natural-gas',
 ].map(item=>'/experiments/'+item)]);
 const errors=[];
 try {
@@ -66,15 +66,15 @@ try {
     await page.getByRole('link',{name:'ETFs',exact:true}).click();
     await page.locator('.market-history').waitFor();
     await capture('etfs');
-    await page.getByRole('link',{name:/Studies 50/}).first().click();
+    await page.getByRole('link',{name:'Studies '+catalog.experiments.length,exact:true}).first().click();
     await page.locator('.study-catalog').waitFor();
     await capture('studies');
     const studies=page.locator('.study-catalog');
     const status=studies.getByLabel('Status',{exact:true});
     const query=studies.getByRole('searchbox');
-    const matches=studies.locator('.study-grid article');
+    const matches=studies.locator('li[data-format="Study"]');
     const assertMatches=async n=>{
-      await studies.getByRole('status').filter({hasText:'Showing '+n+' of '+catalog.experiments.length}).waitFor();
+      await page.waitForFunction(n=>document.querySelectorAll('.study-catalog li[data-format="Study"]').length===n,n);
       assert.equal(await matches.count(),n);
     };
     for(const state of new Set(catalog.experiments.map(item=>item.status))){
@@ -82,12 +82,13 @@ try {
       await assertMatches(catalog.experiments.filter(item=>item.status===state).length);
     }
     await status.selectOption('all');
-    await assertMatches(50);
+    await assertMatches(catalog.experiments.length);
     await query.fill('SPY-FOMC-OVERNIGHT-001');
     await assertMatches(1);
     await query.fill('missing-study-xyz123');
     await studies.getByRole('button',{name:'Clear filters'}).click();
-    await assertMatches(50);
+    await assertMatches(catalog.experiments.length);
+    await page.locator('.study-context summary').first().click();
     await page.locator('.evidence-families button').first().click();
     await page.locator('.evidence-drilldown a').first().click();
     await page.locator('.research-dossier').waitFor();
@@ -98,6 +99,11 @@ try {
       await page.locator(selector).first().waitFor();
       await capture(path.replace('/','-'));
     };
+    await go('MARKET-LEAD-LAG-001','.ll-study');
+    await page.getByRole('link',{name:/Open the lead-lag scanner/}).click();
+    await page.getByRole('region',{name:'Lead-lag scanner'}).waitFor();
+    await page.getByText(/Five ETFs.*5 tickers/).waitFor();
+    await capture('relationships');
     await go('cotton-forecast','#cotton-forecast');
     const downloads=page.locator('#cotton-forecast a[download]');
     assert.equal(await downloads.count(),6);

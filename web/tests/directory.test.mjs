@@ -20,6 +20,20 @@ test("the index includes every published ID and each unique destination once",()
     assert.ok(find({q}).some(i=>i.url.endsWith(path)),q);
   }
 });
+test("lead-lag result is a separate searchable study and the scanner is a tool",()=>{
+  const pick=find({kind:"Study",q:"XOM CVX covariance",status:"negative_result"});
+  assert.deepEqual(pick.map(i=>i.url),["/experiments/MARKET-LEAD-LAG-001"]);
+  assert.equal(find({kind:"Study",sort:"registered"})[0].key,pick[0].key);
+  assert.equal(find({kind:"Tool",q:"Market relationships"})[0].url,"/experiments/relationships");
+});
+test("embedded studies keep all records and route to embedded tools with the same vote keys",()=>{
+  const offline=directory(registry,true);
+  assert.equal(offline.filter(item=>item.record).length,registry.length);
+  assert.ok(offline.some(item=>item.url==="/experiments/relationships"));
+  assert.ok(!offline.some(item=>item.external||/\/(weather-map|corn-chain|research-signals)$/.test(item.url)));
+  assert.equal(offline.find(item=>item.url==="/experiments/company-growth").key,
+    items.find(item=>item.url==="/research/company-growth/index.html").key);
+});
 test("format, status, search, votes and stable ordering work together",()=>{
   const votes=new Set([items[4].key]);
   assert.equal(find({sort:"votes"},votes)[0].key,items[4].key);

@@ -16,9 +16,33 @@ test('all twelve prior registry objects and projected entries remain unchanged',
 });
 
 test('snapshot is the existing publisher projection of the whole deduplicated catalog',()=>{
-  assert.equal(additions.length,38);assert.equal(snapshot.experiments.length,50);
-  assert.equal(new Set(registry.experiments.map(item=>item.id)).size,50);
+  assert.equal(additions.length,39);assert.equal(snapshot.experiments.length,51);
+  assert.equal(new Set(registry.experiments.map(item=>item.id)).size,51);
   assert.deepEqual(projectRegistry(registry,snapshot.reviewedOn),snapshot);
+});
+
+test('lead-lag study preserves all 50 prior entries and agrees with the chart',()=>{
+  assert.equal(digest(registry.experiments.slice(0,50)),'20d54702c49e6f58cfe7d08bba0065358c5122606c0dbd07e756acc60a75a9f6');
+  assert.equal(digest(snapshot.experiments.slice(0,50)),'e97b29d1df720067b8ee4fc686b3b3956dbab226cfc0128405b1579118e6f957');
+  const s=study('MARKET-LEAD-LAG-001');
+  assert.equal(s.status,'negative_result');
+  assert.equal(s.sourceSamples,2300);
+  assert.equal(s.predictiveResultsAvailable,false);
+  assert.equal(s.hypothesisVersion,'lead-lag-39-v1');
+  const chart=json('../src/components/Relationships/study.json');
+  assert.equal(chart.study,s.id);
+  assert.equal(chart.pairs,39*38/2);
+  assert.equal(chart.retained+chart.reversed,chart.pairs);
+  assert.equal(chart.pairs*chart.limit*2,29640);
+  for(const period of [chart.train,chart.later]){
+    assert.equal(period.counts.reduce((x,y)=>x+y),chart.pairs);
+    assert.ok(s.findings[1].summary.includes(period.median.toFixed(3)));
+  }
+  assert.deepEqual([chart.train.counts[0],chart.later.counts[0]],[2,573]);
+  assert.deepEqual([chart.xom.lag,chart.xom.train.n,chart.xom.later.n,chart.xom.same.n],[7,1603,683,690]);
+  assert.ok(chart.xom.train.r>0 && chart.xom.later.r<0 && chart.xom.same.r>0.8);
+  assert.equal(chart.xom.passed,0);
+  assert.match(s.findings[3].summary,/recorded after the analysis/);
 });
 
 test('exact-citation follow-up preserves all 46 existing entries',()=>{

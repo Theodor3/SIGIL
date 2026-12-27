@@ -25,6 +25,7 @@ export const ideas = [
   tool("Idea","Did the business improve or did accounting change?", "Compare cash growth before and after adjusting equipment spending. Start with the ServiceNow study.", "NOW-CASH?question=cash","earnings cash flow sensitivity","Proposed"),
 ];
 export const destinations: Item[] = [
+  tool("Tool","Market relationships","Check which ticker moved first, compare later results and explore a rolling covariance matrix.","relationships","lead lag lead-lag correlation covariance heatmap matrix stocks risk","Historical"),
   tool("Replay","Catalyst replay","Follow a gas producer to earnings. Compare cash, shares and a covered call on a fictional stock.","catalyst","options cost stock volatility NOAA EIA natural gas storage EQT CRK SM CRC earnings timeline event contracts","4 producers · Synthetic prices"),
   tool("Replay","Fed decisions","Track the dollar and SPY across 32 rate decisions.","replay/fed","federal reserve fomc monetary policy interest rates cut hike FX","32 meetings"),
   tool("Map","NYC subway map","Explore station traffic and compare wet days with the calendar baseline.","replay/transit","new york city transit ridership MTA stations NOAA rainfall weather","19 stations · Apr 2026"),
@@ -58,8 +59,14 @@ export const destinations: Item[] = [
   tool("Report","Diversified proposal review","Why missing allocation, cash and fee rules blocked this proposal.","?desk=proposal","assets","Rejected"),
 ];
 
-export function directory(studies: Study[]): Item[] {
-  return [...destinations, ...studies.map((record):Item=>({
+// The private HTML embeds the growth report and has no routes for these three tools.
+// Preserve the original keys so switching editions never changes vote identities.
+const onlineOnly = new Set(["/experiments/weather-map","/experiments/corn-chain","/experiments/research-signals"]);
+export function directory(studies: Study[], offline=false): Item[] {
+  const tools = offline ? destinations.filter(item=>!onlineOnly.has(item.url)).map(item=>
+    item.url==="/research/company-growth/index.html" ? {...item,url:"/experiments/company-growth",external:false} : item
+  ) : destinations;
+  return [...tools, ...studies.map((record):Item=>({
     key:"study:"+record.id, kind:"Study", title:record.title, text:record.hypothesis,
     terms:[record.id,record.ticker,record.nextAction,record.stage,record.id.includes("FOMC")?"fed federal reserve":""].join(" "),
     url:"/experiments/"+encodeURIComponent(record.id), status:studyStatus(record.status), record,

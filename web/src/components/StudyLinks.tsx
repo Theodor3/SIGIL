@@ -21,6 +21,7 @@ export function StudyLinks({search = ""}: {search?: string}) {
   </nav>;
 }
 const links: [string, string, string[]][] = [
+  ["/experiments/relationships","Open the lead-lag scanner",["MARKET-LEAD-LAG-001"]],
   ...Object.entries(studyTools).map(([id,tool]):[string,string,string[]] => ["/experiments/"+id,tool.title,tool.records]),
   ["/experiments/replay/corn","USDA planting replay",["CPC-CASH-MONTHLY-001","CORN-JULY-YIELD-PILOT-001","CROP-SPATIAL-ALIGNMENT-001","CORN-EXPORT-WASDE-2026-001"]],
   ["/experiments/replay/transit","Subway and weather replay",["TRANSIT-BLEND","TRANSIT-WEEKPART-001","LOCATION-DEMAND-LSTM-001"]],

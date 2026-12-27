@@ -25,6 +25,7 @@ const RippleLab = lazy(() => import("./pages/RippleLab"));
 const StrategyLab = lazy(() => import("./pages/StrategyLab"));
 const MarketStrategy = lazy(() => import("./pages/MarketStrategy"));
 const DiversifiedStrategy = lazy(() => import("./pages/DiversifiedStrategy"));
+const Relationships = lazy(() => import("./components/Relationships"));
 const GuidanceAudit = lazy(() => import("./pages/GuidanceAudit"));
 const FreightEvidence = lazy(() => import("./pages/FreightEvidence"));
 const StrategyDesk = lazy(() => import("./pages/StrategyDesk"));
@@ -75,6 +76,7 @@ export default function App() {
           <Route path="experiments/freight-evidence" element={<FreightEvidence />} />
           <Route path="experiments/market-strategy" element={<MarketStrategy />} />
           <Route path="experiments/diversified-strategy" element={<DiversifiedStrategy />} />
+          <Route path="experiments/relationships" element={<Relationships />} />
           <Route path="experiments/freight-strategy" element={<StrategyLab />} />
           <Route path="experiments/ripple-lab" element={<RippleLab />} />
           <Route path="experiments/:experimentId" element={<Experiments />} />
