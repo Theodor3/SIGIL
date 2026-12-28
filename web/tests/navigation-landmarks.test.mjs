@@ -53,6 +53,7 @@ before(async () => {
 const PAGES = [
   ["/", "Stock ideas"], ["/experiments", "Studies"], ["/performance", "Results"], ["/portfolio", "Portfolio"],
   ["/paper-league", "Paper league"],
+  ["/markets", "Markets"],
   ["/system", "System"], ["/dev-board", "Dev Board"], ["/research", "Company research"], ["/overview", "Previous overview"],
   ["/signals", "Signals"], ["/data", "Source health"], ["/compare", "Compare"], ["/lab", "Lab"],
 ];

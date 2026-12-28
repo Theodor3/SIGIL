@@ -213,6 +213,7 @@ export default function PaperLeague() {
       <Link aria-current={oil?"page":undefined} to="/paper-league?group=oil">Oil &amp; earnings</Link>
       <Link aria-current={pricing?"page":undefined} to="/paper-league?group=pricing">Priced in?</Link>
       <Link aria-current={regimes?"page":undefined} to="/paper-league?group=regimes">Market regimes</Link>
+      <Link to="/markets?view=books">Cross-asset replay</Link>
     </nav>
     {regimes?<Suspense fallback={<p role="status">Loading market regimes.</p>}><RegimeStudy/></Suspense>:
       pricing?<Suspense fallback={<p role="status">Loading the earnings study.</p>}><PricedIn/></Suspense>:

@@ -1,3 +1,7 @@
+@media (min-width:761px) and (max-width:1023px){
+  nav.dl-switch[aria-label="Paper competitions"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+  nav.dl-switch[aria-label="Paper competitions"] a{align-content:center}
+}
 .paper-lab{--pl-line:#2c3042;--pl-dim:#a3abc0;--pl-mint:#78e9c5;--pl-panel:#13151f;max-width:1300px;margin:0 auto 80px;font-size:14px;font-variant-numeric:tabular-nums;color:#e8eaf6;line-height:1.55}
 .paper-lab *{min-width:0}
 .paper-lab header{padding:12px 0 20px}

@@ -53,6 +53,9 @@ const PHONE = { width: 375, height: 812 };
 const DESKTOP = { width: 1280, height: 800 };
 async function openPage(viewport, path) {
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  await context.addInitScript(() => {
+    window.WebSocket = class { static OPEN = 1; readyState = 1; close() {} };
+  });
   contexts.push(context);
   const problems = { external: [], errors: [] };
   await context.route('**/*', route => {
@@ -88,7 +91,7 @@ async function eventually(read, expected, message) {
   assert.deepEqual(actual, expected, message ?? 'state did not settle before the deadline');
 }
 const moreText = async page => (await more(page).textContent()).replace(/\s+/g, ' ').trim();
-const ALL = ['/', '/experiments', '/performance', '/portfolio', '/paper-league', '/system', '/dev-board', '/research', '/overview', '/signals', '/data', '/compare', '/lab'];
+const ALL = ['/', '/experiments', '/performance', '/portfolio', '/paper-league', '/markets', '/system', '/dev-board', '/research', '/overview', '/signals', '/data', '/compare', '/lab'];
 
 test('desktop sidebar: named landmark, every page reachable by Tab in order, current page announced', async () => {
   const { page, problems } = await openPage(DESKTOP, '/system');
@@ -126,7 +129,7 @@ test('phone More menu: Escape closes it and returns focus to the More control', 
   const { page, problems } = await openPage(PHONE, '/');
   await more(page).focus(); await page.keyboard.press('Enter');
   await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
-  assert.equal((await focused(page))?.href, '/system');
+  assert.equal((await focused(page))?.href, '/markets');
   await page.keyboard.press('Escape');
   assert.equal(await menuOpen(page), false, 'Escape closes the menu');
   assert.equal((await focused(page))?.tag, 'summary', 'focus returns to More');

@@ -1,0 +1,123 @@
+.mb-books {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--mx-ink);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  line-height: 1.5;
+  container: book / inline-size;
+}
+.mb-books * { min-width: 0 }
+.mb-books :is(h2,h3,p,figure,dl,dt,dd) { margin: 0 }
+.mb-books :is(h2,h3) { font-weight: 650; letter-spacing: -.025em }
+.mb-books h2 { font-size: 23px; line-height: 1.3; padding-top: 3px }
+.mb-books h3 { font-size: 16px }
+.mb-books :is(p,figcaption,dt,summary,label) { color: var(--mx-muted); font-size: 13px }
+.mb-books p { margin-top: 8px }
+.mb-books .mb-label { font: 600 11px/1.4 ui-monospace,monospace; color: var(--mx-blue); text-transform: uppercase; letter-spacing: .08em }
+.mb-heading,.mb-controls,.mb-skip,.mb-key { display: flex; gap: 12px; align-items: center; flex-wrap: wrap }
+.mb-heading { justify-content: space-between }
+.mb-controls,.mb-skip { align-items: flex-end }
+.mb-skip { flex-wrap: nowrap; gap: 6px }
+.mb-books label { display: grid; gap: 4px; font-size: 12px }
+.mb-books select,.mb-skip button {
+  cursor: pointer;
+  color: var(--mx-ink);
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 38px;
+  border: 1px solid #35435b;
+  background: #192234;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.mb-skip button { width: 38px; padding: 0; font-size: 24px; line-height: 1 }
+.mb-skip button:disabled { opacity: .4; cursor: default }
+.mb-books :is(button,select,summary):focus-visible { outline: 2px solid var(--mx-blue); outline-offset: 2px }
+.mb-books .mb-standfirst { margin: 12px 0 18px }
+.mb-verdict { padding: 13px 16px; border-radius: 9px; background: #1c2a40; border-left: 2px solid var(--mx-blue); font-size: 14px }
+.mb-verdict strong { color: #acccff }
+.mb-compare { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px clamp(18px,3vw,44px); margin-top: 24px; align-items: start }
+.mb-key { color: var(--mx-muted); gap: 6px; font-size: 12px }
+.mb-key i { background: #737f96; border-radius: 2px; width: 12px; height: 7px }
+.mb-key i+i { margin-left: 7px; background: linear-gradient(90deg,var(--mx-down) 50%,var(--mx-up) 50%) }
+.mb-row,.mb-week {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 111px 1fr 75px;
+  gap: 6px;
+  padding: 0 8px;
+  align-items: center;
+  text-align: left;
+  font-size: 13px;
+  color: var(--mx-ink);
+  border: 1px solid transparent;
+  border-bottom-color: var(--mx-line);
+  background: transparent;
+  min-height: 50px;
+}
+.mb-books :is(button.mb-row,button.mb-week) { cursor: pointer }
+.mb-books :is(button.mb-row,button.mb-week):hover { background: #1c293c }
+.mb-books button[aria-pressed="true"] { background: #1c2b40; border-color: #314565; border-radius: 7px; box-shadow: inset 2px 0 var(--mx-blue) }
+.mb-row>:last-child,.mb-week>:nth-child(n+3) { text-align: right }
+.mb-axis { color: var(--mx-muted); font-size: 11px; margin-top: 10px; min-height: 31px }
+.mb-axis>div { display: flex; justify-content: space-between; position: relative }
+.mb-axis>div>span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%) }
+.mb-plot {
+  display: block;
+  align-self: stretch;
+  position: relative;
+  background: linear-gradient(to right,transparent calc(25% - .5px),#34415770 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),#34415770 75%,transparent calc(75% + .5px));
+}
+.mb-plot::before { content: ""; position: absolute; height: 100%; left: 50%; border-left: 1px solid #8192ae }
+.mb-plot i { position: absolute; display: block; border-radius: 2px; background: currentColor }
+.mb-plot .mb-before { bottom: calc(50% + 2px); height: 7px; color: #737f96 }
+.mb-plot .mb-after { top: calc(50% + 1px); height: 10px }
+.mb-books .mb-up { color: var(--mx-up) }
+.mb-books .mb-down { color: var(--mx-down) }
+.mb-reference { color: #d0d9e9; border-top: 1px solid #526179 }
+.mb-books figcaption { margin-top: 13px; font-size: 12px }
+.mb-focus { padding: 17px 19px; border-radius: 12px; background: #0f1520; border: 1px solid var(--mx-line) }
+.mb-focus h3 { font-size: 20px; margin-top: 3px }
+.mb-equity { font-size: 27px; font-weight: 600; letter-spacing: -.04em; margin-top: 10px }
+.mb-focus dl { margin-top: 10px }
+.mb-focus dl>div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--mx-line); padding: 7px 0; align-items: center }
+.mb-focus dd { text-align: right; font-size: 13px; font-weight: 550 }
+.mb-week { grid-template-columns: 1.35fr .6fr 1fr 1.12fr; min-height: 43px }
+.mb-week.mb-axis { min-height: 30px }
+.mb-review .mb-odds { font-size: 12px; margin-top: 12px }
+.mb-books details { margin-top: 20px; border-top: 1px solid var(--mx-line); padding-top: 12px }
+.mb-books summary { color: var(--mx-blue); cursor: pointer }
+.mb-books .mb-offset { min-height: 35px; grid-template-columns: 90px 1fr 84px }
+.mb-offset .mb-plot i { top: calc(50% - 5px); height: 10px }
+.mb-robust p { max-width: 86ch; margin-bottom: 14px }
+.mb-fixed { margin: 14px 0; padding: 14px 16px; border-radius: 10px; background: #101724 }
+.mb-fixed b { color: var(--mx-ink) }
+@container book (max-width: 815px) {
+  .mb-compare { grid-template-columns: 1fr }
+  .mb-books .mb-controls { width: 100%; display: grid; grid-template-columns: 1.3fr 1fr .8fr }
+}
+@container book (max-width: 535px) {
+  .mb-books h2 { font-size: 20px }
+  .mb-books .mb-controls { grid-template-columns: 1fr 1fr }
+  .mb-controls label:first-child { grid-column: 1/-1 }
+  .mb-books select { font-size: 12px; padding-inline: 6px }
+  .mb-row { grid-template-columns: 91px 1fr 57px; padding-inline: 4px; gap: 4px; font-size: 12px }
+  .mb-row.mb-axis { font-size: 10px }
+  .mb-focus { padding: 13px }
+  .mb-focus :is(dt,dd) { font-size: 12px }
+  .mb-week { font-size: 12px; grid-template-columns: 1.45fr .66fr 1fr 1.15fr; gap: 2px; padding-inline: 3px }
+  .mb-week.mb-axis { font-size: 10px }
+  .mb-skip { display: grid; width: 100%; grid-template-columns: 38px 1fr 38px }
+  .mb-books .mb-verdict { font-size: 13px; padding: 10px 12px }
+}
+@container book (max-width: 360px) {
+  .mb-row { grid-template-columns: 77px 1fr 52px; font-size: 11px; gap: 3px }
+  .mb-row.mb-axis,.mb-week.mb-axis { font-size: 9px }
+  .mb-week { font-size: 10px }
+  .mb-books .mb-offset { grid-template-columns: 65px 1fr 62px; font-size: 10px }
+  .mb-key { font-size: 11px }
+  .mb-books h3 { font-size: 15px }
+  .mb-focus h3 { font-size: 18px }
+}

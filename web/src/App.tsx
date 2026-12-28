@@ -8,6 +8,7 @@ const Overview = lazy(() => import("./pages/Overview"));
 const Signals = lazy(() => import("./pages/Signals"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
 const PaperLeague = lazy(() => import("./pages/PaperLeague"));
+const Markets = lazy(() => import("./pages/Markets"));
 const Research = lazy(() => import("./pages/Research"));
 const Compare = lazy(() => import("./pages/Compare"));
 const Data = lazy(() => import("./pages/Data"));
@@ -57,6 +58,7 @@ export default function App() {
           <Route path="data" element={<Data />} />
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="paper-league" element={<PaperLeague />} />
+          <Route path="markets" element={<Markets />} />
           <Route path="research" element={<Research />} />
           <Route path="compare" element={<Compare />} />
           <Route path="performance" element={<Performance />} />
