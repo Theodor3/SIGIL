@@ -18,6 +18,7 @@ type Summary = {strategy:Book; equity:number; returnPct:number; vsSpyPp:number; 
 type Signal = {asof:string; forecast:{ewmaShare:number;skillPct:number|null}; risk:{peerShockCount:number; oilCorrelation:number;oilResidualCorrelation:number|null};
   decisions:{ticker:string;sector:string;weight:number;movePct:number;baselinePct:number;reason:string;peerShock:boolean}[]};
 type Simulation = {dates:string[];curves:Record<Book,number[]>; standings:Summary[];reviews:Signal[];
+  pending:Partial<Record<Book,Record<string,number>>>;
   trades:{strategy:Book;decisionDate:string;date:string;ticker:string;reason:string;notional:number;cost:number;realized:number;targetWeight:number}[]};
 type Archive = Simulation & {roundDigest:string;locked:Signal;weights:Record<Book,Record<string,number>>;lockedUtc:string};
 type Feed = {state:string; asof:string|null;expected:string|null;checkedUtc:string|null;roundDigest:string;paperOnly:boolean;result:Simulation|null;pipelineEnabled?:boolean;rebalanceEnabled?:boolean};
@@ -61,6 +62,9 @@ function Results({sim}:{sim:Simulation}) {
   const [filter,setFilter]=useState("");
   const [limit,show]=useState(10);
   const row=sim.standings.find(s=>s.strategy===active)!;
+  const isStudy=active==="study"||active==="adaptive";
+  const fills=new Map(sim.trades.filter(t=>t.strategy===active).map(t=>[t.decisionDate,t.date]));
+  const reviews=sim.reviews.filter(s=>fills.has(s.asof)||(s.asof===sim.dates[sim.dates.length-1]&&sim.pending?.[active]));
   const trades=sim.trades.filter(t=>t.strategy===active&&t.ticker.includes(filter.toUpperCase().trim())).reverse();
   return <>
     <div className="pl-grid">
@@ -82,19 +86,22 @@ function Results({sim}:{sim:Simulation}) {
         {trades.length===0?<p>No trades match.</p>:trades.length>limit&&<button className="pl-btn" onClick={()=>show(limit+25)}>Show more</button>}
       </details>
     </section>
+    {isStudy&&reviews.length>0&&<Evidence key={active} items={reviews} book={active} fills={fills}/>}
   </>;
 }
 
-function Evidence({items}:{items:Signal[]}) {
+function Evidence({items,book,fills}:{items:Signal[];book?:Book;fills?:Map<string,string>}) {
   const [choice,choose]=useState("");
   const [all,expand]=useState(false);
   const s=items.find(z=>z.asof===choice)??items[items.length-1];
+  const opened=fills?.get(s.asof);
   const sorted=[...s.decisions].sort((a,b)=>b.weight-a.weight);
   const rows=all?sorted:[...sorted.slice(0,3),...sorted.slice(-3)];
   const skill=s.forecast.skillPct;
   return <section>
     <div className="pl-row"><h2>Why these weights?</h2><label>Signal close <select value={s.asof} onChange={e=>choose(e.target.value)}>
       {[...items].reverse().map(z=><option value={z.asof} key={z.asof}>{day(z.asof,true)}</option>)}</select></label></div>
+    <p>{book?books[book][0]:"Both study portfolios"} · {day(s.asof,true)} close · {opened?"Simulated at the "+day(opened,true)+" open":book?"Target for the next open · pending":"Locked starting targets"}</p>
     <div className="pl-notes">
       <p><Link to="/experiments/MOVE-SIZE-001">52 · Move size ↗</Link>
         The faster forecast had {skill==null?"no comparable error":Math.abs(skill).toFixed(2)+"% "+(skill>=0?"less":"more")+" squared error"} over 63 sessions. It gets {(100*s.forecast.ewmaShare).toFixed(1)}% of the blend. This predicts the size of a move, not its direction.</p>
@@ -128,13 +135,22 @@ function LongRun(){
   </section>;
 }
 
-function Dashboard({data,feed}:{data:Archive;feed:Feed|null}){
+function Dashboard({data,feed}:{data:Archive;feed:Feed|null|undefined}){
   const [mode,setMode]=useState<"replay"|"round"|"history"|null>(null);
   const valid=feed?.paperOnly===true&&feed.roundDigest===data.roundDigest?feed:null;
+  const [lastGood,remember]=useState<Feed|null>(null);
+  const stale=!!lastGood?.result&&(!valid?.result||(valid.asof??"")<(lastGood.asof??""));
+  const scored=stale?lastGood:valid;
   const status=valid?.state;
-  const current=valid?.result;
+  const current=scored?.result;
+  useEffect(()=>{
+    if(valid?.result&&!stale)remember(valid);
+    // Choose once. A polling failure must never replace a running test with history.
+    if(feed!==undefined)setMode(previous=>previous??(current?"round":"replay"));
+  },[feed,current,valid,stale]);
   const view=mode??(current?"round":"replay");
-  const warning=!valid?"Feed unavailable. The saved replay remains available.":status==="missing_config"?"Market data is unconfigured. No scoring yet.":
+  const warning=stale?"Refresh failed or behind. Showing the last verified scores.":feed===undefined?"Checking forward scores…":
+    !valid?"Feed unavailable. The saved replay remains available.":status==="missing_config"?"Market data is unconfigured. No scoring yet.":
     status==="partial"||status==="unavailable"?"Incomplete prices. Scores stop at the last complete session.":"";
   const sim=view==="round"?current:data;
   return <div className="paper-lab">
@@ -143,14 +159,16 @@ function Dashboard({data,feed}:{data:Archive;feed:Feed|null}){
       <p>Can sizing stocks by forecast risk beat buying them equally? Two study portfolios test the same rule with different trading frequencies.</p>
     </header>
     <div className="pl-status" role="status"><b>Dec 28 – Jan 28</b><span>{warning||(status==="complete"?"Round complete":current?"Scoring in progress":"Waiting for the first completed session")}</span>
-      <small>{valid?.asof?"Last open scored "+day(valid.asof,true):"No scored opens"} · IEX after 4:20 pm ET</small></div>
+      <small>{scored?.asof?"Last open scored "+day(scored.asof,true):warning?"Score unavailable":"No scored opens"} · IEX after 4:20 pm ET</small></div>
     <div className="pl-modes">{(["round","replay","history"] as const).map((v,i)=><button key={v} aria-pressed={view===v} onClick={()=>setMode(v)}>{["Forward test","2026 replay","Longer test"][i]}</button>)}</div>
     {view==="history"?<LongRun/>:<>
       <div className="pl-row pl-context"><b>{view==="round"?"Dec 28, 2026 – Jan 28, 2027":"Jul 10 – Dec 24, 2026"}</b><span>{view==="round"?"Opening marks · 21 intervals":"Retrospective · final close"}</span></div>
-      {sim?<Results key={view} sim={sim}/>:<section><h2>Starting allocations</h2><p>Locked {new Date(data.lockedUtc).toLocaleString("en-US",{timeZone:"America/New_York"})} ET. All seven begin in cash. No forward return is available yet.</p>
+      {sim?<Results key={view} sim={sim}/>:<>
+      <section><h2>Starting allocations</h2><p>Locked {new Date(data.lockedUtc).toLocaleString("en-US",{timeZone:"America/New_York"})} ET. {warning?"Initial targets only. Current scores could not be verified.":"All seven begin in cash. No forward return is available yet."}</p>
         {keys.map(k=><details key={k}><summary>{tag(k)}</summary><p>{books[k][2]}</p><p>{(k==="study"||k==="adaptive"?data.locked.decisions.map(r=>[r.ticker,r.weight] as const):Object.entries(data.weights[k])).map(([t,w])=>t+" "+(w*100).toFixed(2)+"%").join("  ·  ")}</p></details>)}
-      </section>}
-      <Evidence key={view} items={sim?.reviews??[data.locked]}/>
+      </section>
+      <Evidence items={[data.locked]}/>
+      </>}
     </>}
     <footer>Independent simulations using fractional units and 0.10% per purchase or sale. Signals use completed closes and trade at the next opening mark. The 5-day and 21-day schedules count trading sessions. No forced liquidation, leverage, short positions or broker orders. {view!=="history"&&"IEX adjusted daily bars from Alpaca. Prices can be revised. All 36 stocks were chosen retrospectively."}
       <details><summary>Scoring and account status</summary>
@@ -163,7 +181,7 @@ function Dashboard({data,feed}:{data:Archive;feed:Feed|null}){
 }
 
 export default function PaperLeague() {
-  const [data,setData]=useState<Archive|null>(null),[feed,setFeed]=useState<Feed|null>(null);
+  const [data,setData]=useState<Archive|null>(null),[feed,setFeed]=useState<Feed|null|undefined>(undefined);
   const [error,fail]=useState(false);
   useEffect(()=>{
     const ctrl=new AbortController();

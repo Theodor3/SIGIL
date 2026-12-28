@@ -28,12 +28,14 @@ test("paper-only dashboard, comparisons, ledger filters and missing data",async(
         }
         const path=url.pathname;
         if(path==="/api/auth/check")return route.fulfill({json:{authenticated:true,auth_required:true}});
+        if(path==="/api/paper-league"&&status==="down")return route.fulfill({status:503,body:"unavailable"});
         if(path==="/api/paper-league")return route.fulfill({json:{paperOnly:true,
           state:status,roundDigest:status==="wrong"?"mismatch":data.roundDigest,result:status==="partial"?data:null,asof:status==="partial"?data.dates.at(-1):null}});
         if(path.startsWith("/api/")){errors.push(path);return route.abort()}
         return route.fulfill({path:root+(path.startsWith("/assets/")?path.substring(1):"index.html")});
       });
       const page=await ctx.newPage();
+      if(width===1366)await page.clock.install();
       page.setDefaultTimeout(5000);
       page.on("pageerror",e=>errors.push(e.message));
       await page.goto(origin+"/paper-league");
@@ -42,7 +44,25 @@ test("paper-only dashboard, comparisons, ledger filters and missing data",async(
       await check();
       if(process.env.SIGIL_QA_OUT)await page.screenshot({path:process.env.SIGIL_QA_OUT+"/league-"+width+".png",fullPage:true});
       assert.equal(await page.locator("button.pl-rank").count(),7);
+      // A direct switch used to leave replay returns above the unscored round.
+      // Visiting the longer test first hid this reconciliation bug.
+      for (let cycle=0;cycle<2;cycle++) {
+        await page.getByText("Forward test",{exact:true}).click();
+        await page.getByText("Starting allocations").waitFor();
+        assert.equal(await page.locator("button.pl-rank").count(),0,"replay leaked into forward test");
+        assert.equal(await page.locator(".pl-curve, .pl-ticket").count(),0);
+        await page.getByText("2026 replay",{exact:true}).click();
+        assert.equal(await page.locator("button.pl-rank").count(),7);
+        assert.equal(await page.locator(".pl-curve").count(),1);
+      }
+      const signal=page.getByRole("combobox",{name:"Signal close"});
+      assert.equal(await signal.inputValue(),"2026-12-07");
+      await page.getByText(/Simulated at the Dec 8, 2026 open/).waitFor();
+      await page.locator('button.pl-rank').filter({hasText:"SPY"}).click();
+      assert.equal(await signal.count(),0);
       await page.locator('button.pl-rank').filter({hasText:"Study · 5 days"}).click();
+      assert.equal(await signal.inputValue(),"2026-12-21");
+      await page.getByText(/Simulated at the Dec 22, 2026 open/).waitFor();
       await page.getByRole("slider").press("Home");
       await page.getByText("Jul 9, 2026",{exact:true}).first().waitFor();
       await page.locator(".pl-ticket summary").click();
@@ -52,6 +72,7 @@ test("paper-only dashboard, comparisons, ledger filters and missing data",async(
       assert.equal(await page.locator(".pl-tickers>div").count(),36);
       await check();
       await page.getByText("Longer test",{exact:true}).click();
+      assert.equal(await page.locator(".pl-curve, .pl-ticket").count(),0);
       await page.getByLabel("Long-run metric").selectOption("2");
       await page.getByText("$203.39",{exact:true}).waitFor();
       await check();
@@ -64,6 +85,19 @@ test("paper-only dashboard, comparisons, ledger filters and missing data",async(
           status=state;
           await page.reload();
           await page.locator(".pl-status").filter({hasText:copy}).waitFor();
+          if(state==="partial"){
+            await page.getByText("Forward test",{exact:true}).click();
+            assert.equal(await page.locator("button.pl-rank").count(),7);
+            status="down";
+            await page.clock.fastForward(301000);
+            await page.getByText(/Showing the last verified scores/).waitFor();
+            assert.equal(await page.locator("button.pl-rank").count(),7);
+            assert.equal(await page.getByText("Forward test",{exact:true}).getAttribute("aria-pressed"),"true");
+            assert.equal(await page.getByText("Starting allocations").count(),0);
+            status="partial";
+            await page.clock.fastForward(301000);
+            await page.locator(".pl-status").filter({hasText:copy}).waitFor();
+          }
         }
       }
       assert.deepEqual(errors,[]);
