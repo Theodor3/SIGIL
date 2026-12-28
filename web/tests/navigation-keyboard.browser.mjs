@@ -88,7 +88,7 @@ async function eventually(read, expected, message) {
   assert.deepEqual(actual, expected, message ?? 'state did not settle before the deadline');
 }
 const moreText = async page => (await more(page).textContent()).replace(/\s+/g, ' ').trim();
-const ALL = ['/', '/experiments', '/performance', '/portfolio', '/system', '/dev-board', '/research', '/overview', '/signals', '/data', '/compare', '/lab'];
+const ALL = ['/', '/experiments', '/performance', '/portfolio', '/paper-league', '/system', '/dev-board', '/research', '/overview', '/signals', '/data', '/compare', '/lab'];
 
 test('desktop sidebar: named landmark, every page reachable by Tab in order, current page announced', async () => {
   const { page, problems } = await openPage(DESKTOP, '/system');
@@ -126,7 +126,7 @@ test('phone More menu: Escape closes it and returns focus to the More control', 
   const { page, problems } = await openPage(PHONE, '/');
   await more(page).focus(); await page.keyboard.press('Enter');
   await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
-  assert.equal((await focused(page))?.href, '/dev-board');
+  assert.equal((await focused(page))?.href, '/system');
   await page.keyboard.press('Escape');
   assert.equal(await menuOpen(page), false, 'Escape closes the menu');
   assert.equal((await focused(page))?.tag, 'summary', 'focus returns to More');
@@ -208,7 +208,7 @@ test('phone More menu: a pointer press that drops focus still activates what was
   await eventually(async () => (await focused(page))?.tag, 'summary');
   // Pressing the More control itself while an item has focus closes the menu once, without reopening it.
   await page.keyboard.press('Enter'); await page.keyboard.press('Tab');
-  assert.equal((await focused(page))?.href, '/system');
+  assert.equal((await focused(page))?.href, '/paper-league');
   await pressLikeSafari(page, more(page));
   await page.mouse.up();
   await eventually(() => menuOpen(page), false, 'the press toggles the menu closed rather than closing and reopening it');

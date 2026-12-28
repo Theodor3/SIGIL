@@ -8,6 +8,7 @@ const tabs: { to: string; label: string; icon: NavIconName }[] = [
   { to: "/experiments", label: "Studies", icon: "studies" },
   { to: "/performance", label: "Results", icon: "results" },
   { to: "/portfolio", label: "Portfolio", icon: "portfolio" },
+  { to: "/paper-league", label: "Paper league", icon: "compare" },
   { to: "/system", label: "System", icon: "system" },
   { to: "/dev-board", label: "Dev Board", icon: "board" },
   { to: "/research", label: "Company research", icon: "research" },

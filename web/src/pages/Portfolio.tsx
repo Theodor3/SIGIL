@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import EquityCurve from "../components/EquityCurve";
 import ExecutionQuality from "../components/ExecutionQuality";
@@ -191,6 +192,29 @@ function RatioCard({
   );
 }
 
+function executionNotice(response: Response, body: {
+  error?: string;
+  errors?: { error?: string }[];
+  message?: string;
+  skipped_reason?: string;
+}) {
+  if (!response.ok || body.error || body.skipped_reason) {
+    return [body.error || body.message || "Execution unconfirmed. Check paper orders.", body.errors?.[0]?.error]
+      .filter(Boolean).join(" · ");
+  }
+  return body.message || "Check paper fills before retrying.";
+}
+
+function unmatchedTickers(data: PortfolioData | null) {
+  if (!data) return [];
+  const delta = new Map<string, number>();
+  for (const p of data.positions ?? []) delta.set(p.ticker, p.qty);
+  for (const t of data.open_trades ?? []) {
+    delta.set(t.ticker, (delta.get(t.ticker) ?? 0) - t.shares);
+  }
+  return [...delta].filter(([, shares]) => shares !== 0).map(([ticker]) => ticker);
+}
+
 export default function Portfolio() {
   const [data, setData] = useState<PortfolioData | null>(null);
   const [risk, setRisk] = useState<RiskMetrics | null>(null);
@@ -209,6 +233,7 @@ export default function Portfolio() {
   const fetchPortfolio = useCallback(async () => {
     try {
       const res = await fetch("/api/portfolio");
+      if (!res.ok) throw new Error();
       setData(await res.json());
     } catch {
       /* ignore */
@@ -244,27 +269,20 @@ export default function Portfolio() {
       const res = await fetch("/api/portfolio/generate-targets", {
         method: "POST",
       });
-      setTargets(await res.json());
+      const body = await res.json();
+      if (!res.ok || body.error) {
+        setTargets(null);
+        setExecResult(body.error || "Could not generate targets.");
+        return;
+      }
+      setTargets(body);
       setTab("targets");
     } catch {
-      /* ignore */
+      setTargets(null);
+      setExecResult("Could not generate targets.");
     } finally {
       setGenerating(false);
     }
-  }
-
-  async function closeTrade(tradeId: number) {
-    try {
-      await fetch(`/api/portfolio/close/${tradeId}`, { method: "POST" });
-      await fetchPortfolio();
-    } catch {}
-  }
-
-  async function closeAllTrades() {
-    try {
-      await fetch("/api/portfolio/close-all", { method: "POST" });
-      await fetchPortfolio();
-    } catch {}
   }
 
   async function executeTargets() {
@@ -273,11 +291,11 @@ export default function Portfolio() {
     try {
       const res = await fetch("/api/portfolio/execute", { method: "POST" });
       const json = await res.json();
-      setExecResult(json.message || "Executed");
+      setExecResult(executionNotice(res, json));
       await fetchPortfolio();
       setTab("positions");
     } catch {
-      setExecResult("Execution failed");
+      setExecResult("Execution unconfirmed. Check paper orders before retrying.");
     } finally {
       setExecuting(false);
     }
@@ -287,10 +305,17 @@ export default function Portfolio() {
     setPreviewing(true);
     try {
       const res = await fetch("/api/portfolio/rebalance/preview", { method: "POST" });
-      setRebalance(await res.json());
+      const body = await res.json();
+      if (!res.ok || body.error) {
+        setRebalance(null);
+        setExecResult(body.error || "Could not preview the rebalance.");
+        return;
+      }
+      setRebalance(body);
       setTab("rebalance");
     } catch {
-      /* ignore */
+      setRebalance(null);
+      setExecResult("Could not preview the rebalance.");
     } finally {
       setPreviewing(false);
     }
@@ -302,12 +327,12 @@ export default function Portfolio() {
     try {
       const res = await fetch("/api/portfolio/rebalance/execute", { method: "POST" });
       const json = await res.json();
-      setExecResult(json.message || "Rebalanced");
+      setExecResult(executionNotice(res, json));
       setRebalance(null);
       await fetchPortfolio();
       setTab("positions");
     } catch {
-      setExecResult("Rebalance failed");
+      setExecResult("Rebalance unconfirmed. Check paper orders before retrying.");
     } finally {
       setRebalancing(false);
     }
@@ -318,6 +343,8 @@ export default function Portfolio() {
 
   const acct = data?.account;
   const stats = data?.stats;
+  const mismatches = unmatchedTickers(data);
+  const blocked = !acct || acct.is_demo || mismatches.length > 0 || executing || rebalancing;
 
   return (
     <div className="space-y-6">
@@ -325,6 +352,7 @@ export default function Portfolio() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold">Portfolio</h1>
+            <Link to="/paper-league" className="text-sm text-sigil-accent hover:underline">Compare paper strategies ↗</Link>
           <p className="text-sigil-muted text-sm mt-1">
             {acct?.is_demo ? "Demo Mode" : "Paper Trading"} — position sizing
             and trade execution
@@ -350,8 +378,15 @@ export default function Portfolio() {
         </div>
       </div>
 
+      {mismatches.length > 0 && (
+        <p role="alert" className="text-sm text-sigil-danger">
+          Execution paused. Open lot quantities differ from the paper broker for {mismatches.join(", ")}.
+          Review outstanding fills before rebalancing.
+        </p>
+      )}
+      {acct?.is_demo && <p className="text-sm text-sigil-muted">Demo prices are for previews only.</p>}
       {execResult && (
-        <div className="rounded-xl border border-sigil-accent/30 bg-sigil-accent/10 p-3 text-sm text-sigil-accent flex items-center justify-between">
+        <div role="status" className="rounded-xl border border-sigil-border bg-sigil-surface p-3 text-sm flex items-center justify-between">
           <span>{execResult}</span>
           <button
             onClick={() => setExecResult(null)}
@@ -380,12 +415,10 @@ export default function Portfolio() {
           <div className="text-sigil-muted text-xs uppercase tracking-wider mb-1">
             Holdings
           </div>
-          {/* broker positions are ground truth; DB open-trade count only
-              surfaces when it disagrees (reconciliation in flight) */}
           <div className="text-2xl font-bold">{data?.positions?.length ?? 0}</div>
           {stats != null && data != null && stats.open_count !== data.positions.length && (
             <div className="text-xs text-sigil-muted mt-1">
-              {stats.open_count} tracked trades — reconciling
+              {stats.open_count} open lots
             </div>
           )}
         </div>
@@ -484,12 +517,7 @@ export default function Portfolio() {
             <div className="rounded-xl border border-sigil-border bg-sigil-surface overflow-hidden overflow-x-auto">
               <div className="px-4 py-3 border-b border-sigil-border flex items-center justify-between">
                 <span className="text-sm font-semibold">Open Trades</span>
-                <button
-                  onClick={closeAllTrades}
-                  className="text-xs px-3 py-1 rounded-lg border border-sigil-danger/50 text-sigil-danger hover:bg-sigil-danger/10 transition-colors"
-                >
-                  Close All
-                </button>
+                <span className="text-xs text-sigil-muted">Exits require confirmed paper fills</span>
               </div>
               <table className="w-full text-sm">
                 <thead>
@@ -500,7 +528,6 @@ export default function Portfolio() {
                     <th className="text-right px-4 py-2">Entry</th>
                     <th className="text-left px-4 py-2">Regime</th>
                     <th className="text-left px-4 py-2">Opened</th>
-                    <th className="text-right px-4 py-2"></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -535,14 +562,6 @@ export default function Portfolio() {
                       <td className="px-4 py-2.5 text-sigil-muted text-xs">
                         {new Date(t.opened_at).toLocaleString()}
                       </td>
-                      <td className="px-4 py-2.5 text-right">
-                        <button
-                          onClick={() => closeTrade(t.id)}
-                          className="text-xs px-2 py-1 rounded border border-sigil-danger/40 text-sigil-danger hover:bg-sigil-danger/10 transition-colors"
-                        >
-                          Close
-                        </button>
-                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -551,8 +570,7 @@ export default function Portfolio() {
           ) : (
             <div className="rounded-xl border border-dashed border-sigil-border/50 bg-sigil-surface/50 p-8 text-center">
               <p className="text-sigil-muted text-sm">
-                No open positions. Click "Generate Targets" to create portfolio
-                targets from the latest pipeline run.
+                No open lots in the trade ledger.
               </p>
             </div>
           )}
@@ -577,7 +595,7 @@ export default function Portfolio() {
                 </div>
                 <button
                   onClick={executeTargets}
-                  disabled={executing}
+                  disabled={blocked}
                   className="px-4 py-2 rounded-lg bg-sigil-accent text-sigil-bg font-semibold text-sm
                              hover:bg-sigil-accent/90 disabled:opacity-50 transition-all"
                 >
@@ -826,7 +844,7 @@ export default function Portfolio() {
                   </div>
                   <button
                     onClick={executeRebalance}
-                    disabled={rebalancing}
+                    disabled={blocked}
                     className="px-6 py-2 rounded-lg bg-sigil-accent text-sigil-bg font-semibold text-sm
                                hover:bg-sigil-accent/90 disabled:opacity-50 transition-all"
                   >

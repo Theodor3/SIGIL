@@ -14,14 +14,21 @@ router = APIRouter(prefix="/api", tags=["pipeline"])
 _pipeline_running = False
 
 
-async def _run_pipeline_bg():
+async def _run_pipeline_bg() -> bool:
+    """Report a confirmed run to the scheduler and always release the busy flag."""
     global _pipeline_running
     try:
         async with async_session() as db:
-            await run_pipeline(db)
+            result = await run_pipeline(db)
+            if not isinstance(result, dict) or result.get("status") != "completed":
+                print("[pipeline] Background run did not confirm completion")
+                return False
             cache.clear()
+            return True
+        return False  # A session that suppressed an error did not complete the run.
     except Exception as e:
-        print(f"[pipeline] Background run failed: {e}")
+        print(f"[pipeline] Background run failed: {type(e).__name__}")
+        return False
     finally:
         _pipeline_running = False
 

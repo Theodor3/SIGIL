@@ -21,6 +21,12 @@ from api.routes.portfolio import router as portfolio_router
 from api.routes.research import router as research_router
 from api.routes.ws import router as ws_router
 from api.signals.registry import discover_signals
+from api.paper_feed import PaperFeed
+from research.paper_league import score as paper_score
+
+_round = paper_score.run.read(paper_score.ROUND)
+paper_score.check(_round)
+_paper_feed = PaperFeed(_round, paper_score.forward)
 
 _scheduler_task: asyncio.Task | None = None
 _equity_task: asyncio.Task | None = None
@@ -88,7 +94,7 @@ async def _scheduled_loop():
 
             import api.routes.pipeline as pipeline_mod
             if pipeline_mod._pipeline_running:
-                print("[scheduler] Pipeline already running, skipping")
+                raise RuntimeError("Refresh in progress, skipping this rebalance cycle")
             elif run_age_s is not None and run_age_s < interval_s:
                 print(f"[scheduler] Last pipeline ran {run_age_s / 3600:.1f}h ago — "
                       f"skipping run (interval {settings.pipeline_interval_hours}h)")
@@ -97,7 +103,8 @@ async def _scheduled_loop():
                 pipeline_mod._pipeline_running = True
                 print("[scheduler] Starting automatic pipeline run...")
                 try:
-                    await pipeline_mod._run_pipeline_bg()
+                    if await pipeline_mod._run_pipeline_bg() is not True:
+                        raise RuntimeError("Refresh did not complete, skipping this rebalance cycle")
                 except Exception:
                     pipeline_mod._pipeline_running = False
                     raise
@@ -317,12 +324,17 @@ async def lifespan(app: FastAPI):
     global _equity_task
     _equity_task = asyncio.create_task(_equity_loop())
 
-    yield
-
-    if _scheduler_task:
-        _scheduler_task.cancel()
-    if _equity_task:
-        _equity_task.cancel()
+    # Market-data-only grading runs even when automated broker actions are disabled.
+    paper_task = asyncio.create_task(_paper_feed.loop(settings.alpaca_api_key, settings.alpaca_secret_key))
+    try:
+        yield
+    finally:
+        paper_task.cancel()
+        if _scheduler_task:
+            _scheduler_task.cancel()
+        if _equity_task:
+            _equity_task.cancel()
+        await asyncio.gather(paper_task, return_exceptions=True)
 
 
 app = FastAPI(title="Sigil V2", version="0.1.0", lifespan=lifespan)
@@ -347,6 +359,16 @@ app.include_router(pipeline_router)
 app.include_router(data_router)
 app.include_router(dev_board_router)
 app.include_router(portfolio_router)
+
+
+@app.get("/api/paper-league")
+async def paper_league():
+    """Cached simulation only. Dashboard reads cannot start provider or order requests."""
+    return {"paperOnly": True, "roundDigest": _round["roundDigest"],
+            "pipelineEnabled": settings.auto_run_pipeline, "rebalanceEnabled": settings.auto_rebalance,
+            **_paper_feed.snapshot()}
+
+
 from api.routes.recovered_daily import create_router as create_recovery_router
 from api.research.recovery_files import load_recovery
 app.include_router(create_recovery_router(source_loader=load_recovery))

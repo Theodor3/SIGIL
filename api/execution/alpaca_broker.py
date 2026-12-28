@@ -1,4 +1,4 @@
-"""Alpaca broker bridge — paper/live trading via alpaca-py SDK."""
+"""Alpaca paper-only bridge via alpaca-py SDK."""
 from __future__ import annotations
 
 import asyncio
@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from api.config.settings import settings
+from api.execution.confirmed_fills import TERMINAL, Unconfirmed, amount, is_intent, order_id, status_of
 
 
 @dataclass
@@ -28,6 +29,7 @@ class Position:
     market_value: float
     unrealized_pnl: float
     unrealized_pnl_pct: float
+    qty_available: float | None = None
 
 
 @dataclass
@@ -37,7 +39,24 @@ class OrderResult:
     side: str
     qty: int
     status: str
-    filled_price: float | None = None
+    # The SDK may return numeric strings. Validate them before any ledger update.
+    filled_price: float | str | None = None
+    filled_qty: float | str | None = None
+    client_order_id: str | None = None
+
+
+def _snapshot(order):
+    """Use the ID, side, ticker, price and quantity from one broker response."""
+    return {
+        "order_id": order_id(order.id),
+        "client_order_id": order.client_order_id,
+        "qty": order.qty,
+        "ticker": order.symbol,
+        "side": status_of(order.side),
+        "status": status_of(order.status),
+        "filled_qty": order.filled_qty,
+        "filled_price": order.filled_avg_price,
+    }
 
 
 @dataclass
@@ -158,79 +177,48 @@ class AlpacaBroker:
                 market_value=float(p.market_value),
                 unrealized_pnl=float(p.unrealized_pl),
                 unrealized_pnl_pct=float(p.unrealized_plpc) * 100,
+                qty_available=float(p.qty_available) if getattr(p, "qty_available", None) is not None else None,
             )
             for p in positions
         ]
 
     async def submit_order(
         self, ticker: str, qty: int, side: str = "buy",
-        limit_price: float | None = None,
+        limit_price: float | None = None, *, client_order_id: str,
     ) -> OrderResult:
-        """Submit an order. With limit_price set, a DAY limit order is used —
-        a marketable limit (quote ± collar) fills like a market order in a
-        liquid name but can't be run over by a wide spread in a thin one."""
-        if self._demo:
-            import uuid
-            prices = await self.get_prices([ticker])
-            return OrderResult(
-                order_id=str(uuid.uuid4()),
-                ticker=ticker,
-                side=side,
-                qty=qty,
-                status="demo_filled",
-                filled_price=prices.get(ticker),
-            )
-        from alpaca.trading.requests import LimitOrderRequest, MarketOrderRequest
+        """Submit only a collared DAY limit with a durably recorded client ID."""
+        if (self._demo or not is_intent(client_order_id) or side not in {"buy", "sell"}
+                or type(qty) is not int or qty <= 0 or round(amount(limit_price), 2) <= 0):
+            raise Unconfirmed("Missing or invalid paper limit order intent")
+        from alpaca.trading.requests import LimitOrderRequest
         from alpaca.trading.enums import OrderSide, TimeInForce
         client = self._get_client()
-        order_side = OrderSide.BUY if side == "buy" else OrderSide.SELL
-        if limit_price and limit_price > 0:
-            request = LimitOrderRequest(
-                symbol=ticker,
-                qty=qty,
-                side=order_side,
-                time_in_force=TimeInForce.DAY,
-                limit_price=round(limit_price, 2),
-            )
-        else:
-            request = MarketOrderRequest(
-                symbol=ticker,
-                qty=qty,
-                side=order_side,
-                time_in_force=TimeInForce.DAY,
-            )
-        order = client.submit_order(request)
-        order_id = str(order.id)
-
-        # Poll for fill — market orders usually fill within seconds
-        filled_price = None
-        if order.filled_avg_price:
-            filled_price = float(order.filled_avg_price)
-        else:
-            for _ in range(10):
-                await asyncio.sleep(0.5)
-                updated = client.get_order_by_id(order_id)
-                if updated.filled_avg_price:
-                    filled_price = float(updated.filled_avg_price)
-                    order = updated
-                    break
-                if str(updated.status) in ("canceled", "expired", "rejected"):
-                    order = updated
-                    break
-
-        # Deliberately NOT substituting a quote for an unreported fill. Doing so
-        # fabricated a fill price that then fed the slippage average, measuring a
-        # quote against itself. reconcile_executions() backfills the real fill for up
-        # to 7 days, which is the correct mechanism; callers that need a number for
-        # P&L substitute one themselves and flag it.
-        return OrderResult(
-            order_id=order_id,
-            ticker=ticker,
-            side=side,
+        request = LimitOrderRequest(
+            client_order_id=client_order_id,
+            symbol=ticker,
             qty=qty,
-            status=str(order.status),
-            filled_price=filled_price,
+            side=OrderSide.BUY if side == "buy" else OrderSide.SELL,
+            time_in_force=TimeInForce.DAY,
+            limit_price=round(limit_price, 2),
         )
+        order = client.submit_order(request)
+        info = _snapshot(order)
+        if (info["ticker"] != ticker or info["side"] != side or amount(info["qty"]) != qty
+                or info["client_order_id"] != client_order_id):
+            raise Unconfirmed("Submitted order identity mismatch")
+        # A partial execution already has an average price. Continue polling
+        # until terminal, retaining the latest confirmed snapshot on timeout.
+        for _ in range(10):
+            if info["status"] in TERMINAL:
+                break
+            await asyncio.sleep(0.5)
+            updated = await self.get_order_fill(info["order_id"])
+            if (not updated or amount(updated["qty"]) != qty
+                    or any(updated[k] != info[k] for k in ("order_id", "client_order_id", "ticker", "side"))):
+                break
+            info = updated
+        info["qty"] = qty
+        return OrderResult(**info)
 
     async def get_quotes(self, tickers: list[str]) -> dict[str, Quote]:
         """Latest two-sided quotes, keyed by ticker.
@@ -294,7 +282,7 @@ class AlpacaBroker:
             return out
         except Exception as e:
             # No fabricated prices in live mode
-            print(f"[broker] Quote fetch failed for {len(tickers)} tickers: {e}")
+            print(f"[broker] Quote fetch failed for {len(tickers)} tickers ({type(e).__name__})")
             return {}
 
     async def get_prices(self, tickers: list[str]) -> dict[str, float]:
@@ -326,8 +314,7 @@ class AlpacaBroker:
             res = client.cancel_orders()
             return len(res or [])
         except Exception as e:
-            print(f"[broker] Cancel open orders failed: {e}")
-            return 0
+            raise Unconfirmed("Could not verify pending order cancellation") from e
 
     async def get_order_fill(self, order_id: str) -> dict | None:
         """Current status and fill data for one order. None if unavailable."""
@@ -335,15 +322,25 @@ class AlpacaBroker:
             return None
         try:
             client = self._get_client()
-            o = client.get_order_by_id(order_id)
-            return {
-                "status": str(o.status).split(".")[-1].lower(),
-                "filled_qty": float(o.filled_qty or 0),
-                "filled_price": float(o.filled_avg_price) if o.filled_avg_price else None,
-            }
+            o = (client.get_order_by_client_id(order_id) if is_intent(order_id)
+                 else client.get_order_by_id(order_id))
+            return _snapshot(o)
         except Exception as e:
-            print(f"[broker] Order lookup failed for {order_id}: {e}")
+            print(f"[broker] Order lookup failed ({type(e).__name__})")
             return None
+
+    async def has_open_orders(self) -> bool:
+        """A failed lookup must interrupt the plan, never mean zero pending."""
+        if self._demo:
+            return False
+        from alpaca.trading.requests import GetOrdersRequest
+        from alpaca.trading.enums import QueryOrderStatus
+        rows = self._get_client().get_orders(
+            filter=GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=1)
+        )
+        if not isinstance(rows, list):
+            raise Unconfirmed("Could not verify open orders")
+        return bool(rows)
 
     async def get_fills(self, max_orders: int = 3000) -> list[dict]:
         """All filled orders from account history, oldest data included via
@@ -418,7 +415,7 @@ class AlpacaBroker:
             clock = client.get_clock()
             return bool(clock.is_open)
         except Exception as e:
-            print(f"[broker] Market clock check failed: {e}")
+            print(f"[broker] Market clock check failed ({type(e).__name__})")
             return False
 
     async def seconds_until_market_open(self) -> float | None:
@@ -432,5 +429,5 @@ class AlpacaBroker:
                 return 0.0
             return max(0.0, (clock.next_open - clock.timestamp).total_seconds())
         except Exception as e:
-            print(f"[broker] Market clock check failed: {e}")
+            print(f"[broker] Market clock check failed ({type(e).__name__})")
             return None

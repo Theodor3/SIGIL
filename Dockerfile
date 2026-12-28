@@ -16,6 +16,9 @@ RUN pip install --no-cache-dir numpy pandas && \
 
 COPY api/ ./api/
 COPY research/dev_board/__init__.py research/dev_board/store.py ./research/dev_board/
+COPY research/paper_league/league.py research/paper_league/run.py research/paper_league/score.py research/paper_league/strategies.py research/paper_league/study_signals.py ./research/paper_league/
+COPY research/relationships_next/moves.py research/relationships_next/links.py ./research/relationships_next/
+COPY research/overnight/grouping.json ./research/overnight/
 COPY .swarm/board.json ./.swarm/board.json
 COPY alembic.ini ./
 COPY start.sh ./

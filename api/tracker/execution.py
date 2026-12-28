@@ -7,16 +7,21 @@ bill) the hour it happened instead of a day later by hand.
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+import asyncio
+from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.config.settings import settings
-from api.db.models import OrderExecution
+from api.db.models import OrderExecution, Trade
+from api.execution.confirmed_fills import (
+    TERMINAL, Unconfirmed, amount, apply_lots, fill_delta, is_intent, order_id, status_of,
+)
 
-TERMINAL_STATUSES = {"filled", "canceled", "cancelled", "expired", "rejected"}
-# Stop chasing fills for orders older than this — DAY orders are long dead
+# The single-worker app may reconcile concurrently with a manual request.
+execution_lock = asyncio.Lock()
+# Only legacy cost measurements expire. Never drop a pending ledger update.
 RECONCILE_WINDOW_DAYS = 7
 
 
@@ -49,20 +54,16 @@ def record_order(
     reason: str | None,
     planning_price: float | None,
     limit_price: float | None,
-    status: str,
-    filled_price: float | None,
     decision_quote=None,
     arrival_quote=None,
-    fill_is_synthetic: bool = False,
-) -> None:
-    """Stage an execution record for a just-submitted order (caller commits).
+) -> OrderExecution:
+    """Stage a paper intent for commit before submission.
 
     decision_quote is the two-sided quote the rebalance plan was built from;
     arrival_quote is the one taken immediately before the order went out. With both,
     cost splits into delay (market moved before we traded) and execution (how well we
     traded) instead of collapsing into a single figure dominated by the former.
     """
-    filled = filled_price if filled_price else None
     d_mid = decision_quote.mid if decision_quote else None
     a_mid = arrival_quote.mid if arrival_quote else None
 
@@ -83,7 +84,7 @@ def record_order(
         decision_quote.feed if decision_quote else None
     )
 
-    db.add(OrderExecution(
+    rec = OrderExecution(
         order_id=order_id,
         submitted_at=datetime.utcnow(),
         ticker=ticker,
@@ -92,70 +93,102 @@ def record_order(
         reason=reason,
         planning_price=planning_price,
         limit_price=limit_price,
-        status=status or "submitted",
-        filled_qty=float(shares) if filled else None,
-        filled_price=filled,
-        slippage_bps=shortfall_bps(side, planning_price, filled),
+        status="awaiting_ack" if is_intent(order_id) else "submitted",
+        filled_qty=0,
+        filled_price=None,
         decision_bid=decision_quote.bid if decision_quote else None,
         decision_ask=decision_quote.ask if decision_quote else None,
         decision_mid=d_mid,
         arrival_bid=arrival_quote.bid if arrival_quote else None,
         arrival_ask=arrival_quote.ask if arrival_quote else None,
         arrival_mid=a_mid,
-        arrival_at=(arrival_quote.ts if arrival_quote and arrival_quote.ts
+        arrival_at=(arrival_quote.ts.astimezone(timezone.utc).replace(tzinfo=None) if arrival_quote and arrival_quote.ts
                     else datetime.utcnow()),
         delay_bps=None if unreliable else shortfall_bps(side, d_mid, a_mid),
-        # Only meaningful against a real fill and a believable reference: a
-        # substituted price would measure a quote against itself, and a broken quote
-        # would measure the quote's error.
-        execution_bps=(None if (fill_is_synthetic or unreliable)
-                       else shortfall_bps(side, a_mid, filled)),
         spread_bps_at_arrival=arrival_quote.spread_bps if arrival_quote else None,
-        fill_is_synthetic=bool(fill_is_synthetic),
-        measurement_version=2,
+        fill_is_synthetic=False,
+        measurement_version=3,  # same shortfall math, quantity is also the applied ledger watermark
         quote_feed=feed,
         quote_unreliable=unreliable,
-    ))
+    )
+    db.add(rec)
+    return rec
+
+
+async def confirm_execution(db, rec, info, *, drivers=None, regime=None):
+    """Apply a cumulative confirmation once. Commit lots and totals together.
+
+    Older records may already have booked requested (even unfilled) shares.
+    Refresh their cost data only. Never replay those orders into the book.
+    """
+    if rec.status in TERMINAL:
+        return 0
+    try:
+        if is_intent(rec.order_id):
+            # This local key identifies an intent only. An exact SDK echo and
+            # a distinct broker UUID are required before any fill can be used.
+            if (info.get("client_order_id") != rec.order_id or info.get("ticker") != rec.ticker
+                    or info.get("side") != rec.side or amount(info.get("qty")) != rec.shares):
+                raise Unconfirmed("Order acknowledgment does not match saved intent")
+            rec.order_id = order_id(info.get("order_id"))
+            await db.flush()  # unique broker ID claimed before touching the ledger
+        qty, price = fill_delta(rec, info)
+        if qty and rec.measurement_version == 3:
+            lots = []
+            if rec.side == "sell":
+                rows = await db.execute(
+                    select(Trade)
+                    .where(Trade.ticker == rec.ticker, Trade.status == "open")
+                    .order_by(Trade.opened_at.asc(), Trade.id.asc())
+                    .with_for_update()
+                    .execution_options(populate_existing=True)
+                )
+                lots = rows.scalars().all()
+            apply_lots(db, Trade, lots, rec, qty, price, datetime.utcnow(), drivers, regime)
+    except Unconfirmed:
+        rec.status = "needs_review"
+        return 0
+    rec.status = status_of(info["status"])
+    if qty:
+        rec.filled_qty = (rec.filled_qty or 0) + qty
+        rec.filled_price = float(info["filled_price"])
+        rec.slippage_bps = shortfall_bps(rec.side, rec.planning_price, rec.filled_price)
+        rec.execution_bps = (None if rec.quote_unreliable
+                             else shortfall_bps(rec.side, rec.arrival_mid, rec.filled_price))
+        rec.fill_is_synthetic = False
+    return qty
 
 
 async def reconcile_executions(db: AsyncSession, broker) -> dict:
-    """Backfill fill prices for orders that weren't filled at submit time."""
-    cutoff = datetime.utcnow() - timedelta(days=RECONCILE_WINDOW_DAYS)
-    open_q = await db.execute(
-        select(OrderExecution)
-        .where(OrderExecution.filled_price.is_(None))
-        .where(~OrderExecution.status.in_(TERMINAL_STATUSES))
-        .where(OrderExecution.submitted_at >= cutoff)
-        .limit(200)
-    )
-    pending = open_q.scalars().all()
-    if not pending:
-        return {"reconciled": 0, "still_open": 0}
-
-    reconciled = still_open = 0
-    for rec in pending:
-        info = await broker.get_order_fill(rec.order_id)
-        if info is None:
-            still_open += 1
-            continue
-        rec.status = info["status"]
-        if info["filled_price"]:
-            rec.filled_price = info["filled_price"]
-            rec.filled_qty = info["filled_qty"] or rec.shares
-            rec.slippage_bps = shortfall_bps(rec.side, rec.planning_price, rec.filled_price)
-            # A real fill arrived, so the execution leg becomes measurable -- unless
-            # the arrival quote it would be measured against was never believable.
-            rec.execution_bps = (
-                None if rec.quote_unreliable
-                else shortfall_bps(rec.side, rec.arrival_mid, rec.filled_price)
-            )
-            rec.fill_is_synthetic = False
-            reconciled += 1
-        elif info["status"] not in TERMINAL_STATUSES:
-            still_open += 1
-
-    await db.commit()
-    return {"reconciled": reconciled, "still_open": still_open}
+    """Revisit partial and pending orders, including terminal cancellations with fills."""
+    async with execution_lock:
+        cutoff = datetime.utcnow() - timedelta(days=RECONCILE_WINDOW_DAYS)
+        open_q = await db.execute(
+            select(OrderExecution)
+            .where(~OrderExecution.status.in_(TERMINAL))
+            .where(or_(OrderExecution.measurement_version == 3,
+                       and_(OrderExecution.filled_price.is_(None), OrderExecution.submitted_at >= cutoff)))
+            .order_by(OrderExecution.id)
+            .limit(201)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        pending = open_q.scalars().all()
+        reconciled = 0
+        still_open = int(len(pending) > 200)
+        for rec in pending[:200]:
+            try:
+                lookup = rec.order_id if is_intent(rec.order_id) else order_id(rec.order_id)
+                info = await broker.get_order_fill(lookup)
+            except Unconfirmed:
+                info = None
+            if info and await confirm_execution(db, rec, info):
+                reconciled += 1
+            if rec.status not in TERMINAL:
+                still_open += 1
+        if pending:
+            await db.commit()
+        return {"reconciled": reconciled, "still_open": still_open}
 
 
 def _is_v2(rec) -> bool:
@@ -227,6 +260,7 @@ def _dollar_weighted(records, bps_attr: str, ref_attr: str = "arrival_mid") -> d
     usable = [
         r for r in records
         if getattr(r, bps_attr) is not None and getattr(r, ref_attr)
+        and (getattr(r, "measurement_version", None) != 3 or (r.filled_qty or 0) > 0)
     ]
     notional = sum(getattr(r, ref_attr) * (r.filled_qty or r.shares) for r in usable)
     dollars = sum(
@@ -252,7 +286,8 @@ def _aggregate_v2(records) -> dict:
     # the cost legs entirely -- their bps columns are NULL for new rows, but older
     # rows predate the flag and are caught by _row_unreliable instead.
     measurable = [r for r in records if not _row_unreliable(r)]
-    real_fills = [r for r in measurable if r.filled_price and not r.fill_is_synthetic]
+    real_fills = [r for r in measurable if r.filled_price and not r.fill_is_synthetic
+                  and (getattr(r, "measurement_version", None) != 3 or (r.filled_qty or 0) > 0)]
     # Delay needs a believable decision quote too, so it filters harder than execution
     delay = _dollar_weighted(
         [r for r in records if not _delay_unreliable(r)], "delay_bps", "decision_mid"

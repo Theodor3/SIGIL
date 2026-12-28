@@ -1,6 +1,7 @@
 """Portfolio & trading API routes."""
 from __future__ import annotations
 
+import asyncio
 from datetime import datetime
 from math import isfinite
 
@@ -13,12 +14,14 @@ from api.db import get_db
 from api.db.models import Trade
 from api.db.state import set_state
 from api.execution.alpaca_broker import AlpacaBroker
+from api.execution.confirmed_fills import TERMINAL, Unconfirmed, amount, arrival_limit, new_intent
 from api.execution.rebalancer import compute_rebalance
 from api.model.portfolio_inputs import UnsafePortfolioRun, latest_inputs, still_current
 
 router = APIRouter(prefix="/api/portfolio", tags=["portfolio"])
 
 _broker = AlpacaBroker()
+_rebalance_lock = asyncio.Lock()
 
 
 @router.get("")
@@ -190,61 +193,28 @@ async def execute_targets(db: AsyncSession = Depends(get_db)):
     return await rebalance_execute(db)
 
 
-async def reconcile_trades(db: AsyncSession) -> dict:
-    """Sync open DB trades to broker truth.
-
-    Historical bookkeeping bugs left trades open after the broker position
-    was sold (only the earliest trade per ticker got closed). Any open-trade
-    shares beyond what the broker actually holds were sold at some
-    unrecorded point: close them oldest-first (matching the FIFO sell
-    convention) with no exit price or P&L rather than inventing numbers.
-    Zero-share ghost trades are closed unconditionally.
-    """
+async def reconcile_trades(db: AsyncSession, *, expected_positions=None) -> dict:
+    """Apply confirmed fills, then report inventory drift without inventing exits."""
     if _broker.is_demo:
-        # Demo broker holds no positions — DB trades ARE the demo state
         return {"closed": 0, "reduced": 0, "skipped": "demo mode"}
 
-    positions = await _broker.get_positions()
-    broker_qty: dict[str, int] = {}
-    for p in positions:
-        broker_qty[p.ticker] = broker_qty.get(p.ticker, 0) + max(int(p.qty), 0)
-
-    open_q = await db.execute(
-        select(Trade).where(Trade.status == "open").order_by(Trade.opened_at.asc())
-    )
-    open_trades = open_q.scalars().all()
-
-    by_ticker: dict[str, list[Trade]] = {}
-    now = datetime.utcnow()
-    closed = reduced = 0
-
-    for trade in open_trades:
-        if (trade.shares or 0) <= 0:
-            trade.closed_at = now
-            trade.status = "closed"
-            closed += 1
-            continue
-        by_ticker.setdefault(trade.ticker, []).append(trade)
-
-    for ticker, trades in by_ticker.items():
-        excess = sum(t.shares or 0 for t in trades) - broker_qty.get(ticker, 0)
-        for trade in trades:  # oldest first
-            if excess <= 0:
-                break
-            take = min(trade.shares, excess)
-            if take >= trade.shares:
-                trade.closed_at = now
-                trade.status = "closed"
-                closed += 1
-            else:
-                trade.shares -= take
-                reduced += 1
-            excess -= take
-
-    await db.commit()
-    if closed or reduced:
-        print(f"[reconcile] Closed {closed} orphaned trades, reduced {reduced} to broker quantities")
-    return {"closed": closed, "reduced": reduced}
+    from api.tracker.execution import reconcile_executions
+    result = await reconcile_executions(db, _broker)
+    broker_qty = {p.ticker: p.qty for p in await _broker.get_positions()}
+    ledger_qty = {}
+    open_q = await db.execute(select(Trade).where(Trade.status == "open"))
+    for trade in open_q.scalars().all():
+        ledger_qty[trade.ticker] = ledger_qty.get(trade.ticker, 0) + (trade.shares or 0)
+    mismatches = [
+        {"ticker": t, "broker": broker_qty.get(t, 0), "ledger": ledger_qty.get(t, 0)}
+        for t in sorted(broker_qty.keys() | ledger_qty.keys())
+        if broker_qty.get(t, 0) != ledger_qty.get(t, 0) or broker_qty.get(t, 0) < 0
+    ]
+    changed = expected_positions is not None and broker_qty != {
+        symbol: pos["shares"] for symbol, pos in expected_positions.items()
+    }
+    return {**result, "closed": 0, "reduced": 0, "mismatches": mismatches,
+            "changed_since_plan": changed}
 
 
 @router.post("/reconcile")
@@ -254,6 +224,20 @@ async def reconcile_endpoint(db: AsyncSession = Depends(get_db)):
 
 
 async def rebuild_closed_trades(db: AsyncSession) -> dict:
+    """The legacy order summary omits partial expiries without a filled_at."""
+    from api.db.models import OrderExecution
+    if _rebalance_lock.locked():
+        return {"rebuilt": 0, "error": "Cannot rebuild during paper execution"}
+    async with _rebalance_lock:
+        tracked = await db.execute(
+            select(OrderExecution).where(OrderExecution.measurement_version >= 3).limit(1)
+        )
+        if tracked.scalar_one_or_none() is not None:
+            return {"rebuilt": 0, "error": "Legacy rebuild disabled for the confirmed-fill ledger"}
+        return await _rebuild_legacy_closed_trades(db)
+
+
+async def _rebuild_legacy_closed_trades(db: AsyncSession) -> dict:
     """Rebuild closed-trade history from the broker's fill log.
 
     The legacy closed rows are unreliable: duplicate phantom lots from the
@@ -408,13 +392,8 @@ async def _spy_series(start_date, end_date) -> tuple[list, list] | None:
 
 @router.get("/execution-quality")
 async def get_execution_quality(days: int = 30, db: AsyncSession = Depends(get_db)):
-    """Slippage and churn-cost stats: planning quote vs actual fill, per day
-    and cumulative. Reconciles any pending fills from the broker first."""
-    from api.tracker.execution import execution_quality, reconcile_executions
-    try:
-        await reconcile_executions(db, _broker)
-    except Exception as e:
-        print(f"[execution] Reconcile on view failed: {e}")
+    """Report recorded costs. Viewing this page must not mutate the trade ledger."""
+    from api.tracker.execution import execution_quality
     return await execution_quality(db, days=days)
 
 
@@ -512,66 +491,14 @@ async def equity_history(days: int = 30, db: AsyncSession = Depends(get_db)):
 
 @router.post("/close/{trade_id}")
 async def close_trade(trade_id: int, db: AsyncSession = Depends(get_db)):
-    """Close an open trade — fetch current price, compute P&L, update DB."""
-    trade = await db.get(Trade, trade_id)
-    if not trade:
-        return {"error": "Trade not found"}
-    if trade.status != "open":
-        return {"error": f"Trade already {trade.status}"}
-
-    prices = await _broker.get_prices([trade.ticker])
-    exit_price = prices.get(trade.ticker)
-    if not exit_price:
-        return {"error": f"Could not get price for {trade.ticker}"}
-
-    entry = trade.entry_price or exit_price
-    if trade.side == "long":
-        realized_pnl = (exit_price - entry) * trade.shares
-    else:
-        realized_pnl = (entry - exit_price) * trade.shares
-
-    trade.exit_price = exit_price
-    trade.realized_pnl = round(realized_pnl, 2)
-    trade.closed_at = datetime.utcnow()
-    trade.status = "closed"
-    await db.commit()
-
-    return {
-        "trade_id": trade.id,
-        "ticker": trade.ticker,
-        "exit_price": exit_price,
-        "realized_pnl": trade.realized_pnl,
-        "status": "closed",
-    }
+    """A local quote is not evidence of a paper sale."""
+    return {"error": "Ledger-only close disabled. A confirmed paper sell fill is required."}
 
 
 @router.post("/close-all")
 async def close_all_trades(db: AsyncSession = Depends(get_db)):
-    """Close all open trades at current market prices."""
-    open_q = await db.execute(select(Trade).where(Trade.status == "open"))
-    open_trades = open_q.scalars().all()
-    if not open_trades:
-        return {"message": "No open trades", "closed": 0}
-
-    tickers = list({t.ticker for t in open_trades})
-    prices = await _broker.get_prices(tickers)
-    closed = []
-    for trade in open_trades:
-        exit_price = prices.get(trade.ticker)
-        if not exit_price:
-            continue
-        entry = trade.entry_price or exit_price
-        if trade.side == "long":
-            trade.realized_pnl = round((exit_price - entry) * trade.shares, 2)
-        else:
-            trade.realized_pnl = round((entry - exit_price) * trade.shares, 2)
-        trade.exit_price = exit_price
-        trade.closed_at = datetime.utcnow()
-        trade.status = "closed"
-        closed.append({"ticker": trade.ticker, "pnl": trade.realized_pnl})
-
-    await db.commit()
-    return {"message": f"Closed {len(closed)} trades", "closed": len(closed), "trades": closed}
+    """Never mark unsold positions closed or generate new orders from this route."""
+    return {"error": "Ledger-only closes disabled. Confirmed paper sell fills are required.", "closed": 0}
 
 
 async def _build_rebalance_inputs(db: AsyncSession):
@@ -580,7 +507,19 @@ async def _build_rebalance_inputs(db: AsyncSession):
         inputs = await latest_inputs(db)
     except UnsafePortfolioRun as exc:
         return None, str(exc)
-    return await _price_rebalance(db, inputs)
+    result, error = await _price_rebalance(db, inputs)
+    if error:
+        return None, error
+    # No automatic retry or cancellation while an interrupted send is unresolved.
+    from api.db.models import OrderExecution
+    outstanding = await db.execute(
+        select(OrderExecution)
+        .where(OrderExecution.measurement_version == 3, ~OrderExecution.status.in_(TERMINAL))
+        .limit(1)
+    )
+    if outstanding.scalar_one_or_none() is not None:
+        return None, "Paper order pending. Reconcile the previous order before a new plan."
+    return result, None
 
 
 async def _price_rebalance(db, inputs):
@@ -769,6 +708,19 @@ async def rebalance_execute(db: AsyncSession = Depends(get_db)):
 
 
 async def _execute_rebalance(db, *, expected_inputs=None):
+    if _rebalance_lock.locked():
+        return {"error": "A rebalance is in progress", "skipped_reason": "busy", "orders": []}
+    async with _rebalance_lock:
+        try:
+            return await _execute_one_rebalance(db, expected_inputs=expected_inputs)
+        except Exception as exc:
+            await db.rollback()
+            print(f"[rebalance] Unable to verify paper execution ({type(exc).__name__})")
+            return {"error": "Execution unconfirmed. Review the paper account before retrying.",
+                    "skipped_reason": "verification_failed", "orders": []}
+
+
+async def _execute_one_rebalance(db, *, expected_inputs=None):
     # Refuse to trade outside the regular session, before cancelling anything or
     # planning. The scheduler already defers until the open, but it is not the only
     # caller -- this endpoint is also the Rebalance button, and a click at 06:37 ET
@@ -818,6 +770,18 @@ async def _execute_rebalance(db, *, expected_inputs=None):
     if not await still_current(db, inputs):
         return refuse("Run or watchlist changed during repricing")
 
+    if _broker.is_demo:
+        return refuse("Demo quotes cannot confirm paper executions")
+    if await _broker.has_open_orders():
+        return refuse("Open orders still unresolved after cancellation")
+    sync = await reconcile_trades(db, expected_positions=result["current_positions"])
+    if sync.get("still_open") or sync.get("mismatches"):
+        return refuse("Unresolved paper fills or inventory mismatch. Review reconciliation.")
+    if sync["changed_since_plan"]:
+        return refuse("Paper positions changed during reconciliation")
+    if not await still_current(db, inputs):
+        return refuse("Run or watchlist changed during reconciliation")
+
     plan = compute_rebalance(
         current_positions=result["current_positions"],
         target_weights=result["target_weights"],
@@ -839,87 +803,12 @@ async def _execute_rebalance(db, *, expected_inputs=None):
     errors = []
 
     collar = settings.order_limit_collar_pct
-
-    def _limit_for(ticker: str, side: str) -> float | None:
-        """Marketable limit, collared off the side the order will actually cross.
-
-        A buy lifts the ask and a sell hits the bid, so referencing the ask for both
-        put sell limits a spread too high: in any name whose spread exceeded the
-        collar, ask*(1-collar) sat above the bid and could not fill at all. Falls
-        back to the mid when only one side is quoted.
-        """
-        quote = result.get("quotes", {}).get(ticker)
-        mid = result["prices"].get(ticker) or 0
-        if side == "buy":
-            ref = (quote.ask if quote and quote.ask else None) or mid
-            return ref * (1 + collar) if ref > 0 else None
-        ref = (quote.bid if quote and quote.bid else None) or mid
-        return ref * (1 - collar) if ref > 0 else None
-
-    from api.tracker.execution import record_order
+    from api.tracker.execution import confirm_execution, execution_lock, record_order
 
     spread_skipped: list[dict] = []
-    # Orders traded despite an implausible quote. Their cost is not measurable against
-    # a reference that far from the real market, so they are excluded from the
-    # shortfall stats rather than allowed to corrupt them.
     unreliable_quotes: list[dict] = []
-
-    def _spread_too_wide(ticker: str, quote, side: str, reason: str) -> bool:
-        """Skip an order whose arrival spread is both wide AND believable.
-
-        Crossing a genuinely wide spread costs a fixed fraction of it, and no signal
-        in the book earns enough at 20d to pay a multi-hundred-bps toll.
-
-        The believability test is what makes this safe on the free Alpaca plan. Quotes
-        there come from IEX alone, and IEX's book for a mid-cap is routinely nothing
-        like the consolidated NBBO -- IMKTA, $1.74bn, quoted 2961bps against a real
-        spread of tens of bps. Blocking on that refused three of four intended buys in
-        a single cycle, which is worse than the cost it was trying to avoid. Past
-        implausible_spread_bps the quote is treated as broken, and the order proceeds:
-        the fill still lands at the real NBBO under Reg NMS, so a wrong quote makes
-        the limit permissive rather than dangerous.
-
-        Exits are exempt regardless. Refusing to sell could strand a position the
-        model wants out of indefinitely, and that is the one case worth paying for.
-        """
-        if quote is None or quote.spread_bps is None:
-            return False
-        if quote.spread_bps <= settings.max_spread_bps:
-            return False
-        if not quote.is_reliable:
-            unreliable_quotes.append({
-                "ticker": ticker,
-                "side": side,
-                "reason": reason,
-                "spread_bps": round(quote.spread_bps, 1),
-                "feed": quote.feed,
-            })
-            print(
-                f"[rebalance] {ticker} quoted {quote.spread_bps:.0f}bps on "
-                f"{quote.feed or 'unknown'} — beyond "
-                f"{settings.implausible_spread_bps:.0f}bps this reads as a broken "
-                "quote, not a real spread. Trading, and excluding it from cost stats."
-            )
-            return False
-        if reason == "exit":
-            print(
-                f"[rebalance] {ticker} spread {quote.spread_bps:.0f}bps exceeds "
-                f"{settings.max_spread_bps:.0f}bps but this is an exit — trading anyway"
-            )
-            return False
-        spread_skipped.append({
-            "ticker": ticker,
-            "side": side,
-            "reason": reason,
-            "spread_bps": round(quote.spread_bps, 1),
-            "feed": quote.feed,
-        })
-        print(
-            f"[rebalance] Skipping {side} {ticker} ({reason}): arrival spread "
-            f"{quote.spread_bps:.0f}bps over the {settings.max_spread_bps:.0f}bps "
-            f"ceiling ({quote.feed or 'unknown'} feed)"
-        )
-        return True
+    pending = []
+    available = amount(result["account"].cash)
 
     async def _arrival_quote(ticker: str):
         """Quote taken as late as possible before the order goes out. The gap between
@@ -928,176 +817,111 @@ async def _execute_rebalance(db, *, expected_inputs=None):
         try:
             return (await _broker.get_quotes([ticker])).get(ticker)
         except Exception as e:
-            print(f"[rebalance] Arrival quote failed for {ticker}: {e}")
+            print(f"[rebalance] Arrival quote failed for {ticker} ({type(e).__name__})")
             return None
 
-    # Sells first to free up cash
-    for order in plan.sells:
-        try:
-            sell_limit = _limit_for(order.ticker, "sell")
-            arrival = await _arrival_quote(order.ticker)
-            if _spread_too_wide(order.ticker, arrival, "sell", order.reason):
-                continue
-            res = await _broker.submit_order(
-                order.ticker, order.shares, "sell",
-                limit_price=sell_limit,
-            )
-            # P&L still needs a number when the broker reports no fill, but that
-            # substitute must not be measured as execution quality.
-            fill = res.filled_price or result["prices"].get(order.ticker)
-            record_order(
-                db,
-                order_id=res.order_id,
-                ticker=order.ticker,
-                side="sell",
-                shares=order.shares,
-                reason=order.reason,
-                planning_price=result["prices"].get(order.ticker),
-                limit_price=sell_limit,
-                status=res.status,
-                filled_price=res.filled_price,
-                decision_quote=result.get("quotes", {}).get(order.ticker),
-                arrival_quote=arrival,
-                fill_is_synthetic=not res.filled_price,
-            )
-
-            # Walk ALL open DB trades for this ticker (there can be several
-            # from older execute paths) — exits close every one of them,
-            # trims reduce FIFO by the sold share count.
-            trade_q = await db.execute(
-                select(Trade)
-                .where(Trade.ticker == order.ticker, Trade.status == "open")
-                .order_by(Trade.opened_at.asc())
-            )
-            open_trades = trade_q.scalars().all()
-            remaining = order.shares
-            for trade in open_trades:
-                trade_shares = trade.shares or 0
-                if order.reason == "exit":
-                    take = trade_shares
+    # Predicted proceeds size a proposal only. Never use them to fund a buy.
+    # Stop on ambiguous outcomes, commit each broker reply separately, and
+    # leave the rest of the plan for a fresh run after reconciliation.
+    for side, orders in (("sell", plan.sells), ("buy", plan.buys)):
+        if errors or pending:
+            break
+        for order in orders:
+            ticker = order.ticker
+            try:
+                if settings.require_market_hours and not await _broker.is_market_open():
+                    raise Unconfirmed("Market closed or clock unavailable")
+                if side == "buy":
+                    available = min(available, amount((await _broker.get_account()).cash))
                 else:
-                    if remaining <= 0:
-                        break
-                    take = min(trade_shares, remaining)
-                    remaining -= take
-                if take >= trade_shares:
-                    entry = trade.entry_price or fill or 0
-                    trade.exit_price = fill
-                    trade.realized_pnl = round(((fill or entry) - entry) * trade_shares, 2)
-                    trade.closed_at = datetime.utcnow()
-                    trade.status = "closed"
-                else:
-                    trade.shares = trade_shares - take
+                    held = [p for p in await _broker.get_positions() if p.ticker == ticker]
+                    if (len(held) != 1 or held[0].side != "long"
+                            or held[0].qty != result["current_positions"][ticker]["shares"]
+                            or order.shares > held[0].qty
+                            or order.shares > amount(held[0].qty_available)):
+                        raise Unconfirmed("Long inventory changed or shares are unavailable")
+                arrival = await _arrival_quote(ticker)
+                if arrival and not arrival.is_reliable:
+                    unreliable_quotes.append({"ticker": ticker, "side": side, "reason": order.reason})
+                limit = arrival_limit(arrival, ticker, side, collar)
+                if arrival.spread_bps > settings.max_spread_bps and order.reason != "exit":
+                    spread_skipped.append({
+                        "ticker": ticker, "side": side, "reason": order.reason,
+                        "spread_bps": round(arrival.spread_bps, 1), "feed": arrival.feed,
+                    })
+                    continue
+                if side == "buy" and order.shares * amount(limit) > available:
+                    raise Unconfirmed("Insufficient confirmed cash at limit price")
+                async with execution_lock:
+                    # Commit a unique client ID before crossing the process boundary.
+                    # Recovery queries that ID and never resends the order.
+                    intent = new_intent()
+                    rec = record_order(
+                        db, order_id=intent, ticker=ticker, side=side,
+                        shares=order.shares, reason=order.reason,
+                        planning_price=result["prices"].get(ticker), limit_price=limit,
+                        decision_quote=result.get("quotes", {}).get(ticker), arrival_quote=arrival,
+                    )
+                    await db.commit()
+                    res = await _broker.submit_order(
+                        ticker, order.shares, side, limit_price=limit, client_order_id=intent,
+                    )
+                    target = next((t for t in result["targets"] if t.ticker == ticker), None)
+                    qty = await confirm_execution(
+                        db, rec, vars(res), drivers=target.signal_scores if target else {}, regime=regime,
+                    )
+                    outcome = {
+                        "ticker": ticker, "side": side, "shares": qty, "requested_shares": order.shares,
+                        "reason": order.reason, "order_id": rec.order_id, "status": rec.status,
+                        "filled_price": rec.filled_price,
+                    }
+                    await db.commit()
+                if qty:
+                    executed.append(outcome)
+                    value = qty * amount(outcome["filled_price"])
+                    available += value if side == "sell" else -value
+                if outcome["status"] not in TERMINAL:
+                    pending.append(outcome)
+                    break
+                if qty != order.shares:
+                    errors.append({**outcome, "error": "Order ended without a complete fill"})
+                    break
+            except Exception as exc:
+                await db.rollback()
+                message = (str(exc) if isinstance(exc, Unconfirmed)
+                           else "Order outcome unknown. Check paper fills before retrying.")
+                errors.append({"ticker": ticker, "side": side, "error": message})
+                break
 
-            executed.append({
-                "ticker": order.ticker,
-                "side": "sell",
-                "shares": order.shares,
-                "reason": order.reason,
-                "order_id": res.order_id,
-                "status": res.status,
-                "filled_price": res.filled_price,
-            })
-        except Exception as e:
-            errors.append({"ticker": order.ticker, "side": "sell", "error": str(e)})
-
-    # Then buys
-    for order in plan.buys:
-        try:
-            buy_limit = _limit_for(order.ticker, "buy")
-            arrival = await _arrival_quote(order.ticker)
-            if _spread_too_wide(order.ticker, arrival, "buy", order.reason):
-                continue
-            res = await _broker.submit_order(
-                order.ticker, order.shares, "buy",
-                limit_price=buy_limit,
-            )
-            record_order(
-                db,
-                order_id=res.order_id,
-                ticker=order.ticker,
-                side="buy",
-                shares=order.shares,
-                reason=order.reason,
-                planning_price=result["prices"].get(order.ticker),
-                limit_price=buy_limit,
-                status=res.status,
-                filled_price=res.filled_price,
-                decision_quote=result.get("quotes", {}).get(order.ticker),
-                arrival_quote=arrival,
-                fill_is_synthetic=not res.filled_price,
-            )
-            if order.reason == "new":
-                target_match = next(
-                    (t for t in result["targets"] if t.ticker == order.ticker), None
-                )
-                trade = Trade(
-                    opened_at=datetime.utcnow(),
-                    ticker=order.ticker,
-                    side="long",
-                    entry_price=res.filled_price,
-                    shares=order.shares,
-                    signal_drivers=target_match.signal_scores if target_match else {},
-                    regime_at_entry=regime,
-                    status="open",
-                )
-                db.add(trade)
-            else:
-                # Adding to existing position — update share count
-                trade_q = await db.execute(
-                    select(Trade)
-                    .where(Trade.ticker == order.ticker, Trade.status == "open")
-                    .order_by(Trade.opened_at.asc())
-                    .limit(1)
-                )
-                trade = trade_q.scalar_one_or_none()
-                if trade:
-                    trade.shares += order.shares
-
-            executed.append({
-                "ticker": order.ticker,
-                "side": "buy",
-                "shares": order.shares,
-                "reason": order.reason,
-                "order_id": res.order_id,
-                "status": res.status,
-                "filled_price": res.filled_price,
-            })
-        except Exception as e:
-            errors.append({"ticker": order.ticker, "side": "buy", "error": str(e)})
-
-    await db.commit()
-    await set_state(db, "last_rebalance_at", datetime.utcnow().isoformat())
-
-    # Sweep up any orphaned open trades now that orders are placed
-    try:
-        await reconcile_trades(db)
-    except Exception as e:
-        print(f"[reconcile] Post-rebalance reconcile failed: {e}")
+    if executed and not pending and not errors:
+        await set_state(db, "last_rebalance_at", datetime.utcnow().isoformat())
 
     sell_count = sum(1 for o in executed if o["side"] == "sell")
     buy_count = sum(1 for o in executed if o["side"] == "buy")
-    msg = f"Rebalanced: {sell_count} sells, {buy_count} buys"
+    msg = f"Confirmed fills: {sell_count} sells, {buy_count} buys"
     if plan.skipped:
         msg += f", {len(plan.skipped)} within tolerance"
     if spread_skipped:
         msg += f", {len(spread_skipped)} on a spread over {settings.max_spread_bps:.0f}bps"
     if unreliable_quotes:
-        msg += f", {len(unreliable_quotes)} on an unreliable quote (traded, not measured)"
+        msg += f", {len(unreliable_quotes)} unreliable quotes (not traded)"
     if errors:
         msg += f", {len(errors)} errors"
+    if pending:
+        msg += f", {len(pending)} awaiting reconciliation"
 
     return {
         "message": msg,
         "is_demo": _broker.is_demo,
         "orders": executed,
+        "pending": pending,
+        **({"error": msg, "skipped_reason": "incomplete_execution"} if pending or errors else {}),
         "errors": errors,
         "skipped": plan.skipped,
         # Names the spread ceiling kept us out of. Surfaced rather than dropped:
         # a name skipped every cycle is a name the model wants but cannot be traded
         # economically, which is worth knowing.
         "spread_skipped": spread_skipped,
-        # Traded, but the quote was too far from the real market to measure against.
-        # A long list here means the data plan, not the market, is the constraint.
+        # Unusable prices now stop the plan before submission.
         "unreliable_quotes": unreliable_quotes,
     }
