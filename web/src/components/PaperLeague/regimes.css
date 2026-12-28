@@ -1,0 +1,168 @@
+.rg-study {
+  --rg-high: #74e7d3;
+  --rg-low: #b9a3ff;
+  --rg-dim: #b1bbd1;
+  --rg-fill: #1b2031;
+}
+.rg-study header a, .rg-study .rg-links, .rg-meta, .rg-controls-note { font-size: 13px }
+.rg-study section[id] { scroll-margin-top: 72px }
+.rg-study h3 { font-weight: 650; line-height: 1.4 }
+.rg-links, .rg-key, .rg-picker, .rg-step, .rg-controls, .rg-mix>div {
+  display: flex;
+  gap: 10px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rg-study [data-state=high] { color: var(--rg-high) }
+.rg-study [data-state=low] { color: var(--rg-low) }
+.rg-study [data-state] i { background: currentColor }
+.rg-study [data-state=low] i { border-radius: 1px }
+.rg-picker { gap: 5px; padding: 4px; margin-top: 15px; border-radius: 11px; width: fit-content; background: #0d1019 }
+.rg-picker button {
+  border: 1px solid transparent;
+  padding: 9px 15px;
+  font-weight: 600;
+  color: var(--rg-dim);
+  font-size: 13px;
+  border-radius: 8px;
+}
+.rg-picker button:hover, .rg-step button:hover { background: #272e41 }
+.rg-picker button[aria-pressed=true] { background: #233c40; color: #92fae5; border-color: #365653 }
+.rg-study .rg-rule { margin-top: 14px; max-width: 98ch }
+.rg-takeaway { margin-top: 12px; padding: 12px 15px; background: #172931; color: #c3d7e6; border-left: 2px solid var(--rg-high); border-radius: 0 9px 9px 0 }
+.rg-takeaway b { color: var(--rg-high) }
+.rg-figure { margin: 17px 0; border-top: 1px solid var(--pl-line); padding-top: 19px }
+.rg-key, .rg-row, .rg-series .pl-row { font-size: 13px }
+.rg-study figcaption, .rg-meta, .rg-dates, .rg-controls-note { color: var(--rg-dim) }
+.rg-study figcaption { font-size: 12px; margin-top: 10px }
+.rg-panels { display: grid; grid-template-columns: 25fr 19fr; gap: 32px; margin: 18px 0 }
+.rg-plot {
+  display: flex;
+  height: 252px;
+  position: relative;
+  margin: 16px 0 9px 28px;
+}
+.rg-grid {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed #40465e;
+  pointer-events: none;
+}
+.rg-zero { border-top: 1px solid #7989ab }
+.rg-grid>span {
+  color: var(--pl-dim);
+  position: absolute;
+  right: calc(100% + 5px);
+  transform: translateY(-50%);
+  font-size: 11px;
+}
+.rg-quarter { flex: 1; position: relative; border-radius: 5px }
+.rg-quarter>span {
+  display: block;
+  position: absolute;
+  left: 15%;
+  width: 70%;
+  border-radius: 2px;
+  background-color: currentColor;
+  min-height: 1px;
+}
+.rg-quarter[data-state=low]>span {
+  background-image: repeating-linear-gradient(135deg, transparent 0px, transparent 3px, #21143a55 3px, #21143a55 5px);
+}
+.rg-quarter:hover { background: #ffffff0d }
+.rg-quarter[aria-pressed=true] { background: #ffffff16; box-shadow: inset 0 0 0 1px #91a1be }
+.rg-quarter[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  border: 4px solid transparent;
+  border-top-color: #fff;
+  transform: translateX(-50%);
+}
+.rg-series .rg-dates { margin-left: 28px; font-size: 11px }
+.rg-inspect {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  border-radius: 10px;
+  padding: 10px 13px;
+  background: var(--rg-fill);
+}
+.rg-step { gap: 8px; flex-wrap: nowrap }
+.rg-step b { width: 66px; text-align: center }
+.rg-step button {
+  border-radius: 8px;
+  background: #242b40;
+  width: 36px;
+  height: 36px;
+  line-height: 30px;
+  font-size: 22px;
+}
+.rg-step button:disabled { opacity: .35; cursor: default }
+.rg-inspect [aria-live] {
+  display: flex;
+  justify-content: space-between;
+  flex: 1 1 450px;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  color: var(--rg-dim);
+  font-size: 13px;
+}
+.rg-inspect [aria-live] b { color: #fff }
+.rg-overview>div, .rg-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--pl-line);
+}
+.rg-row b { text-align: right }
+.rg-row+small, .rg-overview small { display: block; margin-top: 5px }
+.rg-overview>div { grid-template-columns: 1fr repeat(2, 99px); text-align: right; font-size: 13px }
+.rg-overview>div>:first-child { text-align: left }
+.rg-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(20px, 4vw, 54px); margin: 18px 0 }
+.rg-mix { padding: 15px 17px; margin: 14px 0; background: linear-gradient(110deg, #1f2b36, #202337); border-radius: 12px }
+.rg-mix>div { font-size: 13px; margin-top: 10px; gap: 10px 28px }
+.rg-mix b { display: block; font-size: 19px; line-height: 1.4 }
+.rg-study .rg-mix p { max-width: 92ch; margin-bottom: 0; color: #c4cde0; font-size: 13px }
+.rg-controls { gap: 12px }
+.rg-controls label { display: grid; gap: 4px; font-size: 12px }
+.rg-controls select { max-width: 100%; min-height: 38px }
+.rg-replay h3 { margin-bottom: 3px }
+.rg-balance { margin-top: 9px; font-size: 24px; font-weight: 600; letter-spacing: -.02em }
+.rg-balance span { color: var(--rg-dim); font-size: 14px; font-weight: 500; margin-left: 6px; letter-spacing: normal }
+.rg-controls-note b { color: #e8eaf6 }
+@media(max-width: 960px) {
+  .rg-panels { grid-template-columns: 1fr; gap: 16px }
+  .rg-plot { height: 180px }
+}
+@media(max-width: 740px) {
+  .rg-pair { grid-template-columns: minmax(0,1fr) }
+  .rg-picker { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .rg-picker button { font-size: 12px; padding-inline: 4px }
+  .rg-overview>div { grid-template-columns: 1fr repeat(2, 65px); font-size: 12px }
+  .rg-row { font-size: 12px }
+  .rg-study .rg-inspect { justify-content: center }
+}
+@media(max-width: 480px) {
+  .rg-study .rg-key, .rg-series .pl-row { font-size: 12px; gap: 6px 12px }
+  .rg-links { gap: 6px 12px }
+  .rg-plot { height: 150px }
+  .rg-controls, .rg-inspect [aria-live] { display: grid; width: 100%; text-align: center; justify-content: stretch }
+  .rg-controls { text-align: left; grid-template-columns: 1fr 1fr }
+  .rg-controls select { font-size: 12px; padding: 7px 4px; width: 100% }
+  .rg-overview>div { gap: 5px }
+  .rg-overview b { overflow-wrap: anywhere }
+  .rg-mix { padding: 11px 12px }
+  .rg-mix b { font-size: 17px }
+  .rg-row { grid-template-columns: minmax(0,1fr) minmax(0,max-content) }
+  .rg-row b { max-width: 112px }
+  .rg-row small { display: block }
+}
+@media(max-width: 370px) {
+  .rg-controls { grid-template-columns: 1fr }
+  .rg-overview small { font-size: 11px }
+}

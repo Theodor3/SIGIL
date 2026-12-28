@@ -2,7 +2,7 @@
 .dl-switch a,.dl-picker button{font-weight:600;font-size:14px;padding:9px 14px;border-radius:8px;transition:background-color .15s;color:#b2bbcf}
 .dl-switch a:hover,.dl-picker button:hover{background:#252c3d}
 .dl-switch a[aria-current=page]{background:#253b3c;color:#91f6db}
-@media(max-width:620px){.dl-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}.dl-switch a{align-content:center}}
+@media(max-width:760px){.dl-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}.dl-switch a{align-content:center}.dl-switch a:last-child:nth-child(odd){grid-column:1/-1}}
 .dl .pl-modes{margin:3px 0 16px;justify-content:flex-start;gap:28px}
 .dl-picker{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .dl-picker button{border:1px solid #35394a}

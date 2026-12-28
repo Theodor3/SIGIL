@@ -7,6 +7,7 @@ import longer from "../components/PaperLeague/long.json";
 import "../components/PaperLeague/styles.css";
 
 const PricedIn = lazy(() => import("../components/PaperLeague/PricedIn"));
+const RegimeStudy = lazy(() => import("../components/PaperLeague/RegimeStudy"));
 
 const books = {
   study:["Study · 21 days","#76eed2","Size all 36 stocks using expected move size and correlation. Reset every 21 sessions."],
@@ -189,6 +190,7 @@ export default function PaperLeague() {
   const signals=params.get("group")==="signals";
   const oil=params.get("group")==="oil";
   const pricing=params.get("group")==="pricing";
+  const regimes=params.get("group")==="regimes";
   const [data,setData]=useState<Archive|null>(null),[feed,setFeed]=useState<Feed|null|undefined>(undefined);
   const [error,fail]=useState(false);
   useEffect(()=>{
@@ -206,12 +208,14 @@ export default function PaperLeague() {
   },[]);
   return <>
     <nav className="dl-switch" aria-label="Paper competitions">
-      <Link aria-current={!signals&&!oil&&!pricing?"page":undefined} to="/paper-league">Risk &amp; momentum</Link>
+      <Link aria-current={!signals&&!oil&&!pricing&&!regimes?"page":undefined} to="/paper-league">Risk &amp; momentum</Link>
       <Link aria-current={signals?"page":undefined} to="/paper-league?group=signals">Signal contest</Link>
       <Link aria-current={oil?"page":undefined} to="/paper-league?group=oil">Oil &amp; earnings</Link>
       <Link aria-current={pricing?"page":undefined} to="/paper-league?group=pricing">Priced in?</Link>
+      <Link aria-current={regimes?"page":undefined} to="/paper-league?group=regimes">Market regimes</Link>
     </nav>
-    {pricing?<Suspense fallback={<p role="status">Loading the earnings study.</p>}><PricedIn/></Suspense>:
+    {regimes?<Suspense fallback={<p role="status">Loading market regimes.</p>}><RegimeStudy/></Suspense>:
+      pricing?<Suspense fallback={<p role="status">Loading the earnings study.</p>}><PricedIn/></Suspense>:
       oil?<OilStudy/>:signals?<Directional feed={feed?.paperOnly===true?feed.directional:undefined}/>:
       error?<p role="alert">Unable to load the paper replay. Reload to retry.</p>:
       data?<Dashboard data={data} feed={feed}/>:<p role="status">Loading portfolios…</p>}
