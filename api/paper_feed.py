@@ -100,7 +100,7 @@ def _aligned(response, names, warmup, days):
 class PaperFeed:
     """One background writer, snapshot-only readers. Never refresh on a GET."""
 
-    def __init__(self, spec, scorer):
+    def __init__(self, spec, scorer, *, energy_proxies=False):
         names = spec["names"]
         if (not isinstance(names, list) or len(names) != 37 or "SPY" not in names
                 or any(not isinstance(name, str) or not re.fullmatch(r"[A-Z]{1,5}", name)
@@ -108,6 +108,13 @@ class PaperFeed:
                 or spec["sessions"] != _SESSIONS or ("warmup" in spec and spec["warmup"] != _WARMUP)):
             raise ValueError("Unexpected paper round")
         self._spec = deepcopy(spec)
+        # Never let an absent ETF remove a mark from the original competition.
+        # Only the separate directional instance requests the two fixed proxies.
+        self._names = list(names)
+        if energy_proxies:
+            if set(names) & {"USO", "UNG"}:
+                raise ValueError("Energy proxies must be outside the stock roster")
+            self._names.extend(["USO", "UNG"])
         self._score = scorer
         self._status = dict(state="waiting", asof=None, expected=None,
                             checkedUtc=None, result=None, error=None)
@@ -124,7 +131,7 @@ class PaperFeed:
         async with httpx.AsyncClient(timeout=20, follow_redirects=False, trust_env=False) as client:
             return await client.get(
                 _URL, headers={"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret},
-                params={"symbols": ",".join(self._spec["names"]), "timeframe": "1Day",
+                params={"symbols": ",".join(self._names), "timeframe": "1Day",
                         "start": _boundary(first, 0), "end": _boundary(last, 16),
                         "limit": 10000, "sort": "asc", "feed": "iex",
                         "currency": "USD", "adjustment": "all", "asof": last},
@@ -168,7 +175,7 @@ class PaperFeed:
                 return
             try:
                 payload = json.loads(response.content, object_pairs_hook=_unique)
-                bars, asof, error = _aligned(payload, self._spec["names"], warmup, days)
+                bars, asof, error = _aligned(payload, self._names, warmup, days)
             except Exception:
                 self._fail("invalid_bars")
                 return

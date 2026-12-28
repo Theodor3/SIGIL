@@ -22,11 +22,15 @@ from api.routes.research import router as research_router
 from api.routes.ws import router as ws_router
 from api.signals.registry import discover_signals
 from api.paper_feed import PaperFeed
+from research.paper_league import challenge as directional
 from research.paper_league import score as paper_score
 
 _round = paper_score.run.read(paper_score.ROUND)
 paper_score.check(_round)
 _paper_feed = PaperFeed(_round, paper_score.forward)
+_directional_round = paper_score.run.read(directional.PLAN)
+directional.validate(_directional_round, _round, paper_score.run.read(directional.EVENTS))
+_directional_feed = PaperFeed(_directional_round, directional.forward, energy_proxies=True)
 
 _scheduler_task: asyncio.Task | None = None
 _equity_task: asyncio.Task | None = None
@@ -326,15 +330,18 @@ async def lifespan(app: FastAPI):
 
     # Market-data-only grading runs even when automated broker actions are disabled.
     paper_task = asyncio.create_task(_paper_feed.loop(settings.alpaca_api_key, settings.alpaca_secret_key))
+    directional_task = asyncio.create_task(
+        _directional_feed.loop(settings.alpaca_api_key, settings.alpaca_secret_key))
     try:
         yield
     finally:
         paper_task.cancel()
+        directional_task.cancel()
         if _scheduler_task:
             _scheduler_task.cancel()
         if _equity_task:
             _equity_task.cancel()
-        await asyncio.gather(paper_task, return_exceptions=True)
+        await asyncio.gather(paper_task, directional_task, return_exceptions=True)
 
 
 app = FastAPI(title="Sigil V2", version="0.1.0", lifespan=lifespan)
@@ -365,6 +372,7 @@ app.include_router(portfolio_router)
 async def paper_league():
     """Cached simulation only. Dashboard reads cannot start provider or order requests."""
     return {"paperOnly": True, "roundDigest": _round["roundDigest"],
+            "directional": {"digest": _directional_round["digest"], **_directional_feed.snapshot()},
             "pipelineEnabled": settings.auto_run_pipeline, "rebalanceEnabled": settings.auto_rebalance,
             **_paper_feed.snapshot()}
 

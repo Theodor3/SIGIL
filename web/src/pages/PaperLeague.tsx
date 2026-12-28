@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { Directional, type DirectionalFeed } from "../components/PaperLeague/Directional";
 import archiveUrl from "../components/PaperLeague/replay.json?url";
 import longer from "../components/PaperLeague/long.json";
 import "../components/PaperLeague/styles.css";
@@ -21,7 +22,7 @@ type Simulation = {dates:string[];curves:Record<Book,number[]>; standings:Summar
   pending:Partial<Record<Book,Record<string,number>>>;
   trades:{strategy:Book;decisionDate:string;date:string;ticker:string;reason:string;notional:number;cost:number;realized:number;targetWeight:number}[]};
 type Archive = Simulation & {roundDigest:string;locked:Signal;weights:Record<Book,Record<string,number>>;lockedUtc:string};
-type Feed = {state:string; asof:string|null;expected:string|null;checkedUtc:string|null;roundDigest:string;paperOnly:boolean;result:Simulation|null;pipelineEnabled?:boolean;rebalanceEnabled?:boolean};
+type Feed = {state:string; asof:string|null;expected:string|null;checkedUtc:string|null;roundDigest:string;paperOnly:boolean;result:Simulation|null;pipelineEnabled?:boolean;rebalanceEnabled?:boolean;directional?:DirectionalFeed};
 const keys = Object.keys(books) as Book[];
 const money = (x:number) => x.toLocaleString("en-US",{style:"currency",currency:"USD"});
 const pct = (x:number) => (x>0?"+":"")+x.toFixed(2)+"%";
@@ -181,6 +182,8 @@ function Dashboard({data,feed}:{data:Archive;feed:Feed|null|undefined}){
 }
 
 export default function PaperLeague() {
+  const [params]=useSearchParams();
+  const signals=params.get("group")==="signals";
   const [data,setData]=useState<Archive|null>(null),[feed,setFeed]=useState<Feed|null|undefined>(undefined);
   const [error,fail]=useState(false);
   useEffect(()=>{
@@ -196,6 +199,13 @@ export default function PaperLeague() {
     const timer=setInterval(refresh,300000);
     return ()=>{ctrl.abort();clearInterval(timer)};
   },[]);
-  if(error)return <p role="alert">Unable to load the paper replay. Reload to retry.</p>;
-  return data?<Dashboard data={data} feed={feed}/>:<p role="status">Loading portfolios…</p>;
+  return <>
+    <nav className="dl-switch" aria-label="Paper competitions">
+      <Link aria-current={!signals?"page":undefined} to="/paper-league">Risk &amp; momentum</Link>
+      <Link aria-current={signals?"page":undefined} to="/paper-league?group=signals">Signal contest</Link>
+    </nav>
+    {signals?<Directional feed={feed?.paperOnly===true?feed.directional:undefined}/>:
+      error?<p role="alert">Unable to load the paper replay. Reload to retry.</p>:
+      data?<Dashboard data={data} feed={feed}/>:<p role="status">Loading portfolios…</p>}
+  </>;
 }
