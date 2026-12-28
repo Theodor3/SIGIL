@@ -1,0 +1,148 @@
+.pi {
+  --pi-with: #7ae6d3;
+  --pi-against: #c0a8ff;
+}
+.pi header a, .pi-row, .pi-controls { font-size: 13px }
+.pi section[id] { scroll-margin-top: 70px }
+.pi h3 { font-weight: 650; font-size: 14px; line-height: 1.35 }
+.pi-controls, .pi-links { display: flex; flex-wrap: wrap; align-items: end; gap: 12px }
+.pi-controls label { display: grid; gap: 4px; font-size: 12px }
+.pi-controls select { min-height: 38px; max-width: 100% }
+.pi p.pi-explain { margin: 16px 0 20px; max-width: 94ch }
+.pi-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 58px);
+  margin: 16px 0;
+}
+.pi figcaption, .pi small, .pi-axis { color: var(--pl-dim); font-size: 12px }
+.pi figcaption { margin-top: 10px }
+.pi-axis {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 18px 64px 0 98px;
+}
+.pi-axis span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%) }
+.pi-window { padding: 12px 0; border-top: 1px solid var(--pl-line) }
+.pi-window small { display: block; margin-bottom: 7px }
+.pi-bar {
+  display: grid;
+  grid-template-columns: 88px 1fr 54px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  min-height: 24px;
+}
+.pi-bar b { text-align: right }
+.pi-with { color: var(--pi-with) }
+.pi-against { color: var(--pi-against) }
+.pi-track, .pi-whisker, .pi-accuracy {
+  background: #292e40;
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+}
+.pi-track div, .pi-whisker span { position: absolute; height: 100%; background: currentColor; border-radius: inherit }
+.pi-track::after, .pi-whisker::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  bottom: -5px;
+  width: 1px;
+  background: #dfe6ff;
+}
+.pi-verdict {
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #172b31, #1c2235);
+  font-size: 13px;
+}
+.pi-verdict strong { display: block; font-size: 28px; line-height: 1.25; letter-spacing: -.025em }
+.pi-verdict b { display: block; margin: 3px 0 }
+.pi-verdict p { margin: 8px 0 0; color: #c8d0e4 }
+.pi-hits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px }
+.pi-ranges { margin-top: 20px; border-top: 1px solid var(--pl-line); padding-top: 16px }
+.pi-period { margin: 12px 0; font-size: 13px; color: var(--pl-dim) }
+.pi-period[data-active=true] { color: #8ad8ff }
+.pi-whisker { margin: 10px 0 6px; height: 4px; background: #33394f }
+.pi-whisker em {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  border-radius: 50%;
+  background: currentColor;
+  outline: 2px solid var(--pl-panel);
+}
+.pi-oil { margin: 12px 0; font-size: 13px }
+.pi-row, .pi-model {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  border-bottom: 1px solid var(--pl-line);
+  padding: 10px 0;
+}
+.pi-row + small { display: block; margin-top: 10px }
+.pi-model { grid-template-columns: 1fr 74px 102px; font-size: 13px; text-align: right }
+.pi-model > :first-child { text-align: left }
+.pi-accuracy { height: 5px; margin-top: 3px }
+.pi-accuracy div { height: 100%; border-radius: inherit; background: #8ad8ff }
+.pi .pl-scroll:focus-visible { outline: 2px solid var(--pl-mint) }
+.pi-shift, .pi-cost {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, minmax(0, 18%));
+  gap: 6px;
+  align-items: center;
+  padding: 10px 0;
+  text-align: right;
+  border-bottom: 1px solid var(--pl-line);
+  font-size: 13px;
+}
+.pi-cost { grid-template-columns: 1fr 75px 88px }
+.pi-shift > :first-child, .pi-cost > :first-child { text-align: left }
+.pi-shift[data-active=true] { color: #8ad8ff }
+.pi-highlight {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 16px 0 20px;
+  padding: 12px 16px;
+  background: #212332;
+  border-radius: 10px;
+}
+.pi-highlight strong { font-size: 23px; flex-shrink: 0; white-space: nowrap }
+.pi-highlight div { max-width: 74ch }
+.pi-wealth input { width: 100%; accent-color: var(--pi-with); cursor: pointer }
+.pi-wealth .pl-plot { height: 168px }
+.pi-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px,1fr)); gap: 5px 12px; font-size: 13px; margin: 12px 0 }
+.pi-readout b { float: right }
+.pi-energy .pi-row span:last-child { text-align: right }
+.pi-energy .pi-row { align-items: center }
+
+@media (max-width: 1030px) {
+  .pi-pair { grid-template-columns: 1fr }
+  .pi-verdict { display: grid; column-gap: 16px; grid-template-columns: auto 1fr }
+  .pi-verdict strong { grid-row: 1/3; align-self: center }
+  .pi-verdict p { grid-column: 1/-1 }
+}
+@media (max-width: 570px) {
+  .pi-verdict { display: block; padding: 12px }
+  .pi-controls { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  .pi-controls select { width: 100%; padding: 6px; font-size: 12px }
+  .pi-controls label:only-child, .pi-controls small { grid-column: 1/-1 }
+  .pi-axis { margin-inline: 83px 51px; font-size: 11px }
+  .pi-bar { gap: 6px; grid-template-columns: 77px minmax(0, 1fr) 45px; font-size: 12px }
+  .pi-model { grid-template-columns: 1fr 58px 75px; gap: 7px; font-size: 12px }
+  .pi-hits { font-size: 12px }
+  .pi-shift, .pi-cost, .pi-portfolio .pi-row { font-size: 12px }
+  .pi-cost { grid-template-columns: 1fr 59px 70px }
+  .pi-highlight { display: block; padding: 10px 12px; font-size: 13px }
+}
+@media (max-width: 380px) {
+  .pi-controls { grid-template-columns: 1fr }
+}
