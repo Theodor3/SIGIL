@@ -18,6 +18,7 @@ COPY api/ ./api/
 COPY research/dev_board/__init__.py research/dev_board/store.py ./research/dev_board/
 COPY research/paper_league/league.py research/paper_league/run.py research/paper_league/score.py research/paper_league/strategies.py research/paper_league/study_signals.py ./research/paper_league/
 COPY research/paper_league/challenge.py research/paper_league/commodity.py research/paper_league/earnings.py research/paper_league/supply.py ./research/paper_league/
+COPY research/paper_league/interaction.py research/paper_league/interaction_live.py ./research/paper_league/
 COPY research/relationships_next/moves.py research/relationships_next/links.py ./research/relationships_next/
 COPY research/overnight/grouping.json ./research/overnight/
 COPY .swarm/board.json ./.swarm/board.json

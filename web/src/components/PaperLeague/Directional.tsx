@@ -1,11 +1,19 @@
 import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { OilMarks, OilStats, type EnergyEvidence } from "./OilStudy";
+import oil from "./oil.json";
 import archive from "./directional.json";
 import "./directional.css";
 
-const models = ["earnings","supply","commodity"] as const;
+const original = ["earnings","supply","commodity"] as const;
+const models = [...original,"confirmed","rolling"] as const;
 type Model = typeof models[number];
 type Book = Model | "spy" | "control";
 const identity = {
+  confirmed: ["Pre-filing oil", "#86bcff", "Was oil moving in the same direction as the surprise?",
+    "Keep each energy earnings tilt only if USO minus SPY over 21 sessions agreed with its sign before the 10-Q. All five passed at launch. With filings frozen, this portfolio will match plain earnings for the entire round."],
+  rolling: ["Rolling oil", "#ff9eaa", "Does oil still support the earnings tilt?",
+    "Every five sessions recheck the latest 21-session USO return minus SPY. Keep aligned energy tilts and remove conflicts. This separate rule was added after all five passed the pre-filing check."],
   earnings: ["Earnings surprise", "#72ebcf", "Does an unexpected change in diluted earnings persist?",
     "Compare the quarterly change in GAAP earnings per share versus last year with eight prior seasonal changes. Allow a full session after filing, then fade the score over 63 sessions. No analyst consensus or inferred fourth quarter."],
   supply: ["Supplier spillover", "#c1a6ff", "Does an unusual supplier move carry over to a buyer?",
@@ -21,14 +29,17 @@ const tips = {
 };
 type Rows = Record<Book, {equity:number;returnPct:number;maxDrawdownPct:number;cost:number;turnoverPct:number}>;
 type Comparison = {dates:string[];rows:Rows;curves:Record<Book,number[]>};
-type Review = {close:string;opened:string|null;models:Record<Model,{scores:Record<string,number>;note:string}>};
-type Result = Comparison & {reviews:Review[];trades:{strategy:Book;decisionDate:string;date:string;ticker:string;reason:string;notional:number;cost:number;targetWeight:number}[]};
+type Review = {close:string;opened:string|null;models:Record<Model,{scores:Record<string,number>;note:string;energy?:EnergyEvidence}>};
+type Result = Comparison & {confirmation?:string;rollingLock?:string;reviews:Review[];trades:{strategy:Book;decisionDate:string;date:string;ticker:string;reason:string;notional:number;cost:number;targetWeight:number}[]};
 export type DirectionalFeed = {digest:string; state:string;asof:string|null;expected:string|null;result:Result|null};
-const history = archive.history;
+const history = {...archive.history,
+  rows:{...archive.history.rows,confirmed:oil.rows.confirmed,rolling:oil.rows.rolling},
+  curves:{...archive.history.curves,...oil.curves}};
+const first={...archive.first,models:{...archive.first.models,...oil.first}};
 const day = (s:string) => new Date(s+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"});
 const signed = (x:number) => (x>=.005?"+":"")+(Math.abs(x)<.005?0:x).toFixed(2);
 const money = (x:number) => x.toLocaleString("en-US",{style:"currency",currency:"USD"});
-const gap = (rows:Rows, k:Book) => rows[k].returnPct - rows.control.returnPct;
+const gap = <K extends Book>(rows:Record<K|"control",{returnPct:number}>, k:K) => rows[k].returnPct - rows.control.returnPct;
 const label = (k:Book) => <><i style={{background:identity[k][1]}}/>{identity[k][0]}</>;
 const color = (v:number) => v>0?"gain":v<0?"loss":"";
 
@@ -36,7 +47,9 @@ function GapChart({data,active}:{data:Comparison;active:Model}) {
   const [at,inspect]=useState<number|null>(null);
   const n=data.dates.length-1, index=Math.min(n,at??n);
   const delta=(k:Model,i:number)=>(data.curves[k][i]-data.curves.control[i])/100;
-  const range=models.flatMap(k=>data.dates.map((_,i)=>delta(k,i)));
+  const oilFocus=active==="confirmed"||active==="rolling";
+  const chart:Model[]=oilFocus?["earnings","confirmed","rolling"]:[...original];
+  const range=chart.flatMap(k=>data.dates.map((_,i)=>delta(k,i)));
   const step=Math.max(.01,Math.ceil(50*Math.max(...range.map(Math.abs)))/100);
   const x=(i:number)=>100*i/Math.max(n,1), y=(v:number)=>50-24*v/step;
   return <section className="pl-curve">
@@ -49,23 +62,24 @@ function GapChart({data,active}:{data:Comparison;active:Model}) {
     }}>
       {[-2,-1,0,1,2].map(v=><div key={v} className={"pl-rule"+(v===0?" dl-zero":"")} style={{top:y(step*v)+"%"}}><span>{v?signed(step*v):"0"}</span></div>)}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Cumulative net return difference in percentage points">
-        {[...models.filter(k=>k!==active),active].map(k=><polyline key={k} points={data.dates.map((_,i)=>x(i)+","+y(delta(k,i))).join(" ")}
+        {[...chart.filter(k=>k!==active),active].map(k=><polyline key={k} points={data.dates.map((_,i)=>x(i)+","+y(delta(k,i))).join(" ")}
           fill="none" stroke={identity[k][1]} strokeWidth={k===active?2.7:1.6} strokeOpacity={k===active?1:.78}
           strokeDasharray={k==="commodity"?"5 3":undefined} vectorEffect="non-scaling-stroke" strokeLinejoin="round"/>)}
       </svg>
       <div className="pl-cross" style={{left:x(index)+"%"}}/>
-      {models.map(k=><span key={k} className="pl-point" style={{left:x(index)+"%",top:y(delta(k,index))+"%",background:identity[k][1]}}/>)}
+      {chart.map(k=><span key={k} className="pl-point" style={{left:x(index)+"%",top:y(delta(k,index))+"%",background:identity[k][1]}}/>)}
     </div>
     <input aria-label="Inspect return difference" aria-valuetext={day(data.dates[index])+" "+signed(delta(active,index))+" points"} type="range" min={0} max={n} value={index} onChange={e=>inspect(Number(e.target.value))}/>
     <div className="pl-row pl-dim"><span>{data===history?day(data.dates[0]):"Start"}</span><span>{day(data.dates[n])}</span></div>
-    <div className="pl-legend">{models.map(k=><span key={k}>{label(k)} <b>{signed(delta(k,index))}</b></span>)}</div>
+    <div className="pl-legend">{chart.map(k=><span key={k}>{label(k)} <b>{signed(delta(k,index))}</b></span>)}</div>
+    {oilFocus&&<p>Versus plain earnings at this mark <b>{signed(delta(active,index)-delta("earnings",index))} pp</b></p>}
     <small>Percentage points after costs. {data===history?"Every fifth open.":"Each scored open."} Above zero means ahead.</small>
   </section>;
 }
 
-function Board({data,active}:{data:Comparison;active:Model}) {
+function Board({data,active,baseOnly}:{data:Comparison;active:Model;baseOnly:boolean}) {
   const {rows}=data;
-  const order:Book[]=[...models,"control","spy"];
+  const order:Book[]=[...baseOnly?original:models,"control","spy"];
   return <div className="pl-grid">
     <GapChart data={data} active={active}/>
     <section><h2>Net standings</h2>
@@ -83,8 +97,9 @@ function Board({data,active}:{data:Comparison;active:Model}) {
 }
 
 function Diagnostics({active}:{active:Model}) {
+  if(active==="confirmed"||active==="rolling")return <OilStats active={active}/>;
   const check=history.tests[active];
-  const cases:[string,Rows][]=[["No fees",history.stress[0]],["10 bp",history.rows],["25 bp",history.stress[25]],["One open later",history.stress.late]];
+  const cases:[string,typeof archive.history.rows][]=[["No fees",history.stress[0]],["10 bp",history.rows],["25 bp",history.stress[25]],["One open later",history.stress.late]];
   const contributions=Object.entries(check.byTicker).sort((a,b)=>b[1]-a[1]);
   const weakest=contributions[contributions.length-1], best=contributions[0];
   return <>
@@ -124,7 +139,7 @@ function Diagnostics({active}:{active:Model}) {
 function Decisions({result,active,unverified}:{result?:Result|null;active:Model;unverified:boolean}) {
   const [selection,set]=useState("");
   const [all,expand]=useState(false);
-  const entries:Review[]=result?.reviews??[archive.first];
+  const entries:Review[]=result?.reviews??[first];
   const review=entries.find(r=>r.close===selection)??entries[entries.length-1];
   const {scores,note}=review.models[active];
   const avg=Object.values(scores).reduce((a,b)=>a+b,0)/36;
@@ -136,6 +151,7 @@ function Decisions({result,active,unverified}:{result?:Result|null;active:Model;
       {[...entries].reverse().map(r=><option value={r.close} key={r.close}>{day(r.close)}</option>)}</select></label></div>
     <p>{identity[active][2]} {identity[active][3]}</p>
     <div className="dl-note">{note}</div>
+    {review.models[active].energy&&<OilMarks energy={review.models[active].energy!}/>}
     <div className="pl-row"><b>{review.opened?"Simulated at the "+day(review.opened)+" open":unverified?"Starting targets only":"Pending next opening mark"}</b>
       <span className="pl-dim">{eligible} nonzero scores · {eligible?"Equal weight is 2.78%":"Holding the control weights"}</span></div>
     {eligible>0&&<p>Each score shifts the stock relative to the average score across the 36 names. A score of zero can still produce a small offset to keep total weights at 100%.</p>}
@@ -153,7 +169,8 @@ function Decisions({result,active,unverified}:{result?:Result|null;active:Model;
 }
 
 export function Directional({feed}:{feed?:DirectionalFeed}) {
-  const [active,select]=useState<Model>("earnings");
+  const [params]=useSearchParams();
+  const [active,select]=useState<Model>(()=>models.find(k=>k===params.get("book"))??"earnings");
   const [live,show]=useState(true);
   const [saved,save]=useState<DirectionalFeed|null>(null);
   const valid=feed?.digest===archive.digest?feed:null;
@@ -164,11 +181,14 @@ export function Directional({feed}:{feed?:DirectionalFeed}) {
   const status=stale?"Refresh failed. Showing the last verified scores.":!valid?"Feed unavailable. Only the locked targets can be verified.":
     valid.state==="missing_config"?"Market data is unconfigured.":valid.state==="partial"||valid.state==="unavailable"?"Incomplete data. Scoring stops at the last common mark.":
     valid.state==="complete"?"Final standings":result?"Scoring in progress":"Waiting for the first completed session";
+  const badLock=live&&result&&(result.confirmation!==oil.confirmation||result.rollingLock!==oil.rollingLock||
+    !result.rows.confirmed||!result.rows.rolling);
+  const missing=badLock&&(active==="rolling"||active==="confirmed");
   const data=live?result:history;
   return <div className="paper-lab dl">
-    <header><div className="pl-row"><span className="pl-kicker">Paper league &nbsp; / &nbsp; Signal contest</span><span className="pl-stamp">3 strategies · $10,000 each</span></div>
+    <header><div className="pl-row"><span className="pl-kicker">Paper league &nbsp; / &nbsp; Signal contest</span><span className="pl-stamp">5 strategies · $10,000 each</span></div>
       <h1>Which signals add value?</h1>
-      <p>Three rules change the weights of the same 36 stocks. Each competes against equal weight on the same five-session schedule, after costs.</p>
+      <p>Five rules change the weights of the same 36 stocks. Each competes against equal weight on the same five-session schedule, after costs.</p>
     </header>
     <div className="pl-modes">
       <button aria-pressed={live} onClick={()=>show(true)}>Forward contest</button>
@@ -178,8 +198,10 @@ export function Directional({feed}:{feed?:DirectionalFeed}) {
       <small>{current?.asof?"Scored through "+day(current.asof):"IEX after 4:20 pm ET"}</small></div>:
       <div className="pl-status"><b>May 2023 – Dec 2026</b><span>Retrospective test · 180 five-session intervals</span><small>Adjusted IEX opens</small></div>}
     <div className="dl-picker">{models.map(k=><button key={k} aria-pressed={k===active} onClick={()=>select(k)}>{label(k)}</button>)}</div>
-    {data&&<Board key={live?"forward":"history"} data={data} active={active}/>}
-    {live?<Decisions key={active} result={result} active={active} unverified={!valid||valid.state==="unavailable"||valid.state==="missing_config"}/>:<Diagnostics active={active}/>}
+    {(active==="confirmed"||active==="rolling")&&<p><Link to="/paper-league?group=oil">Explore the oil study and individual reports ↗</Link></p>}
+    {badLock&&<p role="alert">Oil scores unavailable. The two new entries could not be verified.</p>}
+    {data&&!missing&&<Board key={live?"forward":"history"} data={data} active={active} baseOnly={!!badLock}/>}
+    {!missing&&(live?<Decisions key={active} result={result} active={active} unverified={!valid||valid.state==="unavailable"||valid.state==="missing_config"}/>:<Diagnostics active={active}/>)}
     <footer>Daily adjusted IEX prices. Simulated buys and sales cost 0.10% each. Decisions use prior closes, with no borrowing, short sales or broker orders. The matched control resets more often than the original Equal 36 portfolio.
       <details><summary>Data, timing and limitations</summary>
         <p>Starting targets locked {new Date(archive.lockedUtc).toLocaleString("en-US",{timeZone:"America/New_York"})} ET. The forward round runs from the Dec 28 open to the Jan 28 open. The server needs all 39 symbols, including SPY and both funds, before advancing a date. Prices can be revised. No liquidation at the final mark.</p>

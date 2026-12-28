@@ -23,6 +23,7 @@ from api.routes.ws import router as ws_router
 from api.signals.registry import discover_signals
 from api.paper_feed import PaperFeed
 from research.paper_league import challenge as directional
+from research.paper_league import interaction_live
 from research.paper_league import score as paper_score
 
 _round = paper_score.run.read(paper_score.ROUND)
@@ -30,7 +31,7 @@ paper_score.check(_round)
 _paper_feed = PaperFeed(_round, paper_score.forward)
 _directional_round = paper_score.run.read(directional.PLAN)
 directional.validate(_directional_round, _round, paper_score.run.read(directional.EVENTS))
-_directional_feed = PaperFeed(_directional_round, directional.forward, energy_proxies=True)
+_directional_feed = PaperFeed(_directional_round, interaction_live.forward, energy_proxies=True)
 
 _scheduler_task: asyncio.Task | None = None
 _equity_task: asyncio.Task | None = None
