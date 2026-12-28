@@ -34,9 +34,9 @@ for(const name of ['experiments','guidance-audit','freight-evidence','spy-histor
   archive['/research/'+name+'.json']=JSON.parse(readFileSync(join(research,name+'.json')));
 }
 const catalog = archive['/research/experiments.json'];
-assert.equal(catalog.experiments.length,51);
+assert.equal(catalog.experiments.length,56);
 assert.equal(digest(JSON.stringify(catalog.experiments)),catalog.contentSha256);
-assert.equal(catalog.contentSha256,'54bc0b91add7be65873bb0e1711e81f89e16dab755543903509ef09a12dba7bb');
+assert.equal(catalog.contentSha256,'72fd2b14c53d04add9deef7aac21100bc774e5793d3716b2f6d9e4bed0156c4f');
 const companyFile=readFileSync(join(research,'company-growth','index.html'),'utf8').replaceAll('<a href=', '<a target="_blank" rel="noreferrer" href=');
 assert.ok(!/<script|\son[a-z]+\s*=|\ssrc=/i.test(companyFile));
 

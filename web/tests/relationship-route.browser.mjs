@@ -52,7 +52,7 @@ try {
       await page.goto(origin + (direct ? study : "/experiments"));
       if (!direct) {
         const directory = page.getByRole("region", { name: "Research directory" });
-        await directory.getByRole("button", { name: /Studies 51/ }).click();
+        await directory.getByRole("button", { name: /Studies 56/ }).click();
         await directory.getByRole("searchbox").fill("lead lag covariance");
         await directory.getByRole("link", { name: "Market relationships across 741 pairs" }).click();
       }

@@ -1,0 +1,1753 @@
+{
+  "trainSessions": 1610,
+  "fitSessions": 1588,
+  "testSessions": 690,
+  "stocks": 36,
+  "first": "2023-05-19",
+  "last": "2026-02-19",
+  "periods": [
+    {
+      "first": "2023-05-19",
+      "last": "2024-04-18"
+    },
+    {
+      "first": "2024-04-19",
+      "last": "2025-03-20"
+    },
+    {
+      "first": "2025-03-21",
+      "last": "2026-02-19"
+    }
+  ],
+  "bootstrap": {
+    "block": 20,
+    "draws": 10000,
+    "seed": 51
+  },
+  "models": [
+    {
+      "key": "constant",
+      "magnitude": {
+        "mse": 1.151387,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "thirds": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "byStock": [
+          {
+            "ticker": "AAPL",
+            "gain": 0.0
+          },
+          {
+            "ticker": "ABBV",
+            "gain": 0.0
+          },
+          {
+            "ticker": "AMD",
+            "gain": 0.0
+          },
+          {
+            "ticker": "AMZN",
+            "gain": 0.0
+          },
+          {
+            "ticker": "AVGO",
+            "gain": 0.0
+          },
+          {
+            "ticker": "BA",
+            "gain": 0.0
+          },
+          {
+            "ticker": "BAC",
+            "gain": 0.0
+          },
+          {
+            "ticker": "CAT",
+            "gain": 0.0
+          },
+          {
+            "ticker": "COP",
+            "gain": 0.0
+          },
+          {
+            "ticker": "COST",
+            "gain": 0.0
+          },
+          {
+            "ticker": "CRM",
+            "gain": 0.0
+          },
+          {
+            "ticker": "CVX",
+            "gain": 0.0
+          },
+          {
+            "ticker": "DE",
+            "gain": 0.0
+          },
+          {
+            "ticker": "GE",
+            "gain": 0.0
+          },
+          {
+            "ticker": "GS",
+            "gain": 0.0
+          },
+          {
+            "ticker": "HD",
+            "gain": 0.0
+          },
+          {
+            "ticker": "INTC",
+            "gain": 0.0
+          },
+          {
+            "ticker": "JNJ",
+            "gain": 0.0
+          },
+          {
+            "ticker": "JPM",
+            "gain": 0.0
+          },
+          {
+            "ticker": "LLY",
+            "gain": 0.0
+          },
+          {
+            "ticker": "MA",
+            "gain": 0.0
+          },
+          {
+            "ticker": "MRK",
+            "gain": 0.0
+          },
+          {
+            "ticker": "MSFT",
+            "gain": 0.0
+          },
+          {
+            "ticker": "NKE",
+            "gain": 0.0
+          },
+          {
+            "ticker": "NVDA",
+            "gain": 0.0
+          },
+          {
+            "ticker": "ORCL",
+            "gain": 0.0
+          },
+          {
+            "ticker": "OXY",
+            "gain": 0.0
+          },
+          {
+            "ticker": "PFE",
+            "gain": 0.0
+          },
+          {
+            "ticker": "RTX",
+            "gain": 0.0
+          },
+          {
+            "ticker": "SLB",
+            "gain": 0.0
+          },
+          {
+            "ticker": "TSLA",
+            "gain": 0.0
+          },
+          {
+            "ticker": "UNH",
+            "gain": 0.0
+          },
+          {
+            "ticker": "V",
+            "gain": 0.0
+          },
+          {
+            "ticker": "WFC",
+            "gain": 0.0
+          },
+          {
+            "ticker": "WMT",
+            "gain": 0.0
+          },
+          {
+            "ticker": "XOM",
+            "gain": 0.0
+          }
+        ]
+      },
+      "signed": {
+        "mse": 2.040681,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "thirds": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "byStock": [
+          {
+            "ticker": "AAPL",
+            "gain": 0.0
+          },
+          {
+            "ticker": "ABBV",
+            "gain": 0.0
+          },
+          {
+            "ticker": "AMD",
+            "gain": 0.0
+          },
+          {
+            "ticker": "AMZN",
+            "gain": 0.0
+          },
+          {
+            "ticker": "AVGO",
+            "gain": 0.0
+          },
+          {
+            "ticker": "BA",
+            "gain": 0.0
+          },
+          {
+            "ticker": "BAC",
+            "gain": 0.0
+          },
+          {
+            "ticker": "CAT",
+            "gain": 0.0
+          },
+          {
+            "ticker": "COP",
+            "gain": 0.0
+          },
+          {
+            "ticker": "COST",
+            "gain": 0.0
+          },
+          {
+            "ticker": "CRM",
+            "gain": 0.0
+          },
+          {
+            "ticker": "CVX",
+            "gain": 0.0
+          },
+          {
+            "ticker": "DE",
+            "gain": 0.0
+          },
+          {
+            "ticker": "GE",
+            "gain": 0.0
+          },
+          {
+            "ticker": "GS",
+            "gain": 0.0
+          },
+          {
+            "ticker": "HD",
+            "gain": 0.0
+          },
+          {
+            "ticker": "INTC",
+            "gain": 0.0
+          },
+          {
+            "ticker": "JNJ",
+            "gain": 0.0
+          },
+          {
+            "ticker": "JPM",
+            "gain": 0.0
+          },
+          {
+            "ticker": "LLY",
+            "gain": 0.0
+          },
+          {
+            "ticker": "MA",
+            "gain": 0.0
+          },
+          {
+            "ticker": "MRK",
+            "gain": 0.0
+          },
+          {
+            "ticker": "MSFT",
+            "gain": 0.0
+          },
+          {
+            "ticker": "NKE",
+            "gain": 0.0
+          },
+          {
+            "ticker": "NVDA",
+            "gain": 0.0
+          },
+          {
+            "ticker": "ORCL",
+            "gain": 0.0
+          },
+          {
+            "ticker": "OXY",
+            "gain": 0.0
+          },
+          {
+            "ticker": "PFE",
+            "gain": 0.0
+          },
+          {
+            "ticker": "RTX",
+            "gain": 0.0
+          },
+          {
+            "ticker": "SLB",
+            "gain": 0.0
+          },
+          {
+            "ticker": "TSLA",
+            "gain": 0.0
+          },
+          {
+            "ticker": "UNH",
+            "gain": 0.0
+          },
+          {
+            "ticker": "V",
+            "gain": 0.0
+          },
+          {
+            "ticker": "WFC",
+            "gain": 0.0
+          },
+          {
+            "ticker": "WMT",
+            "gain": 0.0
+          },
+          {
+            "ticker": "XOM",
+            "gain": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "key": "own",
+      "magnitude": {
+        "mse": 1.090767,
+        "gain": 5.264974,
+        "low": 3.247584,
+        "high": 7.301447,
+        "wins": 31,
+        "thirds": [
+          3.439609,
+          4.246277,
+          6.717378
+        ],
+        "byStock": [
+          {
+            "ticker": "AAPL",
+            "gain": 13.30609
+          },
+          {
+            "ticker": "ABBV",
+            "gain": 0.983696
+          },
+          {
+            "ticker": "AMD",
+            "gain": 1.073916
+          },
+          {
+            "ticker": "AMZN",
+            "gain": 1.678427
+          },
+          {
+            "ticker": "AVGO",
+            "gain": 5.178366
+          },
+          {
+            "ticker": "BA",
+            "gain": 2.282647
+          },
+          {
+            "ticker": "BAC",
+            "gain": 6.606692
+          },
+          {
+            "ticker": "CAT",
+            "gain": 0.447773
+          },
+          {
+            "ticker": "COP",
+            "gain": 17.76425
+          },
+          {
+            "ticker": "COST",
+            "gain": 0.21333
+          },
+          {
+            "ticker": "CRM",
+            "gain": -1.614629
+          },
+          {
+            "ticker": "CVX",
+            "gain": 5.941575
+          },
+          {
+            "ticker": "DE",
+            "gain": 1.595857
+          },
+          {
+            "ticker": "GE",
+            "gain": 8.449035
+          },
+          {
+            "ticker": "GS",
+            "gain": 3.138668
+          },
+          {
+            "ticker": "HD",
+            "gain": -3.946891
+          },
+          {
+            "ticker": "INTC",
+            "gain": 12.970815
+          },
+          {
+            "ticker": "JNJ",
+            "gain": -3.684
+          },
+          {
+            "ticker": "JPM",
+            "gain": 7.730525
+          },
+          {
+            "ticker": "LLY",
+            "gain": 6.356127
+          },
+          {
+            "ticker": "MA",
+            "gain": 20.804523
+          },
+          {
+            "ticker": "MRK",
+            "gain": 1.202414
+          },
+          {
+            "ticker": "MSFT",
+            "gain": 0.148126
+          },
+          {
+            "ticker": "NKE",
+            "gain": -1.272619
+          },
+          {
+            "ticker": "NVDA",
+            "gain": 4.576736
+          },
+          {
+            "ticker": "ORCL",
+            "gain": 6.834656
+          },
+          {
+            "ticker": "OXY",
+            "gain": 33.849575
+          },
+          {
+            "ticker": "PFE",
+            "gain": -1.911169
+          },
+          {
+            "ticker": "RTX",
+            "gain": 0.778398
+          },
+          {
+            "ticker": "SLB",
+            "gain": 12.118636
+          },
+          {
+            "ticker": "TSLA",
+            "gain": 1.379005
+          },
+          {
+            "ticker": "UNH",
+            "gain": 4.768956
+          },
+          {
+            "ticker": "V",
+            "gain": 9.368757
+          },
+          {
+            "ticker": "WFC",
+            "gain": 1.535601
+          },
+          {
+            "ticker": "WMT",
+            "gain": 3.576212
+          },
+          {
+            "ticker": "XOM",
+            "gain": 10.689078
+          }
+        ]
+      },
+      "signed": {
+        "mse": 2.075879,
+        "gain": -1.72481,
+        "low": -2.281502,
+        "high": -1.153109,
+        "wins": 5,
+        "thirds": [
+          -2.027676,
+          -1.670885,
+          -1.617126
+        ],
+        "byStock": [
+          {
+            "ticker": "AAPL",
+            "gain": -5.027589
+          },
+          {
+            "ticker": "ABBV",
+            "gain": 0.218596
+          },
+          {
+            "ticker": "AMD",
+            "gain": -1.009749
+          },
+          {
+            "ticker": "AMZN",
+            "gain": -0.413143
+          },
+          {
+            "ticker": "AVGO",
+            "gain": -2.50951
+          },
+          {
+            "ticker": "BA",
+            "gain": -3.487442
+          },
+          {
+            "ticker": "BAC",
+            "gain": -2.969915
+          },
+          {
+            "ticker": "CAT",
+            "gain": -0.153556
+          },
+          {
+            "ticker": "COP",
+            "gain": -1.293381
+          },
+          {
+            "ticker": "COST",
+            "gain": -0.807765
+          },
+          {
+            "ticker": "CRM",
+            "gain": -0.048112
+          },
+          {
+            "ticker": "CVX",
+            "gain": -3.719197
+          },
+          {
+            "ticker": "DE",
+            "gain": -0.13075
+          },
+          {
+            "ticker": "GE",
+            "gain": -0.976879
+          },
+          {
+            "ticker": "GS",
+            "gain": -2.044866
+          },
+          {
+            "ticker": "HD",
+            "gain": -1.921839
+          },
+          {
+            "ticker": "INTC",
+            "gain": -3.365377
+          },
+          {
+            "ticker": "JNJ",
+            "gain": -1.310145
+          },
+          {
+            "ticker": "JPM",
+            "gain": -2.265777
+          },
+          {
+            "ticker": "LLY",
+            "gain": -0.927372
+          },
+          {
+            "ticker": "MA",
+            "gain": -0.795028
+          },
+          {
+            "ticker": "MRK",
+            "gain": -1.2011
+          },
+          {
+            "ticker": "MSFT",
+            "gain": -2.153042
+          },
+          {
+            "ticker": "NKE",
+            "gain": 0.380373
+          },
+          {
+            "ticker": "NVDA",
+            "gain": 0.61886
+          },
+          {
+            "ticker": "ORCL",
+            "gain": -2.857404
+          },
+          {
+            "ticker": "OXY",
+            "gain": 0.182993
+          },
+          {
+            "ticker": "PFE",
+            "gain": -0.4078
+          },
+          {
+            "ticker": "RTX",
+            "gain": -3.30705
+          },
+          {
+            "ticker": "SLB",
+            "gain": -2.07953
+          },
+          {
+            "ticker": "TSLA",
+            "gain": 0.522726
+          },
+          {
+            "ticker": "UNH",
+            "gain": -3.252936
+          },
+          {
+            "ticker": "V",
+            "gain": -0.587619
+          },
+          {
+            "ticker": "WFC",
+            "gain": -3.258711
+          },
+          {
+            "ticker": "WMT",
+            "gain": -0.928509
+          },
+          {
+            "ticker": "XOM",
+            "gain": -2.202983
+          }
+        ]
+      }
+    },
+    {
+      "key": "spy",
+      "magnitude": {
+        "mse": 1.108349,
+        "gain": 3.737962,
+        "low": 1.725027,
+        "high": 5.86144,
+        "wins": 30,
+        "thirds": [
+          4.675292,
+          2.986751,
+          3.806066
+        ],
+        "byStock": [
+          {
+            "ticker": "AAPL",
+            "gain": 13.288069
+          },
+          {
+            "ticker": "ABBV",
+            "gain": 2.504185
+          },
+          {
+            "ticker": "AMD",
+            "gain": 1.953448
+          },
+          {
+            "ticker": "AMZN",
+            "gain": 1.676174
+          },
+          {
+            "ticker": "AVGO",
+            "gain": 0.465705
+          },
+          {
+            "ticker": "BA",
+            "gain": 1.058991
+          },
+          {
+            "ticker": "BAC",
+            "gain": 6.88333
+          },
+          {
+            "ticker": "CAT",
+            "gain": 1.177783
+          },
+          {
+            "ticker": "COP",
+            "gain": 13.004392
+          },
+          {
+            "ticker": "COST",
+            "gain": 2.130992
+          },
+          {
+            "ticker": "CRM",
+            "gain": -3.021872
+          },
+          {
+            "ticker": "CVX",
+            "gain": 4.618249
+          },
+          {
+            "ticker": "DE",
+            "gain": 1.42833
+          },
+          {
+            "ticker": "GE",
+            "gain": 7.314375
+          },
+          {
+            "ticker": "GS",
+            "gain": 3.119572
+          },
+          {
+            "ticker": "HD",
+            "gain": -7.726386
+          },
+          {
+            "ticker": "INTC",
+            "gain": 7.739808
+          },
+          {
+            "ticker": "JNJ",
+            "gain": -2.994984
+          },
+          {
+            "ticker": "JPM",
+            "gain": 8.825871
+          },
+          {
+            "ticker": "LLY",
+            "gain": 3.414767
+          },
+          {
+            "ticker": "MA",
+            "gain": 20.683544
+          },
+          {
+            "ticker": "MRK",
+            "gain": 0.890168
+          },
+          {
+            "ticker": "MSFT",
+            "gain": 1.244349
+          },
+          {
+            "ticker": "NKE",
+            "gain": -1.196415
+          },
+          {
+            "ticker": "NVDA",
+            "gain": 5.637595
+          },
+          {
+            "ticker": "ORCL",
+            "gain": 1.846115
+          },
+          {
+            "ticker": "OXY",
+            "gain": 32.969933
+          },
+          {
+            "ticker": "PFE",
+            "gain": -0.628233
+          },
+          {
+            "ticker": "RTX",
+            "gain": -1.914157
+          },
+          {
+            "ticker": "SLB",
+            "gain": 11.21475
+          },
+          {
+            "ticker": "TSLA",
+            "gain": 1.071971
+          },
+          {
+            "ticker": "UNH",
+            "gain": 4.628898
+          },
+          {
+            "ticker": "V",
+            "gain": 10.571859
+          },
+          {
+            "ticker": "WFC",
+            "gain": 1.997538
+          },
+          {
+            "ticker": "WMT",
+            "gain": 3.570969
+          },
+          {
+            "ticker": "XOM",
+            "gain": 11.216169
+          }
+        ]
+      },
+      "signed": {
+        "mse": 2.084358,
+        "gain": -2.140334,
+        "low": -2.964887,
+        "high": -1.338247,
+        "wins": 4,
+        "thirds": [
+          -2.533103,
+          -2.305051,
+          -1.836614
+        ],
+        "byStock": [
+          {
+            "ticker": "AAPL",
+            "gain": -3.740683
+          },
+          {
+            "ticker": "ABBV",
+            "gain": 0.02783
+          },
+          {
+            "ticker": "AMD",
+            "gain": -0.612848
+          },
+          {
+            "ticker": "AMZN",
+            "gain": 0.240939
+          },
+          {
+            "ticker": "AVGO",
+            "gain": -1.405862
+          },
+          {
+            "ticker": "BA",
+            "gain": -5.317679
+          },
+          {
+            "ticker": "BAC",
+            "gain": -3.979773
+          },
+          {
+            "ticker": "CAT",
+            "gain": -0.849282
+          },
+          {
+            "ticker": "COP",
+            "gain": -1.379668
+          },
+          {
+            "ticker": "COST",
+            "gain": -0.986442
+          },
+          {
+            "ticker": "CRM",
+            "gain": -2.340093
+          },
+          {
+            "ticker": "CVX",
+            "gain": -7.085855
+          },
+          {
+            "ticker": "DE",
+            "gain": -1.773621
+          },
+          {
+            "ticker": "GE",
+            "gain": -1.740963
+          },
+          {
+            "ticker": "GS",
+            "gain": -1.572689
+          },
+          {
+            "ticker": "HD",
+            "gain": -6.131698
+          },
+          {
+            "ticker": "INTC",
+            "gain": -1.538205
+          },
+          {
+            "ticker": "JNJ",
+            "gain": -0.379077
+          },
+          {
+            "ticker": "JPM",
+            "gain": -2.109594
+          },
+          {
+            "ticker": "LLY",
+            "gain": -0.870528
+          },
+          {
+            "ticker": "MA",
+            "gain": -2.997884
+          },
+          {
+            "ticker": "MRK",
+            "gain": -0.922699
+          },
+          {
+            "ticker": "MSFT",
+            "gain": -5.414844
+          },
+          {
+            "ticker": "NKE",
+            "gain": 0.611944
+          },
+          {
+            "ticker": "NVDA",
+            "gain": -1.757092
+          },
+          {
+            "ticker": "ORCL",
+            "gain": -2.910361
+          },
+          {
+            "ticker": "OXY",
+            "gain": -4.508746
+          },
+          {
+            "ticker": "PFE",
+            "gain": -0.590532
+          },
+          {
+            "ticker": "RTX",
+            "gain": -6.923181
+          },
+          {
+            "ticker": "SLB",
+            "gain": -0.546709
+          },
+          {
+            "ticker": "TSLA",
+            "gain": 0.572879
+          },
+          {
+            "ticker": "UNH",
+            "gain": -5.34759
+          },
+          {
+            "ticker": "V",
+            "gain": -1.842451
+          },
+          {
+            "ticker": "WFC",
+            "gain": -3.240208
+          },
+          {
+            "ticker": "WMT",
+            "gain": -1.42273
+          },
+          {
+            "ticker": "XOM",
+            "gain": -1.928978
+          }
+        ]
+      }
+    },
+    {
+      "key": "peers",
+      "magnitude": {
+        "mse": 1.105039,
+        "gain": 4.025432,
+        "low": 1.705179,
+        "high": 6.687716,
+        "wins": 30,
+        "thirds": [
+          4.743071,
+          2.963644,
+          4.388399
+        ],
+        "byStock": [
+          {
+            "ticker": "AAPL",
+            "gain": 12.040528
+          },
+          {
+            "ticker": "ABBV",
+            "gain": 5.303001
+          },
+          {
+            "ticker": "AMD",
+            "gain": 2.125842
+          },
+          {
+            "ticker": "AMZN",
+            "gain": 2.917679
+          },
+          {
+            "ticker": "AVGO",
+            "gain": 1.399054
+          },
+          {
+            "ticker": "BA",
+            "gain": -4.10689
+          },
+          {
+            "ticker": "BAC",
+            "gain": 6.414122
+          },
+          {
+            "ticker": "CAT",
+            "gain": 2.680603
+          },
+          {
+            "ticker": "COP",
+            "gain": 10.14351
+          },
+          {
+            "ticker": "COST",
+            "gain": 3.182195
+          },
+          {
+            "ticker": "CRM",
+            "gain": -1.251392
+          },
+          {
+            "ticker": "CVX",
+            "gain": 0.332225
+          },
+          {
+            "ticker": "DE",
+            "gain": 3.15414
+          },
+          {
+            "ticker": "GE",
+            "gain": 6.969259
+          },
+          {
+            "ticker": "GS",
+            "gain": 4.675866
+          },
+          {
+            "ticker": "HD",
+            "gain": -5.668948
+          },
+          {
+            "ticker": "INTC",
+            "gain": 7.937027
+          },
+          {
+            "ticker": "JNJ",
+            "gain": -2.562089
+          },
+          {
+            "ticker": "JPM",
+            "gain": 9.353211
+          },
+          {
+            "ticker": "LLY",
+            "gain": 1.465355
+          },
+          {
+            "ticker": "MA",
+            "gain": 15.12706
+          },
+          {
+            "ticker": "MRK",
+            "gain": 2.403144
+          },
+          {
+            "ticker": "MSFT",
+            "gain": 4.792211
+          },
+          {
+            "ticker": "NKE",
+            "gain": -1.054848
+          },
+          {
+            "ticker": "NVDA",
+            "gain": 5.155537
+          },
+          {
+            "ticker": "ORCL",
+            "gain": 3.83567
+          },
+          {
+            "ticker": "OXY",
+            "gain": 31.450749
+          },
+          {
+            "ticker": "PFE",
+            "gain": 0.391777
+          },
+          {
+            "ticker": "RTX",
+            "gain": -0.538882
+          },
+          {
+            "ticker": "SLB",
+            "gain": 11.885498
+          },
+          {
+            "ticker": "TSLA",
+            "gain": 1.721754
+          },
+          {
+            "ticker": "UNH",
+            "gain": 3.764031
+          },
+          {
+            "ticker": "V",
+            "gain": 11.525103
+          },
+          {
+            "ticker": "WFC",
+            "gain": 1.706779
+          },
+          {
+            "ticker": "WMT",
+            "gain": 3.234692
+          },
+          {
+            "ticker": "XOM",
+            "gain": 9.557686
+          }
+        ]
+      },
+      "signed": {
+        "mse": 2.102373,
+        "gain": -3.02311,
+        "low": -3.914464,
+        "high": -2.139072,
+        "wins": 2,
+        "thirds": [
+          -3.11236,
+          -3.117523,
+          -2.91425
+        ],
+        "byStock": [
+          {
+            "ticker": "AAPL",
+            "gain": -5.754609
+          },
+          {
+            "ticker": "ABBV",
+            "gain": 0.305464
+          },
+          {
+            "ticker": "AMD",
+            "gain": -0.067472
+          },
+          {
+            "ticker": "AMZN",
+            "gain": 0.033477
+          },
+          {
+            "ticker": "AVGO",
+            "gain": -1.480707
+          },
+          {
+            "ticker": "BA",
+            "gain": -5.413553
+          },
+          {
+            "ticker": "BAC",
+            "gain": -6.357957
+          },
+          {
+            "ticker": "CAT",
+            "gain": -1.662371
+          },
+          {
+            "ticker": "COP",
+            "gain": -2.913605
+          },
+          {
+            "ticker": "COST",
+            "gain": -1.688263
+          },
+          {
+            "ticker": "CRM",
+            "gain": -3.062528
+          },
+          {
+            "ticker": "CVX",
+            "gain": -8.783219
+          },
+          {
+            "ticker": "DE",
+            "gain": -2.13577
+          },
+          {
+            "ticker": "GE",
+            "gain": -7.486961
+          },
+          {
+            "ticker": "GS",
+            "gain": -2.83402
+          },
+          {
+            "ticker": "HD",
+            "gain": -6.246702
+          },
+          {
+            "ticker": "INTC",
+            "gain": -1.953074
+          },
+          {
+            "ticker": "JNJ",
+            "gain": -2.106281
+          },
+          {
+            "ticker": "JPM",
+            "gain": -4.856599
+          },
+          {
+            "ticker": "LLY",
+            "gain": -0.81124
+          },
+          {
+            "ticker": "MA",
+            "gain": -3.124365
+          },
+          {
+            "ticker": "MRK",
+            "gain": -1.585238
+          },
+          {
+            "ticker": "MSFT",
+            "gain": -6.493801
+          },
+          {
+            "ticker": "NKE",
+            "gain": -0.038459
+          },
+          {
+            "ticker": "NVDA",
+            "gain": -1.612793
+          },
+          {
+            "ticker": "ORCL",
+            "gain": -3.217541
+          },
+          {
+            "ticker": "OXY",
+            "gain": -11.095507
+          },
+          {
+            "ticker": "PFE",
+            "gain": -0.493948
+          },
+          {
+            "ticker": "RTX",
+            "gain": -8.712884
+          },
+          {
+            "ticker": "SLB",
+            "gain": -4.554912
+          },
+          {
+            "ticker": "TSLA",
+            "gain": -0.175567
+          },
+          {
+            "ticker": "UNH",
+            "gain": -5.870908
+          },
+          {
+            "ticker": "V",
+            "gain": -3.971183
+          },
+          {
+            "ticker": "WFC",
+            "gain": -5.069834
+          },
+          {
+            "ticker": "WMT",
+            "gain": -2.793331
+          },
+          {
+            "ticker": "XOM",
+            "gain": -4.944705
+          }
+        ]
+      }
+    }
+  ],
+  "peerIncrement": {
+    "magnitude": {
+      "mse": 1.105039,
+      "gain": 0.298633,
+      "low": -0.664756,
+      "high": 1.258718,
+      "wins": 22,
+      "thirds": [
+        0.071104,
+        -0.023818,
+        0.605374
+      ],
+      "byStock": [
+        {
+          "ticker": "AAPL",
+          "gain": -1.43872
+        },
+        {
+          "ticker": "ABBV",
+          "gain": 2.870704
+        },
+        {
+          "ticker": "AMD",
+          "gain": 0.175829
+        },
+        {
+          "ticker": "AMZN",
+          "gain": 1.26267
+        },
+        {
+          "ticker": "AVGO",
+          "gain": 0.937716
+        },
+        {
+          "ticker": "BA",
+          "gain": -5.221173
+        },
+        {
+          "ticker": "BAC",
+          "gain": -0.503892
+        },
+        {
+          "ticker": "CAT",
+          "gain": 1.520731
+        },
+        {
+          "ticker": "COP",
+          "gain": -3.288536
+        },
+        {
+          "ticker": "COST",
+          "gain": 1.074093
+        },
+        {
+          "ticker": "CRM",
+          "gain": 1.718547
+        },
+        {
+          "ticker": "CVX",
+          "gain": -4.493547
+        },
+        {
+          "ticker": "DE",
+          "gain": 1.750817
+        },
+        {
+          "ticker": "GE",
+          "gain": -0.372351
+        },
+        {
+          "ticker": "GS",
+          "gain": 1.606407
+        },
+        {
+          "ticker": "HD",
+          "gain": 1.909874
+        },
+        {
+          "ticker": "INTC",
+          "gain": 0.213763
+        },
+        {
+          "ticker": "JNJ",
+          "gain": 0.420307
+        },
+        {
+          "ticker": "JPM",
+          "gain": 0.578388
+        },
+        {
+          "ticker": "LLY",
+          "gain": -2.018333
+        },
+        {
+          "ticker": "MA",
+          "gain": -7.005462
+        },
+        {
+          "ticker": "MRK",
+          "gain": 1.526565
+        },
+        {
+          "ticker": "MSFT",
+          "gain": 3.592566
+        },
+        {
+          "ticker": "NKE",
+          "gain": 0.139893
+        },
+        {
+          "ticker": "NVDA",
+          "gain": -0.510858
+        },
+        {
+          "ticker": "ORCL",
+          "gain": 2.026976
+        },
+        {
+          "ticker": "OXY",
+          "gain": -2.266421
+        },
+        {
+          "ticker": "PFE",
+          "gain": 1.013642
+        },
+        {
+          "ticker": "RTX",
+          "gain": 1.349444
+        },
+        {
+          "ticker": "SLB",
+          "gain": 0.755473
+        },
+        {
+          "ticker": "TSLA",
+          "gain": 0.656825
+        },
+        {
+          "ticker": "UNH",
+          "gain": -0.906844
+        },
+        {
+          "ticker": "V",
+          "gain": 1.065933
+        },
+        {
+          "ticker": "WFC",
+          "gain": -0.296686
+        },
+        {
+          "ticker": "WMT",
+          "gain": -0.34873
+        },
+        {
+          "ticker": "XOM",
+          "gain": -1.868001
+        }
+      ]
+    },
+    "signed": {
+      "mse": 2.102373,
+      "gain": -0.864277,
+      "low": -1.174081,
+      "high": -0.534485,
+      "wins": 5,
+      "thirds": [
+        -0.564946,
+        -0.794166,
+        -1.058201
+      ],
+      "byStock": [
+        {
+          "ticker": "AAPL",
+          "gain": -1.941308
+        },
+        {
+          "ticker": "ABBV",
+          "gain": 0.277711
+        },
+        {
+          "ticker": "AMD",
+          "gain": 0.542055
+        },
+        {
+          "ticker": "AMZN",
+          "gain": -0.207963
+        },
+        {
+          "ticker": "AVGO",
+          "gain": -0.073808
+        },
+        {
+          "ticker": "BA",
+          "gain": -0.091033
+        },
+        {
+          "ticker": "BAC",
+          "gain": -2.28716
+        },
+        {
+          "ticker": "CAT",
+          "gain": -0.806241
+        },
+        {
+          "ticker": "COP",
+          "gain": -1.513061
+        },
+        {
+          "ticker": "COST",
+          "gain": -0.694966
+        },
+        {
+          "ticker": "CRM",
+          "gain": -0.705917
+        },
+        {
+          "ticker": "CVX",
+          "gain": -1.58505
+        },
+        {
+          "ticker": "DE",
+          "gain": -0.355838
+        },
+        {
+          "ticker": "GE",
+          "gain": -5.647674
+        },
+        {
+          "ticker": "GS",
+          "gain": -1.241802
+        },
+        {
+          "ticker": "HD",
+          "gain": -0.10836
+        },
+        {
+          "ticker": "INTC",
+          "gain": -0.408584
+        },
+        {
+          "ticker": "JNJ",
+          "gain": -1.720681
+        },
+        {
+          "ticker": "JPM",
+          "gain": -2.690252
+        },
+        {
+          "ticker": "LLY",
+          "gain": 0.058776
+        },
+        {
+          "ticker": "MA",
+          "gain": -0.1228
+        },
+        {
+          "ticker": "MRK",
+          "gain": -0.656482
+        },
+        {
+          "ticker": "MSFT",
+          "gain": -1.023535
+        },
+        {
+          "ticker": "NKE",
+          "gain": -0.654408
+        },
+        {
+          "ticker": "NVDA",
+          "gain": 0.141807
+        },
+        {
+          "ticker": "ORCL",
+          "gain": -0.298493
+        },
+        {
+          "ticker": "OXY",
+          "gain": -6.302593
+        },
+        {
+          "ticker": "PFE",
+          "gain": 0.096016
+        },
+        {
+          "ticker": "RTX",
+          "gain": -1.673822
+        },
+        {
+          "ticker": "SLB",
+          "gain": -3.986409
+        },
+        {
+          "ticker": "TSLA",
+          "gain": -0.752758
+        },
+        {
+          "ticker": "UNH",
+          "gain": -0.496753
+        },
+        {
+          "ticker": "V",
+          "gain": -2.090221
+        },
+        {
+          "ticker": "WFC",
+          "gain": -1.772203
+        },
+        {
+          "ticker": "WMT",
+          "gain": -1.351375
+        },
+        {
+          "ticker": "XOM",
+          "gain": -2.958656
+        }
+      ]
+    }
+  },
+  "ewma": {
+    "decay": 0.94,
+    "gain": 5.658551,
+    "low": 4.040772,
+    "high": 7.068877,
+    "ownVsEwma": {
+      "gain": -0.417184,
+      "low": -1.707411,
+      "high": 0.872826,
+      "wins": 18,
+      "thirds": [
+        -2.422388,
+        -0.691611,
+        0.644741
+      ]
+    }
+  },
+  "tail": {
+    "shock": {
+      "n": 1072,
+      "dates": 35,
+      "hits": 239,
+      "up": 105,
+      "down": 134,
+      "rate": 22.294776,
+      "upRate": 9.794776,
+      "downRate": 12.5
+    },
+    "other": {
+      "n": 23768,
+      "dates": 669,
+      "hits": 1780,
+      "up": 942,
+      "down": 838,
+      "rate": 7.489061,
+      "upRate": 3.963312,
+      "downRate": 3.525749
+    },
+    "gap": {
+      "value": 14.805715,
+      "low": 2.793309,
+      "high": 26.607289,
+      "validDraws": 10000
+    },
+    "leaveOneOut": [
+      12.202059,
+      15.580437
+    ],
+    "thirds": [
+      {
+        "shock": {
+          "n": 36,
+          "dates": 1,
+          "hits": 2,
+          "up": 2,
+          "down": 0,
+          "rate": 5.555556,
+          "upRate": 5.555556,
+          "downRate": 0.0
+        },
+        "other": {
+          "n": 8244,
+          "dates": 229,
+          "hits": 425,
+          "up": 236,
+          "down": 189,
+          "rate": 5.155264,
+          "upRate": 2.862688,
+          "downRate": 2.292576
+        }
+      },
+      {
+        "shock": {
+          "n": 450,
+          "dates": 14,
+          "hits": 68,
+          "up": 21,
+          "down": 47,
+          "rate": 15.111111,
+          "upRate": 4.666667,
+          "downRate": 10.444444
+        },
+        "other": {
+          "n": 7830,
+          "dates": 220,
+          "hits": 610,
+          "up": 306,
+          "down": 304,
+          "rate": 7.790549,
+          "upRate": 3.908046,
+          "downRate": 3.882503
+        }
+      },
+      {
+        "shock": {
+          "n": 586,
+          "dates": 20,
+          "hits": 169,
+          "up": 82,
+          "down": 87,
+          "rate": 28.83959,
+          "upRate": 13.993174,
+          "downRate": 14.846416
+        },
+        "other": {
+          "n": 7694,
+          "dates": 220,
+          "hits": 745,
+          "up": 400,
+          "down": 345,
+          "rate": 9.68287,
+          "upRate": 5.198856,
+          "downRate": 4.484014
+        }
+      }
+    ],
+    "brier": {
+      "gain": 0.060289,
+      "low": -0.171557,
+      "high": 0.309208,
+      "wins": 21,
+      "thirds": [
+        0.155421,
+        -0.098428,
+        0.133942
+      ],
+      "base": 0.072301,
+      "withShock": 0.072258
+    }
+  }
+}

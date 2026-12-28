@@ -9,6 +9,7 @@ import { StudyLinks, RelatedTools } from "../components/StudyLinks";
 import StudyCatalog from "../components/StudyCatalog";
 import CornPlantingChart from "../components/CornPlantingChart";
 import RelationshipStudy from "../components/Relationships/Study";
+import { FollowUp, series } from "../components/Spillovers";
 
 // Reviewed citation exceptions only; do not normalize variants into permission.
 const exactSourceUrls = [
@@ -132,6 +133,12 @@ export default function Experiments({ publication }: { publication?: unknown }) 
           : selected ? <>
             <Link className="research-back" to={`/experiments${search}`}>← All experiments</Link>
             <RelatedTools id={selected.id} />
+            {series.some(entry=>entry.id===selected.id && entry.version===selected.hypothesisVersion) &&
+              <FollowUp key={selected.id} id={selected.id} link={item=>
+                <Link key={item.id} aria-current={selected.id===item.id?"page":undefined} to={`/experiments/${item.id}${search}`}>{item.no} {item.label}</Link>}/>}
+            {selected.id==="MARKET-LEAD-LAG-001" && <nav className="sl-related" aria-label="Market relationships follow-up">
+              <span>Follow-up studies</span>{series.map(item=><Link key={item.id} to={`/experiments/${item.id}`}>{item.no} {item.label}</Link>)}
+            </nav>}
             {selected.id === "MARKET-LEAD-LAG-001" && selected.hypothesisVersion === "lead-lag-39-v1" && <RelationshipStudy />}
             {selected.id==="BA-Q1-2027-FORECAST-001" && <p className="research-caption"><a className="research-button" href="/research/company-growth/index.html">Open the frozen Boeing forecast</a> Q1 2027 business results · outcome pending in this snapshot</p>}
             <div className="research-dossier">

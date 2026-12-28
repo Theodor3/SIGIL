@@ -16,8 +16,10 @@ test('all twelve prior registry objects and projected entries remain unchanged',
 });
 
 test('snapshot is the existing publisher projection of the whole deduplicated catalog',()=>{
-  assert.equal(additions.length,39);assert.equal(snapshot.experiments.length,51);
-  assert.equal(new Set(registry.experiments.map(item=>item.id)).size,51);
+  assert.equal(additions.length,44);assert.equal(snapshot.experiments.length,56);
+  assert.equal(new Set(registry.experiments.map(item=>item.id)).size,56);
+  assert.equal(digest(registry.experiments.slice(0,51)),'0dd35de14e7ca3fc6938486a9686d6c18da212ad662053b16f4dad364761df21');
+  assert.equal(digest(snapshot.experiments.slice(0,51)),'54bc0b91add7be65873bb0e1711e81f89e16dab755543903509ef09a12dba7bb');
   assert.deepEqual(projectRegistry(registry,snapshot.reviewedOn),snapshot);
 });
 

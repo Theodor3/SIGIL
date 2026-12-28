@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "publicationMode": "reviewed_snapshot",
   "reviewedOn": "2026-12-27",
-  "contentSha256": "54bc0b91add7be65873bb0e1711e81f89e16dab755543903509ef09a12dba7bb",
+  "contentSha256": "72fd2b14c53d04add9deef7aac21100bc774e5793d3716b2f6d9e4bed0156c4f",
   "experiments": [
     {
       "id": "DSM-TEMP-PAPER-001",
@@ -1820,6 +1820,191 @@
           "id": "F004",
           "status": "limitations",
           "summary": "A retrospective Yahoo Finance archive supplied adjusted closes for 36 stocks, SPY and two commodity funds, CORN and DBA. Choosing surviving tickers can bias results. This review used one historical split and was recorded after the analysis. It cannot establish a trading edge. The shift check covers one focus and search range only."
+        }
+      ],
+      "publicSources": []
+    },
+    {
+      "id": "MOVE-SIZE-001",
+      "title": "52 · Forecasting the size of a move",
+      "type": "reviewed_summary",
+      "ticker": "36 stocks",
+      "stage": "market relationships follow-up",
+      "status": "mixed_exploratory_result",
+      "hypothesisVersion": "spillovers-52-v1",
+      "hypothesis": "Can recent daily returns forecast tomorrow’s move size or direction? Test volatility clustering against a constant, SPY and the other 35 stocks.",
+      "createdAt": "2026-12-27",
+      "nextAction": "Freeze the simple exponentially weighted forecast and the regression. Score both on new dates and a basket selected before the first forecast.",
+      "originalPublicationTimesVerified": false,
+      "predictiveResultsAvailable": true,
+      "sourceSamples": 690,
+      "findings": [
+        {
+          "id": "F001",
+          "status": "method",
+          "summary": "Each stock contributes 1,588 training forecasts after a 22-session warmup and 690 later outcomes. Fit separate models for absolute and signed returns using yesterday’s return and 1, 5 and 22-session average absolute returns. Scale each stock by its earlier mean absolute return. Compare normalized mean squared error against its training mean."
+        },
+        {
+          "id": "F002",
+          "status": "finding",
+          "summary": "The own-history model cut move-size error by 5.26% and improved 31 of 36 stocks. Signed-return error rose by 1.72%. Adding the other 35 stocks to a model already using SPY and own history improved move-size error by 0.30%. Its 95% block interval includes zero."
+        },
+        {
+          "id": "F003",
+          "status": "sensitivity",
+          "summary": "A simpler exponentially weighted moving average of absolute returns with 0.94 decay cut error by 5.66%. This comparison was added after the first results. The fitted regression beat it for 18 of 36 stocks."
+        },
+        {
+          "id": "F004",
+          "status": "limitations",
+          "summary": "The target is the absolute close-to-close return, a noisy measure of movement. Study 51 already used this period. The archive reflects retrospectively chosen stocks and adjusted prices. The fixed-model intervals resample whole dates in blocks of 20. They cannot account for choosing the basket or reusing the test period."
+        }
+      ],
+      "publicSources": []
+    },
+    {
+      "id": "OIL-RESIDUALS-001",
+      "title": "53 · What Exxon and Chevron still share",
+      "type": "reviewed_summary",
+      "ticker": "XOM · CVX",
+      "stage": "market relationships follow-up",
+      "status": "descriptive_result",
+      "hypothesisVersion": "spillovers-53-v1",
+      "hypothesis": "Does Exxon still move with Chevron after removing broad market and energy exposure? Compare same-day correlation with Exxon leading by seven trading sessions.",
+      "createdAt": "2026-12-27",
+      "nextAction": "Repeat with a broader energy proxy selected in advance. Compare with stocks outside energy and keep all later observations untouched until scoring.",
+      "originalPublicationTimesVerified": false,
+      "predictiveResultsAvailable": false,
+      "sourceSamples": 690,
+      "findings": [
+        {
+          "id": "F001",
+          "status": "method",
+          "summary": "Fit the two stocks separately on 1,610 earlier daily returns. The market adjustment uses SPY. The second adjustment also includes the equal-weight daily return of COP, OXY and SLB. Subtract each fitted return on the later dates and compare the residuals."
+        },
+        {
+          "id": "F002",
+          "status": "finding",
+          "summary": "Same-day correlation was 0.811 without controls, 0.819 with SPY and 0.545 after both controls. At a seven-session delay the corresponding correlations were −0.042, +0.010 and +0.025. Each lagged comparison has 683 matched daily pairs."
+        },
+        {
+          "id": "F003",
+          "status": "limitations",
+          "summary": "The seven-session delay came from Study 51. These are daily returns separated by seven sessions. Same-day controls describe shared movements after the close. Neither series establishes what caused a change. Historical adjusted prices and membership are retrospective."
+        }
+      ],
+      "publicSources": []
+    },
+    {
+      "id": "PEER-TAIL-001",
+      "title": "54 · Extreme moves after a market shock",
+      "type": "reviewed_summary",
+      "ticker": "36 stocks",
+      "stage": "market relationships follow-up",
+      "status": "mixed_exploratory_result",
+      "hypothesisVersion": "spillovers-54-v1",
+      "hypothesis": "Does a large move across the other 35 stocks raise the chance that a stock has an extreme move tomorrow? Test upside and downside separately.",
+      "createdAt": "2026-12-27",
+      "nextAction": "Check new shock dates against the same thresholds. Compare with a model that already accounts for the stock’s own history and SPY before considering alerts.",
+      "originalPublicationTimesVerified": false,
+      "predictiveResultsAvailable": true,
+      "sourceSamples": 690,
+      "findings": [
+        {
+          "id": "F001",
+          "status": "method",
+          "summary": "For each target, average the other 35 stocks’ absolute returns scaled by each stock’s earlier mean size. A shock reaches the earlier 90th percentile of that average. An extreme outcome exceeds the target’s own earlier 90th percentile for absolute moves. Both cutoffs use 1,588 aligned training rows."
+        },
+        {
+          "id": "F002",
+          "status": "finding",
+          "summary": "Extreme moves occurred in 239 of 1,072 stock-days after shocks and 1,780 of 23,768 other stock-days. The gap was 14.81 percentage points. Because the target is excluded each time, both groups can appear on one date. Only 35 dates contributed shock observations."
+        },
+        {
+          "id": "F003",
+          "status": "baseline",
+          "summary": "The Brier score averages squared probability errors. Adding a shock indicator to own history and SPY reduced that error by 0.06%, with a 95% interval that includes zero. Linear probability estimates are clipped to zero through one."
+        },
+        {
+          "id": "F004",
+          "status": "limits",
+          "summary": "The three chronological periods had 1, 14 and 20 shock dates. Results can reflect volatility clustering. A follow-up check dropping one shock date at a time left a gap of 12.20 to 15.58 percentage points. The dates and basket were previously inspected."
+        }
+      ],
+      "publicSources": []
+    },
+    {
+      "id": "CUSTOMER-LINKS-001",
+      "title": "55 · Do customer industries lead suppliers?",
+      "type": "reviewed_summary",
+      "ticker": "26 stocks",
+      "stage": "market relationships follow-up",
+      "status": "negative_result",
+      "hypothesisVersion": "spillovers-55-v1",
+      "hypothesis": "Can a supply-chain network from the BEA input-output table improve next-day supplier forecasts beyond a stock’s own return and SPY?",
+      "createdAt": "2026-12-27",
+      "nextAction": "Get a dated input-output table and improve customer coverage. Freeze the stock mapping and the minimum coverage rule before another forecast test.",
+      "originalPublicationTimesVerified": false,
+      "predictiveResultsAvailable": true,
+      "sourceSamples": 690,
+      "findings": [
+        {
+          "id": "F001",
+          "status": "coverage",
+          "summary": "A manual mapping assigns 30 of the 36 stocks to 14 industries. Excluding same-sector customers leaves 99 positive links across 11 supplier industries and 26 diagnostic stock targets. None pass a 40% sales-coverage threshold. The best coverage is machinery at 28.01%."
+        },
+        {
+          "id": "F002",
+          "status": "method",
+          "summary": "The base regression uses the stock’s own previous return and SPY. The second model adds yesterday’s customer return, using equal stock weights within each buyer industry and sales shares across covered customers. Scale squared errors by each target’s earlier return variance."
+        },
+        {
+          "id": "F003",
+          "status": "finding",
+          "summary": "The added customer series increased mean squared error by 0.034%. It helped 13 of 26 stocks. Of 199 shuffled customer assignments, 21 matched or beat the actual network. The comparison preserves each supplier’s weight distribution and link count, but buyer totals can change."
+        },
+        {
+          "id": "F004",
+          "status": "limits",
+          "summary": "The vintage of the archived US BEA Summary Use table is unknown. Industry flows do not verify individual contracts. The narrow coverage and previously examined stock sample make this an exploratory diagnostic only."
+        }
+      ],
+      "publicSources": []
+    },
+    {
+      "id": "OPTION-SPREADS-001",
+      "title": "56 · What survives the option spread?",
+      "type": "reviewed_summary",
+      "ticker": "EQT · CRK · SM · CRC",
+      "stage": "market relationships follow-up",
+      "status": "feasibility_blocked",
+      "hypothesisVersion": "spillovers-56-v1",
+      "hypothesis": "Can a volatility forecast beat implied volatility around earnings after costs? First check quote coverage and the cost of crossing both legs of a straddle.",
+      "createdAt": "2026-12-27",
+      "nextAction": "Collect timestamped stock and option quotes with sizes, a verified implied-volatility calculation and an archived forecast over the same horizon. Include fees and fill assumptions.",
+      "originalPublicationTimesVerified": false,
+      "predictiveResultsAvailable": false,
+      "sourceSamples": 640,
+      "findings": [
+        {
+          "id": "F001",
+          "status": "coverage",
+          "summary": "Across four earnings events in 2025, 613 of 640 option observations had a positive bid below the ask, 26 had zero bids and one was crossed. A straddle pairs a call and put with the same strike and expiry. Of 106 first-day pairs, 99 passed the opening screen."
+        },
+        {
+          "id": "F002",
+          "status": "finding",
+          "summary": "At the final observation 38 eligible pairs were missing and four had invalid quotes. Of 57 usable pairs, nine rose at midpoint prices. Only three had a combined final bid above the opening ask. All three came from CRC. Just 54 pairs had usable quotes on every date."
+        },
+        {
+          "id": "F003",
+          "status": "cost",
+          "summary": "The median sum of opening and closing half-spreads was 12.22% of the opening midpoint. All quote changes use that same denominator. The comparison omits fees, slippage and size. The 57 observations share four event dates."
+        },
+        {
+          "id": "F004",
+          "status": "missing_evidence",
+          "summary": "None of these issuers appears in the 36-stock forecast sample. Quote clocks, forecast horizons and implied volatility cannot be aligned. Historical quotes do not prove executable fills. No volatility mispricing estimate is available."
         }
       ],
       "publicSources": []

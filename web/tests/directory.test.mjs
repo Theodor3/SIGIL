@@ -23,7 +23,8 @@ test("the index includes every published ID and each unique destination once",()
 test("lead-lag result is a separate searchable study and the scanner is a tool",()=>{
   const pick=find({kind:"Study",q:"XOM CVX covariance",status:"negative_result"});
   assert.deepEqual(pick.map(i=>i.url),["/experiments/MARKET-LEAD-LAG-001"]);
-  assert.equal(find({kind:"Study",sort:"registered"})[0].key,pick[0].key);
+  assert.ok(find({kind:"Study",sort:"registered"}).slice(0,6).some(item=>item.key===pick[0].key));
+  assert.equal(find({kind:"Study",q:"market relationships follow-up"}).length,5);
   assert.equal(find({kind:"Tool",q:"Market relationships"})[0].url,"/experiments/relationships");
 });
 test("embedded studies keep all records and route to embedded tools with the same vote keys",()=>{
