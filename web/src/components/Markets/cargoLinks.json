@@ -1,0 +1,186 @@
+{
+  "chokepoint1": [
+    {
+      "commodity": "Containers",
+      "ticker": "MAERSK-B.CO",
+      "company": "A.P. Møller – Mærsk",
+      "link": "ME11 and MECL used Suez. Maersk moved selected sailings to the Cape, so fewer canal crossings can mean rerouting.",
+      "source": "https://www.maersk.com/news/articles/2026/02/27/me11-mecl-sailing-changes-cape-of-good-hope-2026",
+      "asOf": "2026-02-27"
+    },
+    {
+      "commodity": "Containers",
+      "ticker": "ZIM",
+      "company": "ZIM Integrated Shipping",
+      "link": "FY25 filing cites Red Sea restrictions on Suez access. Longer voyages can absorb vessel capacity.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1654126/000117891326000784/zk2634463.htm",
+      "asOf": "2026-03-09"
+    }
+  ],
+  "chokepoint2": [
+    {
+      "commodity": "LPG",
+      "ticker": "LPG",
+      "company": "Dorian LPG",
+      "link": "US Gulf–Asia gas carriers use these locks. Waiting time can fall on the operator, while some ships can use the old locks.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1596993/000159699325000034/lpg-20250331x10k.htm",
+      "asOf": "2025-05-29"
+    },
+    {
+      "commodity": "LNG",
+      "ticker": "SHEL",
+      "company": "Shell",
+      "link": "The Shell-chartered Maran Gas Apollonia made the first LNG transit through the expanded locks. Single historical voyage.",
+      "source": "https://pancanal.com/en/first-ever-lng-vessel-transits-the-expanded-panama-canal-ushering-in-new-era-for-the-segment-and-global-lng-trade/",
+      "asOf": "2016-07-25"
+    },
+    {
+      "commodity": "Containers",
+      "ticker": "ZIM",
+      "company": "ZIM Integrated Shipping",
+      "link": "ZIM cites Panama drought risk for container services and uses Panama as an alternative to Suez.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1654126/000117891326000784/zk2634463.htm",
+      "asOf": "2026-03-09"
+    }
+  ],
+  "chokepoint3": [
+    {
+      "commodity": "Kazakh crude",
+      "ticker": "SHEL",
+      "company": "Shell",
+      "link": "Shell Kazakhstan chartered Aegean Myth from CPC’s Black Sea terminal toward the Turkish Straits. One documented sailing.",
+      "source": "https://www.cpc.ru/EN/press/releases/2018/Pages/20181228.aspx",
+      "asOf": "2018-12-28"
+    },
+    {
+      "commodity": "Kazakh crude",
+      "ticker": "CVX",
+      "company": "Chevron",
+      "link": "Chevron affiliate held 15% of CPC in this report. Its Black Sea export terminal feeds Turkish Straits traffic. Indirect exposure.",
+      "source": "https://www.cpc.ru/EN/press/releases/2018/Pages/20181228.aspx",
+      "asOf": "2018-12-28"
+    }
+  ],
+  "chokepoint4": [
+    {
+      "commodity": "Containers",
+      "ticker": "MAERSK-B.CO",
+      "company": "A.P. Møller – Mærsk",
+      "link": "Maersk Denver crossed Bab el-Mandeb on MECL voyage 552W. This confirms one passage, not current service frequency.",
+      "source": "https://www.maersk.com/tr-tr/news/articles/2026/01/12/additional-trans-suez-sailing",
+      "asOf": "2026-01-12"
+    }
+  ],
+  "chokepoint5": [
+    {
+      "commodity": "LNG",
+      "ticker": "9104.T",
+      "company": "Mitsui O.S.K. Lines",
+      "link": "MOL-managed LNG Saturn responded to a November 2025 rescue in the strait. Vessel presence only, cargo status unknown.",
+      "source": "https://airfreight.news/articles/full/crewmembers-of-mol-group-managed-lng-vessel-earn-imo-commendation-for-2025-rescue-operation",
+      "asOf": "2026-07-21"
+    },
+    {
+      "commodity": "Containers",
+      "ticker": "GSL",
+      "company": "Global Ship Lease",
+      "link": "The company identifies Malacca piracy risk to ships and crews. Exposure is qualitative, with no vessel count disclosed.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1430725/000114036126009637/gsl-20251231.htm",
+      "asOf": "2026-03-16"
+    }
+  ],
+  "chokepoint6": [
+    {
+      "commodity": "Crude oil",
+      "ticker": "2222.SR",
+      "company": "Saudi Aramco",
+      "link": "Aramco used its East–West pipeline and storage to sustain exports during disruption. A transit decline can overstate lost production.",
+      "source": "https://www.aramco.com/en/news-media/news/2026/aramco-announces-second-quarter-and-half-year-2026-results",
+      "asOf": "2026-08-04"
+    },
+    {
+      "commodity": "LPG",
+      "ticker": "BWLP",
+      "company": "BW LPG",
+      "link": "BW LPG flags disruptions to Gulf shipping routes. Charter rates and vessel availability can move in different directions.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1649313/000110465926037215/bwlp-20251231x20f.htm",
+      "asOf": "2026-03-31"
+    }
+  ],
+  "chokepoint7": [
+    {
+      "commodity": "Containers",
+      "ticker": "MAERSK-B.CO",
+      "company": "A.P. Møller – Mærsk",
+      "link": "Selected ME11 and MECL sailings shifted from Suez to the Cape. These are alternate legs of the same services.",
+      "source": "https://www.maersk.com/news/articles/2026/02/27/me11-mecl-sailing-changes-cape-of-good-hope-2026",
+      "asOf": "2026-02-27"
+    },
+    {
+      "commodity": "LPG",
+      "ticker": "LPG",
+      "company": "Dorian LPG",
+      "link": "Dorian estimates that the Cape adds about 15 days versus Panama for US Gulf–Asia voyages. Actual diversions vary.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1596993/000159699325000034/lpg-20250331x10k.htm",
+      "asOf": "2025-05-29"
+    }
+  ],
+  "chokepoint8": [
+    {
+      "commodity": "Containers",
+      "ticker": "MAERSK-B.CO",
+      "company": "A.P. Møller – Mærsk",
+      "link": "Maersk and its APM Terminals unit described twin transshipment hubs at Algeciras and Tangier. Regional terminal exposure.",
+      "source": "https://www.maersk.com/~/media_sc9/maersk/corporate/press/publications/files/2017-september-maersk-post-full-issue.pdf#page=28",
+      "asOf": "2017-09"
+    }
+  ],
+  "chokepoint9": [
+    {
+      "commodity": "Truck freight",
+      "ticker": "DFDS.CO",
+      "company": "DFDS",
+      "link": "DFDS operated Dover–Calais ferries and announced the end of a space-sharing agreement. Vehicle loads cannot be read from vessel counts.",
+      "source": "https://www.dfds.com/en/about/media/news/dfds-to-leave-space-charter-agreement-on-dover-calais",
+      "asOf": "2024-07-26"
+    }
+  ],
+  "chokepoint11": [
+    {
+      "commodity": "Offshore wind",
+      "ticker": "9104.T",
+      "company": "Mitsui O.S.K. Lines",
+      "link": "MOL contracted a maintenance vessel for Greater Changhua wind farms. Local service exposure, not through freight.",
+      "source": "https://www.mol.co.jp/en/pr/2020/20026.html",
+      "asOf": "2020-04-17"
+    },
+    {
+      "commodity": "Offshore wind",
+      "ticker": "ORSTED.CO",
+      "company": "Ørsted",
+      "link": "Ørsted installed turbines at the 920 MW Greater Changhua 2b and 4 project. Local vessel access matters for maintenance.",
+      "source": "https://orsted.com/en/media/news/2026/01/all-wind-turbines-installed-at-orsteds-920-mw-grea-14757941",
+      "asOf": "2026-01-20"
+    }
+  ],
+  "chokepoint13": [
+    {
+      "commodity": "Electricity",
+      "ticker": "9513.T",
+      "company": "J-POWER",
+      "link": "J-POWER Transmission Network ordered work on the Hokkaido–Honshu link. Its undersea section crosses this strait. Traffic is not power flow.",
+      "source": "https://www.global.toshiba/ww/news/energy/2026/03/news-20260316-01.html",
+      "asOf": "2026-03-16"
+    }
+  ],
+  "chokepoint26": [
+    {
+      "commodity": "LNG",
+      "ticker": "9104.T",
+      "company": "Mitsui O.S.K. Lines",
+      "link": "MOL reported Vladimir Rusanov reaching the Bering Strait on an eastbound Yamal LNG voyage to China. Historical seasonal voyage.",
+      "source": "https://www.mol.co.jp/en/pr/2018/18043.html",
+      "asOf": "2018-07-06"
+    }
+  ]
+}

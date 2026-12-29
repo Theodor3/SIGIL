@@ -1,7 +1,8 @@
+import {Geography} from "./Geography";
 import {useState} from "react";
 import us from "./nuclear.json";
 import hydro from "./india.json";
-import thermal from "./thermal.json";
+
 
 const tickers=Array.from(new Set(us.units.map(u=>u.ticker))).sort();
 const plants=new Map(us.units.map(u=>[u.id,u]));
@@ -53,7 +54,7 @@ export default function Outages({initial}:{initial:string}){
   <div className="at-grid at-study">
    <div className="at-map">
     <svg viewBox={[left,top,india?280:620,india?165:280].join(" ")} style={{aspectRatio:india?"280/165":"620/280",touchAction:"auto",cursor:"default"}} aria-label="Study sites by listed operator">
-     <path d={thermal.land} fill="#24445a" stroke="#507994" strokeWidth=".4" fillRule="evenodd"/>
+     <Geography x={india?84:-95} y={india?29.75:37} z={india?12:5.8}/>
      {sites.filter(s=>india===(s.ticker==="NHPC")).map(s=>{
        const selected=row?.plant.includes(s.plant)&&s.ticker===row.ticker;
        const pos=s.plant==="James A Fitzpatrick"?[-76.4084,43.5214]:s.pos;

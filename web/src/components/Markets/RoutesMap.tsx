@@ -1,8 +1,10 @@
+import {RouteLines,TradeStudy} from "./Shipping";
+import {Geography} from "./Geography";
 import {useEffect,useRef,useState} from "react";
 import {useAtlas} from "./useAtlas";
 import fleet from "./ships.json";
 import transits from "./flows.json";
-import thermal from "./thermal.json";
+
 import fallback from "./nightFallback";
 const day=86400000;
 const iso=(t:number)=>new Date(t).toISOString().slice(0,10);
@@ -51,14 +53,17 @@ function useLights(enabled:boolean,date:string,x:number,y:number,z:number){
  {date:"2026-12-26",tiles:[],status:enabled?(error?"Tiles unavailable · archive":"Loading · archive"):"Archive"};
 }
 export default function RoutesMap({layer,auto}:{layer:string;auto:boolean}){
- const sea=layer==="Ships",lights=layer==="Night lights";
+ const sea=layer==="Baltic AIS",lights=layer==="Night lights";
  const fleetFeed=useAtlas("ships",auto&&sea),flowFeed=useAtlas("flows",auto&&!sea&&!lights);
  const ships=fleetFeed.data?.ships??fleet.ships;
  const flows=flowFeed.data??transits;
  const [view,move]=useState(sea?[24,60.5,12]:[0,0,1]);
  const [x,y,z]=view;
  const [filter,setFilter]=useState("All");
- const [choice,select]=useState(0);
+ const [index,setIndex]=useState(0);
+ const [channelId,setChannel]=useState(transits.rows[0].id);
+ const choice=sea?index:Math.max(0,flows.rows.findIndex(r=>r.id===channelId));
+ function select(i:number){if(sea)setIndex(i);else setChannel(flows.rows[i].id);}
  const [offset,compare]=useState(0);
  const [clock,tick]=useState(Date.now);
  useEffect(()=>{const timer=setInterval(()=>tick(Date.now()),3600000);return()=>clearInterval(timer);},[]);
@@ -91,7 +96,8 @@ export default function RoutesMap({layer,auto}:{layer:string;auto:boolean}){
       {lights&&<g style={{filter:"brightness(1.8) contrast(1.05)"}}>
        {frame.tiles.length?frame.tiles.map(t=><image key={t.x+","+t.y} x={t.x*10} y={t.y*10} width={t.size*10} height={t.size*10} href={t.url}/>):<image x={-1800} y={-900} width={3600} height={1800} href={fallback}/>}
       </g>}
-      <path d={thermal.land} fillRule="evenodd" fill={lights?"none":"#1d3c50"} stroke={lights?"#304055":"#466981"} strokeWidth={2/z}/>
+      <Geography x={x} y={y} z={z} dark={lights} avoid={sea?list:lights?[]:flows.rows}/>
+      {!sea&&!lights&&<RouteLines id={channel.id} z={z}/>}
      </g>
      {sea?list.map(s=><g key={s.i} onClick={()=>select(s.i)} transform={'translate('+s.x*10+' '+(-s.y*10)+') scale('+1/z+') rotate('+(s.track??0)+')'}>
       <title>{s.type+" · "+speed(s.speed)}</title>
@@ -117,5 +123,6 @@ export default function RoutesMap({layer,auto}:{layer:string;auto:boolean}){
    sea?<><b>{selected.type} · {speed(selected.speed)} · {selected.y}°N {selected.x}°E</b><p>{new Date(selected.time).toISOString().slice(11,19)} UTC · {ships.length} regional observations. Positions up to 15 minutes old at collection. Newest 100 in view listed. Filters cover selected commercial AIS codes only.</p><a href="https://www.digitraffic.fi/en/marine-traffic/ais/">Fintraffic / digitraffic.fi</a> · <a href={fleet.license}>CC BY 4.0</a> · filtered and rounded</>:
    <><b>{channel.name} · {channel.current} passages vs {channel.prior} last week · {diff(channel.changePct)}</b><p>{channel.tankers} tankers · {channel.containers} container ships. Counts represent transits, not cargo volumes or unique vessels.</p><a href={transits.url}>IMF PortWatch ↗</a></>}
   </article>
+  {!sea&&!lights&&<TradeStudy key={channel.id} id={channel.id} name={channel.name}/>}
  </>;
 }
