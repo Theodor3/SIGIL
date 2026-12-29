@@ -1,17 +1,20 @@
+import {useAtlas} from "./useAtlas";
+import Outages from "./Outages";
 import Atlas,{Reactions} from "./Atlas";
 import {useState} from "react";
 import snapshot from "./hazards.json";
 import "./exposure.css";
 
-type EventRow = {id:string; title:string; time:number; kind:string};
-type Match = {event:string; id:string; name:string; country:string; fuel:string; distance:number};
-const {events,hits,end,latest,assets}:{
-  events:EventRow[]; hits:Match[]; end:number; latest:number|null; assets:number
-}=snapshot;
+type EventRow={id:string;kind:string};
 const date=(t:number)=>new Date(t).toISOString().slice(0,16).replace("T"," ");
 const url=(e:EventRow)=>(e.kind==="quake"?"https://earthquake.usgs.gov/earthquakes/eventpage/":"https://eonet.gsfc.nasa.gov/api/v3/events/")+encodeURIComponent(e.id);
 
 export default function Exposure(){
+  const [issuer,link]=useState({symbol:"US",version:0});
+  const [auto,toggle]=useState(true);
+  const feed=useAtlas("connections",auto);
+  const data=feed.data??snapshot;
+  const {events,hits,end,latest,assets}=data;
   const [radius,setRadius]=useState(50);
   const [fuel,setFuel]=useState("");
   const [focus,setFocus]=useState("");
@@ -21,10 +24,10 @@ export default function Exposure(){
   const active=groups.find(g=>g.id===focus)??groups[0];
   const lag=latest===null?null:Math.floor((end-latest)/3600000);
   return <section className="hz">
-    <span className="mx-label">Power infrastructure / 7-day archive</span>
+    <span className="mx-label">Power infrastructure / 7 days</span>
     <h2>Infrastructure atlas</h2>
-    <p>Week ending {date(end)} UTC · {assets.toLocaleString("en-US")} WRI records</p>
-    <Atlas events={groups.map(g=>g.id)} onEvent={setFocus} key={active?.id} event={active?.id} ids={active?.rows.map(r=>r.id)??[]}/>
+    <button aria-pressed={auto} onClick={()=>toggle(!auto)}>{auto?"Use archive":"Resume updates"}</button> <span role="status">{feed.status}</span><p>Week ending {date(end)} UTC · {assets.toLocaleString("en-US")} WRI records</p>
+    <Atlas showIssuer={s=>{link({symbol:s,version:issuer.version+1});document.getElementById("expanded-outages")?.scrollIntoView();}} auto={auto} data={data} events={groups.map(g=>g.id)} onEvent={setFocus} event={active?.id} ids={active?.rows.map(r=>r.id)??[]}/>
     <h3>Plants near hazards</h3>
     <div className="hz-controls">
       <label>Radius <b>{radius} km</b><input aria-label="Radius" type="range" min="5" max="50" step="5" value={radius} onChange={e=>setRadius(+e.target.value)}/></label>
@@ -58,11 +61,12 @@ export default function Exposure(){
         </div>)}
       </div>
     </div>}
-    <Reactions/>
+    <Outages key={issuer.version} initial={issuer.symbol}/>
+    <details><summary>Original Chamera comparisons · overlaps the expanded sample</summary><Reactions/></details>
     <details><summary>Coverage and sources</summary>
       <p>USGS earthquakes M5+ and the latest point for each open NASA EONET wildfire, severe storm or volcano within the window. Surface distance excludes depth, shaking and storm footprint. Repeated plants count once in the total. This snapshot cannot establish historical availability or operating status.</p>
       <a href="https://github.com/wri/global-power-plant-database">World Resources Institute and partners · Global Power Plant Database</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Filtered and matched by Sigil.
-      {Object.entries(snapshot.inputs).map(([name,s])=><p key={name}><a href={s.url}>{name} ↗</a> · Snapshot SHA-256 {s.sha256}</p>)}
+      {Object.entries(snapshot.inputs).map(([name,s])=><p key={name}><a href={s.url}>{name} ↗</a> · Archive SHA-256 {s.sha256}</p>)}
     </details>
   </section>;
 }

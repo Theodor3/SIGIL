@@ -10,3 +10,11 @@ export const owners:Record<string,string[]>={
  WRI1070092:["Chongqing Songji Power","No verified listing","Secondary evidence","https://www.gem.wiki/Yongchuan_Songgai_power_station"],
  WRI1070792:["Luzhou Chuannan Power","1071.HK / 1088.HK","Indirect candidates · excluded","https://www.gem.wiki/Luzhou_Chuannan_power_station"]
 };
+
+import nuclear from "./nuclear.json";
+import india from "./india.json";
+for(const site of india)owners[site.id]=nhpc;
+for(const u of nuclear.units){
+ const id="USA"+u.id.split("-")[0].padStart(7,"0");
+ owners[id]=[u.owner,u.ticker,"Operating owner · EIA 2025 snapshot",nuclear.ownership];
+}

@@ -1,6 +1,6 @@
 # Sigil Markets / Exposure
 
-Paper archive v1. Open /markets?view=exposure. Three independent clocks. The December 28 New York capture uses UTC dates in the UI. No broker, model weights, live positioning, automatic jobs or production data writes. No Andra data or code used.
+Paper archive v1 and v2. Open /markets?view=exposure. Three independent clocks. The December 28 New York capture uses UTC dates in the UI. No broker, model weights or production database writes. See v2 for network refresh. No Andra data or code used.
 
 ## Rebuild
 
@@ -24,3 +24,11 @@ Upstox /v2/historical-candle/{key}/day/{end}/{start} at api.upstox.com, NSE_EQ|I
 - World Resources Institute and partners, Global Power Plant Database, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ filtered and matched by distance. Historical records, not evidence of current operations.
 - USGS weekly earthquake feed and NASA EONET open events. Nearest surface points, no intensity or storm footprint. NASA FIRMS MODIS C6.1 NRT detections binned by two degrees, counts include repeat observations. The observed file spans two dates. These are not distinct fires.
 - Natural Earth public domain 110m land rounded to 0.1 degree. OurAirports public domain coordinates. The derived aviation.json database is offered under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ with attribution to https://adsb.lol/. Data transformations are provided in maps.mjs. Keep the data license and attribution with exports.
+
+## v2 · network refresh and expanded samples
+
+The authenticated /api/atlas/{connections,jets,heat} handlers share a bounded per-process cache. One startup warmup, followed by requests only while viewed. Hidden tabs suspend polling. Timers are 10 minutes for geographic matches, 90 seconds for eight ADSB.lol regions and 30 minutes for NASA FIRMS. The data providers have independent observation delays. Heat counts are per 2° cell. Positions and distance to the nearest sampled medium/large airport do not establish ownership or destination. api/routes/atlas_airports.json is a public-domain OurAirports extract within 6 degrees latitude and 8 degrees longitude of regional query centers. ADSB.lol derivative remains under ODbL 1.0. Failures retain prior observations and mark stale or show the static archive. Health discloses feed timestamps and coverage only. Unreviewed WRI versions are rejected.
+
+The event study is fixed at Dec 28, 2026. NUCLEAR.md documents the 433 US issuer baselines, price and ownership sources. EIA plant codes match the numeric WRI USA id suffix. James A Fitzpatrick uses WRI coordinates for display because EIA status coordinates differed. Historical ownership is uncertain. For India, the case rows in india.mjs were transcribed from the linked CEA FY24–25 and FY25–26 Annex 5.1 reports. These are selected NHPC forced outages ≥24 hours, not an exhaustive failure census. Site records follow WRI with a GEM reference for Parbati II. The map groups 34 event dates to 33 distinct market baselines, including one shared Friday close. Day one lagged Nifty 50 on 17 of 33, mean −0.038 pp. Grouped price-only observations overlap and can include ex-dividends. First-public times are not known. The older Chamera comparison sample overlaps and must not be added. No trading inference.
+
+Run node india.mjs /private/prices.csv with the private Upstox inputs described above. Header date,nhpc_open,nhpc_close,nhpc_yahoo_check,nifty_open,nifty_close,nifty_yahoo_check in that order. Set NHPC_CSV for exact tests. For full tests set HAZARD_INPUT, NHPC_CSV, NUC_STATUS and NUC_PRICES then run node --test research/hazards/*.test.mjs from repo root.

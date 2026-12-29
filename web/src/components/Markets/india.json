@@ -1,0 +1,1888 @@
+[
+  {
+    "date": "2024-05-15",
+    "plant": "Baira Siul",
+    "id": "IND0000022",
+    "pos": [
+      76.1418,
+      32.8063
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 60,
+        "start": "2024-05-15T18:45",
+        "returned": "2024-05-22T23:59",
+        "hours": 173.25,
+        "cause": "Vibration"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=137",
+    "page": 137,
+    "base": "2024-05-15",
+    "note": "U3 · 60 MW · Vibration · 18:45 IST · 173.25 h. CEA Annex 5.1, printed p. 137.",
+    "windows": [
+      {
+        "through": "2024-05-16",
+        "stock": 0.821,
+        "index": 0.916,
+        "excess": -0.094,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-05-22",
+        "stock": 8.573,
+        "index": 1.789,
+        "excess": 6.784,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-06-12",
+        "stock": 5.924,
+        "index": 5.056,
+        "excess": 0.868,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-05-25",
+    "plant": "Salal",
+    "id": "IND0000386",
+    "pos": [
+      74.8097,
+      33.142
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 6,
+        "mw": 115,
+        "start": "2024-05-25T13:42",
+        "returned": "2024-05-29T11:48",
+        "hours": 94.1,
+        "cause": "Transformer"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=139",
+    "page": 139,
+    "base": "2024-05-24",
+    "note": "U6 · 115 MW · Transformer · 13:42 IST · 94.1 h. CEA Annex 5.1, printed p. 139.",
+    "windows": [
+      {
+        "through": "2024-05-27",
+        "stock": -0.146,
+        "index": -0.107,
+        "excess": -0.039,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2024-05-31",
+        "stock": 4.685,
+        "index": -1.857,
+        "excess": 6.543,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2024-06-24",
+        "stock": -2.577,
+        "index": 2.53,
+        "excess": -5.107,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-05-27",
+    "plant": "Salal",
+    "id": "IND0000386",
+    "pos": [
+      74.8097,
+      33.142
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 115,
+        "start": "2024-05-27T11:12",
+        "returned": "2024-05-29T10:30",
+        "hours": 47.3,
+        "cause": "Other"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=139",
+    "page": 139,
+    "base": "2024-05-27",
+    "note": "U2 · 115 MW · Other · 11:12 IST · 47.3 h. CEA Annex 5.1, printed p. 139.",
+    "windows": [
+      {
+        "through": "2024-05-28",
+        "stock": -2.053,
+        "index": -0.193,
+        "excess": -1.86,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-06-03",
+        "stock": 10.606,
+        "index": 1.445,
+        "excess": 9.161,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2024-06-25",
+        "stock": -2.366,
+        "index": 3.44,
+        "excess": -5.805,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-05-29",
+    "plant": "Salal",
+    "id": "IND0000386",
+    "pos": [
+      74.8097,
+      33.142
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 115,
+        "start": "2024-05-29T10:30",
+        "returned": "2024-05-30T11:59",
+        "hours": 25.48,
+        "cause": "Rotor"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=139",
+    "page": 139,
+    "base": "2024-05-29",
+    "note": "U2 · 115 MW · Rotor · 10:30 IST · 25.48 h. CEA Annex 5.1, printed p. 139.",
+    "windows": [
+      {
+        "through": "2024-05-30",
+        "stock": -0.541,
+        "index": -0.952,
+        "excess": 0.41,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-06-05",
+        "stock": -4.183,
+        "index": -0.372,
+        "excess": -3.812,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-06-27",
+        "stock": -2.972,
+        "index": 5.901,
+        "excess": -8.873,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      }
+    ]
+  },
+  {
+    "date": "2024-07-09",
+    "plant": "Sewa II",
+    "id": "IND0000400",
+    "pos": [
+      75.8215,
+      32.6762
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 40,
+        "start": "2024-07-09T18:00",
+        "returned": "2024-07-10T23:59",
+        "hours": 30,
+        "cause": "Needle"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=139",
+    "page": 139,
+    "base": "2024-07-09",
+    "note": "U2 · 40 MW · Needle · 18:00 IST · 30 h. CEA Annex 5.1, printed p. 139.",
+    "windows": [
+      {
+        "through": "2024-07-10",
+        "stock": 2.612,
+        "index": -0.445,
+        "excess": 3.057,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-07-16",
+        "stock": 6.752,
+        "index": 0.736,
+        "excess": 6.016,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-08-07",
+        "stock": -5.186,
+        "index": -0.555,
+        "excess": -4.631,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-07-17",
+    "plant": "Chamera I",
+    "id": "IND0000074",
+    "pos": [
+      75.9857,
+      32.5966
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 180,
+        "start": "2024-07-17T00:00",
+        "returned": "2024-07-18T23:59",
+        "hours": 48,
+        "cause": "Generator"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=137",
+    "page": 137,
+    "base": "2024-07-16",
+    "note": "U1 · 180 MW · Generator · 00:00 IST · 48 h. CEA Annex 5.1, printed p. 137.",
+    "windows": [
+      {
+        "through": "2024-07-18",
+        "stock": -4.337,
+        "index": 0.763,
+        "excess": -5.1,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-07-24",
+        "stock": -9.566,
+        "index": -0.811,
+        "excess": -8.756,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-08-14",
+        "stock": -17.251,
+        "index": -1.907,
+        "excess": -15.345,
+        "verified": true,
+        "exDividend": true,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-07-26",
+    "plant": "Uri I",
+    "id": "IND0000486",
+    "pos": [
+      74.1857,
+      34.1442
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 120,
+        "start": "2024-07-26T12:41",
+        "returned": "2024-07-27T23:59",
+        "hours": 35.32,
+        "cause": "Generator"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=139",
+    "page": 139,
+    "base": "2024-07-26",
+    "note": "U2 · 120 MW · Generator · 12:41 IST · 35.32 h. CEA Annex 5.1, printed p. 139.",
+    "windows": [
+      {
+        "through": "2024-07-29",
+        "stock": 0.707,
+        "index": 0.005,
+        "excess": 0.702,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2024-08-02",
+        "stock": -1.252,
+        "index": -0.472,
+        "excess": -0.78,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2024-08-26",
+        "stock": -7.618,
+        "index": 0.708,
+        "excess": -8.326,
+        "verified": true,
+        "exDividend": true,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-07-28",
+    "plant": "Nimoo Bazgo",
+    "id": "IND0000303",
+    "pos": [
+      77.1842,
+      34.2154
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 15,
+        "start": "2024-07-28T20:37",
+        "returned": "2024-07-30T21:41",
+        "hours": 49.07,
+        "cause": "Cooling"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=138",
+    "page": 138,
+    "base": "2024-07-26",
+    "note": "U3 · 15 MW · Cooling · 20:37 IST · 49.07 h. CEA Annex 5.1, printed p. 138.",
+    "windows": [
+      {
+        "through": "2024-07-29",
+        "stock": 0.707,
+        "index": 0.005,
+        "excess": 0.702,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-08-02",
+        "stock": -1.252,
+        "index": -0.472,
+        "excess": -0.78,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-08-26",
+        "stock": -7.618,
+        "index": 0.708,
+        "excess": -8.326,
+        "verified": true,
+        "exDividend": true,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-08-11",
+    "plant": "Chamera I",
+    "id": "IND0000074",
+    "pos": [
+      75.9857,
+      32.5966
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 180,
+        "start": "2024-08-11T02:24",
+        "returned": "2024-08-12T17:03",
+        "hours": 38.65,
+        "cause": "Relay"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=137",
+    "page": 137,
+    "base": "2024-08-09",
+    "note": "U3 · 180 MW · Relay · 02:24 IST · 38.65 h. CEA Annex 5.1, printed p. 137.",
+    "windows": [
+      {
+        "through": "2024-08-12",
+        "stock": -0.921,
+        "index": -0.084,
+        "excess": -0.836,
+        "verified": true,
+        "exDividend": true,
+        "overlap": false
+      },
+      {
+        "through": "2024-08-19",
+        "stock": -1.616,
+        "index": 0.842,
+        "excess": -2.458,
+        "verified": true,
+        "exDividend": true,
+        "overlap": true
+      },
+      {
+        "through": "2024-09-09",
+        "stock": -2.966,
+        "index": 2.335,
+        "excess": -5.301,
+        "verified": true,
+        "exDividend": true,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-08-14",
+    "plant": "Teesta Low Dam IV",
+    "id": "IND0000449",
+    "pos": [
+      88.4562,
+      26.9279
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 40,
+        "start": "2024-08-14T14:25",
+        "returned": "2024-08-15T23:04",
+        "hours": 32.65,
+        "cause": "Surge arrester"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=145",
+    "page": 145,
+    "base": "2024-08-14",
+    "note": "U3 · 40 MW · Surge arrester · 14:25 IST · 32.65 h. CEA Annex 5.1, printed p. 145.",
+    "windows": [
+      {
+        "through": "2024-08-16",
+        "stock": 0.48,
+        "index": 1.646,
+        "excess": -1.166,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-08-22",
+        "stock": 4.537,
+        "index": 2.766,
+        "excess": 1.771,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-09-12",
+        "stock": 1.729,
+        "index": 5.157,
+        "excess": -3.428,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2024-08-31",
+    "plant": "Parbati III",
+    "id": "IND0000326",
+    "pos": [
+      77.2576,
+      31.7398
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 130,
+        "start": "2024-08-31T19:02",
+        "returned": "2024-09-26T17:47",
+        "hours": 622.75,
+        "cause": "Stator"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=138",
+    "page": 138,
+    "base": "2024-08-30",
+    "note": "U2 · 130 MW · Stator · 19:02 IST · 622.75 h. CEA Annex 5.1, printed p. 138.",
+    "windows": [
+      {
+        "through": "2024-09-02",
+        "stock": 1.789,
+        "index": 0.17,
+        "excess": 1.62,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-09-06",
+        "stock": -0.031,
+        "index": -1.521,
+        "excess": 1.489,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-09-27",
+        "stock": -0.811,
+        "index": 3.737,
+        "excess": -4.548,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      }
+    ]
+  },
+  {
+    "date": "2024-10-16",
+    "plant": "Uri I",
+    "id": "IND0000486",
+    "pos": [
+      74.1857,
+      34.1442
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 4,
+        "mw": 120,
+        "start": "2024-10-16T00:00",
+        "returned": "2024-10-18T17:21",
+        "hours": 65.35,
+        "cause": "Turbine"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=139",
+    "page": 139,
+    "base": "2024-10-16",
+    "note": "U4 · 120 MW · Turbine · 00:00 IST · 65.35 h. CEA Annex 5.1, printed p. 139.",
+    "windows": [
+      {
+        "through": "2024-10-17",
+        "stock": -3.455,
+        "index": -0.887,
+        "excess": -2.568,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-10-23",
+        "stock": -11.149,
+        "index": -2.146,
+        "excess": -9.003,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2024-11-13",
+        "stock": -11.422,
+        "index": -5.655,
+        "excess": -5.766,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      }
+    ]
+  },
+  {
+    "date": "2025-01-29",
+    "plant": "Teesta Low Dam III",
+    "id": "IND0000448",
+    "pos": [
+      88.443,
+      27.0017
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 33,
+        "start": "2025-01-29T15:28",
+        "returned": "2025-02-10T18:40",
+        "hours": 291.2,
+        "cause": "Electrical"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=145",
+    "page": 145,
+    "base": "2025-01-29",
+    "note": "U3 · 33 MW · Electrical · 15:28 IST · 291.2 h. CEA Annex 5.1, printed p. 145.",
+    "windows": [
+      {
+        "through": "2025-01-30",
+        "stock": 1.193,
+        "index": 0.373,
+        "excess": 0.82,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-02-04",
+        "stock": 5.806,
+        "index": 2.487,
+        "excess": 3.318,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-02-25",
+        "stock": 1.917,
+        "index": -2.657,
+        "excess": 4.575,
+        "verified": true,
+        "exDividend": true,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-02-18",
+    "plant": "Loktak",
+    "id": "IND0000234",
+    "pos": [
+      93.6696,
+      24.587
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 35,
+        "start": "2025-02-18T17:00",
+        "returned": "2025-02-21T23:59",
+        "hours": 79,
+        "cause": "Vibration"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/3f3c54e8-8db8-4bcb-b2d6-1f3f7aea6141#page=145",
+    "page": 145,
+    "base": "2025-02-18",
+    "note": "U3 · 35 MW · Vibration · 17:00 IST · 79 h. CEA Annex 5.1, printed p. 145.",
+    "windows": [
+      {
+        "through": "2025-02-19",
+        "stock": 2.205,
+        "index": -0.054,
+        "excess": 2.259,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-02-25",
+        "stock": 4.109,
+        "index": -1.733,
+        "excess": 5.842,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-03-20",
+        "stock": 9.629,
+        "index": 1.069,
+        "excess": 8.56,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      }
+    ]
+  },
+  {
+    "date": "2025-04-01",
+    "plant": "Loktak",
+    "id": "IND0000234",
+    "pos": [
+      93.6696,
+      24.587
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 35,
+        "start": "2025-04-01T00:00",
+        "returned": "2025-04-25T19:19",
+        "hours": 595.32,
+        "cause": "Bearing"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=150",
+    "page": 150,
+    "base": "2025-04-01",
+    "note": "U3 · 35 MW · Bearing · 00:00 IST · 595.32 h. CEA Annex 5.1, printed p. 150. Fiscal boundary, start may be censored.",
+    "windows": [
+      {
+        "through": "2025-04-02",
+        "stock": 1.887,
+        "index": 0.719,
+        "excess": 1.168,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-04-08",
+        "stock": 1.753,
+        "index": -2.719,
+        "excess": 4.472,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2025-05-05",
+        "stock": 3.031,
+        "index": 5.592,
+        "excess": -2.561,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-04-07",
+    "plant": "Tanakpur",
+    "id": "IND0000442",
+    "pos": [
+      80.0946,
+      29.0057
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 31.4,
+        "start": "2025-04-07T08:49",
+        "returned": "2025-04-08T23:14",
+        "hours": 38.42,
+        "cause": "Controls"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=142",
+    "page": 142,
+    "base": "2025-04-07",
+    "note": "U2 · 31.4 MW · Controls · 08:49 IST · 38.42 h. CEA Annex 5.1, printed p. 142.",
+    "windows": [
+      {
+        "through": "2025-04-08",
+        "stock": 1.211,
+        "index": 1.689,
+        "excess": -0.478,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-04-16",
+        "stock": 3.318,
+        "index": 5.756,
+        "excess": -2.438,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2025-05-09",
+        "stock": -5.582,
+        "index": 8.332,
+        "excess": -13.914,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-04-13",
+    "plant": "Teesta Low Dam III",
+    "id": "IND0000448",
+    "pos": [
+      88.443,
+      27.0017
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 33,
+        "start": "2025-04-13T14:01",
+        "returned": "2025-04-15T16:59",
+        "hours": 50.97,
+        "cause": "Other"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=149",
+    "page": 149,
+    "base": "2025-04-11",
+    "note": "U1 · 33 MW · Other · 14:01 IST · 50.97 h. CEA Annex 5.1, printed p. 149.",
+    "windows": [
+      {
+        "through": "2025-04-15",
+        "stock": 1.449,
+        "index": 2.19,
+        "excess": -0.741,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-04-22",
+        "stock": 6.746,
+        "index": 5.864,
+        "excess": 0.882,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2025-05-14",
+        "stock": 2.09,
+        "index": 8.053,
+        "excess": -5.963,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-04-16",
+    "plant": "Teesta Low Dam III",
+    "id": "IND0000448",
+    "pos": [
+      88.443,
+      27.0017
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 33,
+        "start": "2025-04-16T13:00",
+        "returned": "2025-04-17T16:29",
+        "hours": 27.48,
+        "cause": "Other"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=149",
+    "page": 149,
+    "base": "2025-04-16",
+    "note": "U1 · 33 MW · Other · 13:00 IST · 27.48 h. CEA Annex 5.1, printed p. 149.",
+    "windows": [
+      {
+        "through": "2025-04-17",
+        "stock": -0.398,
+        "index": 1.768,
+        "excess": -2.167,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2025-04-24",
+        "stock": 4.407,
+        "index": 3.454,
+        "excess": 0.953,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2025-05-16",
+        "stock": 5.145,
+        "index": 6.753,
+        "excess": -1.607,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-04-17",
+    "plant": "Teesta Low Dam III",
+    "id": "IND0000448",
+    "pos": [
+      88.443,
+      27.0017
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 33,
+        "start": "2025-04-17T19:04",
+        "returned": "2025-04-20T08:32",
+        "hours": 61.47,
+        "cause": "Other"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=149",
+    "page": 149,
+    "base": "2025-04-17",
+    "note": "U1 · 33 MW · Other · 19:04 IST · 61.47 h. CEA Annex 5.1, printed p. 149.",
+    "windows": [
+      {
+        "through": "2025-04-21",
+        "stock": 3.213,
+        "index": 1.148,
+        "excess": 2.064,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-04-25",
+        "stock": 1.283,
+        "index": 0.787,
+        "excess": 0.496,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-05-19",
+        "stock": 4.719,
+        "index": 4.586,
+        "excess": 0.133,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-04-26",
+    "plant": "Uri II",
+    "id": "IND0000487",
+    "pos": [
+      74.0318,
+      34.0921
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 60,
+        "start": "2025-04-26T09:31",
+        "returned": "2025-04-27T16:30",
+        "hours": 30.98,
+        "cause": "Other"
+      },
+      {
+        "unit": 4,
+        "mw": 60,
+        "start": "2025-04-26T09:15",
+        "returned": "2025-04-27T18:24",
+        "hours": 33.15,
+        "cause": "Other"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=142",
+    "page": 142,
+    "base": "2025-04-25",
+    "note": "U3 · 60 MW · Other · 09:31 IST · 30.98 h / U4 · 60 MW · Other · 09:15 IST · 33.15 h. CEA Annex 5.1, printed p. 142.",
+    "windows": [
+      {
+        "through": "2025-04-28",
+        "stock": 0.813,
+        "index": 1.203,
+        "excess": -0.39,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-05-05",
+        "stock": -1.673,
+        "index": 1.755,
+        "excess": -3.428,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-05-26",
+        "stock": 1.15,
+        "index": 4.001,
+        "excess": -2.851,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-05-13",
+    "plant": "Uri I",
+    "id": "IND0000486",
+    "pos": [
+      74.1857,
+      34.1442
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 120,
+        "start": "2025-05-13T16:15",
+        "returned": "2025-05-15T16:03",
+        "hours": 47.8,
+        "cause": "Rotor"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=142",
+    "page": 142,
+    "base": "2025-05-13",
+    "note": "U2 · 120 MW · Rotor · 16:15 IST · 47.8 h. CEA Annex 5.1, printed p. 142.",
+    "windows": [
+      {
+        "through": "2025-05-14",
+        "stock": 2.909,
+        "index": 0.36,
+        "excess": 2.549,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-05-20",
+        "stock": 3.687,
+        "index": 0.429,
+        "excess": 3.258,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-06-10",
+        "stock": 7.399,
+        "index": 2.14,
+        "excess": 5.259,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-05-27",
+    "plant": "Parbati II",
+    "id": "GEM:Parbati-II",
+    "pos": [
+      77.3275,
+      31.7835
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 200,
+        "start": "2025-05-27T17:13",
+        "returned": "2025-05-28T17:33",
+        "hours": 24.33,
+        "cause": "Rotor"
+      }
+    ],
+    "siteSource": "https://www.gem.wiki/Parbati-II_hydroelectric_plant",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-05-27",
+    "note": "U1 · 200 MW · Rotor · 17:13 IST · 24.33 h. CEA Annex 5.1, printed p. 140.",
+    "windows": [
+      {
+        "through": "2025-05-28",
+        "stock": -0.55,
+        "index": -0.297,
+        "excess": -0.253,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-06-03",
+        "stock": -2.442,
+        "index": -1.143,
+        "excess": -1.299,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2025-06-24",
+        "stock": -2.029,
+        "index": 0.879,
+        "excess": -2.908,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-05-29",
+    "plant": "Kishanganga",
+    "id": "IND0000530",
+    "pos": [
+      74.7514,
+      34.649
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 110,
+        "start": "2025-05-29T22:51",
+        "returned": "2025-05-30T23:59",
+        "hours": 25.14,
+        "cause": "Reservoir"
+      },
+      {
+        "unit": 3,
+        "mw": 110,
+        "start": "2025-05-29T22:38",
+        "returned": "2025-05-30T23:59",
+        "hours": 25.36,
+        "cause": "Reservoir"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-05-29",
+    "note": "U2 · 110 MW · Reservoir · 22:51 IST · 25.14 h / U3 · 110 MW · Reservoir · 22:38 IST · 25.36 h. CEA Annex 5.1, printed p. 140.",
+    "windows": [
+      {
+        "through": "2025-05-30",
+        "stock": 0.379,
+        "index": -0.334,
+        "excess": 0.713,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-06-05",
+        "stock": 0.632,
+        "index": -0.333,
+        "excess": 0.965,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-06-26",
+        "stock": -1.952,
+        "index": 2.881,
+        "excess": -4.833,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-06-19",
+    "plant": "Parbati III",
+    "id": "IND0000326",
+    "pos": [
+      77.2576,
+      31.7398
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 4,
+        "mw": 130,
+        "start": "2025-06-19T23:25",
+        "returned": "2025-07-02T13:12",
+        "hours": 301.78,
+        "cause": "Bearing"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-06-19",
+    "note": "U4 · 130 MW · Bearing · 23:25 IST · 301.78 h. CEA Annex 5.1, printed p. 140.",
+    "windows": [
+      {
+        "through": "2025-06-20",
+        "stock": 1.781,
+        "index": 1.287,
+        "excess": 0.493,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-06-26",
+        "stock": 5.577,
+        "index": 3.048,
+        "excess": 2.529,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-07-17",
+        "stock": 8.619,
+        "index": 1.283,
+        "excess": 7.335,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-07-15",
+    "plant": "Salal",
+    "id": "IND0000386",
+    "pos": [
+      74.8097,
+      33.142
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 4,
+        "mw": 115,
+        "start": "2025-07-15T11:17",
+        "returned": "2025-07-28T18:05",
+        "hours": 318.8,
+        "cause": "Busbar"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=141",
+    "page": 141,
+    "base": "2025-07-15",
+    "note": "U4 · 115 MW · Busbar · 11:17 IST · 318.8 h. CEA Annex 5.1, printed p. 141.",
+    "windows": [
+      {
+        "through": "2025-07-16",
+        "stock": 0.545,
+        "index": 0.064,
+        "excess": 0.48,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-07-22",
+        "stock": -2.009,
+        "index": -0.535,
+        "excess": -1.474,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      },
+      {
+        "through": "2025-08-12",
+        "stock": -4.756,
+        "index": -2.812,
+        "excess": -1.944,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-07-22",
+    "plant": "Teesta Low Dam III",
+    "id": "IND0000448",
+    "pos": [
+      88.443,
+      27.0017
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 2,
+        "mw": 33,
+        "start": "2025-07-22T10:26",
+        "returned": "2025-07-24T14:36",
+        "hours": 52.17,
+        "cause": "Shaft seal"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=149",
+    "page": 149,
+    "base": "2025-07-22",
+    "note": "U2 · 33 MW · Shaft seal · 10:26 IST · 52.17 h. CEA Annex 5.1, printed p. 149.",
+    "windows": [
+      {
+        "through": "2025-07-23",
+        "stock": 0.174,
+        "index": 0.634,
+        "excess": -0.461,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-07-29",
+        "stock": -2.653,
+        "index": -0.957,
+        "excess": -1.696,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-08-20",
+        "stock": -4.135,
+        "index": -0.041,
+        "excess": -4.094,
+        "verified": true,
+        "exDividend": true,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-08-17",
+    "plant": "Parbati II",
+    "id": "GEM:Parbati-II",
+    "pos": [
+      77.3275,
+      31.7835
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 4,
+        "mw": 200,
+        "start": "2025-08-17T08:38",
+        "returned": "2025-08-18T19:41",
+        "hours": 35.05,
+        "cause": "Transformer"
+      }
+    ],
+    "siteSource": "https://www.gem.wiki/Parbati-II_hydroelectric_plant",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-08-14",
+    "note": "U4 · 200 MW · Transformer · 08:38 IST · 35.05 h. CEA Annex 5.1, printed p. 140.",
+    "windows": [
+      {
+        "through": "2025-08-18",
+        "stock": 0.559,
+        "index": 0.997,
+        "excess": -0.439,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-08-22",
+        "stock": -1.956,
+        "index": 0.969,
+        "excess": -2.925,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-09-15",
+        "stock": 5.211,
+        "index": 1.778,
+        "excess": 3.434,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-08-26",
+    "plant": "Chamera I",
+    "id": "IND0000074",
+    "pos": [
+      75.9857,
+      32.5966
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 180,
+        "start": "2025-08-26T18:37",
+        "returned": "2025-08-27T22:03",
+        "hours": 27.43,
+        "cause": "Turbine pit flooding"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-08-26",
+    "note": "U1 · 180 MW · Turbine pit flooding · 18:37 IST · 27.43 h. CEA Annex 5.1, printed p. 140. Concurrent Chamera I planned maintenance.",
+    "windows": [
+      {
+        "through": "2025-08-28",
+        "stock": -1.879,
+        "index": -0.854,
+        "excess": -1.024,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-09-03",
+        "stock": -0.576,
+        "index": 0.012,
+        "excess": -0.588,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-09-24",
+        "stock": 8.079,
+        "index": 1.395,
+        "excess": 6.683,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-09-07",
+    "plant": "Baira Siul",
+    "id": "IND0000022",
+    "pos": [
+      76.1418,
+      32.8063
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 60,
+        "start": "2025-09-07T12:36",
+        "returned": "2025-09-10T20:25",
+        "hours": 79.82,
+        "cause": "Transformer"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=139",
+    "page": 139,
+    "base": "2025-09-05",
+    "note": "U1 · 60 MW · Transformer · 12:36 IST · 79.82 h. CEA Annex 5.1, printed p. 139.",
+    "windows": [
+      {
+        "through": "2025-09-08",
+        "stock": 1.054,
+        "index": 0.13,
+        "excess": 0.924,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-09-12",
+        "stock": 7.299,
+        "index": 1.508,
+        "excess": 5.791,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-10-06",
+        "stock": 11.295,
+        "index": 1.361,
+        "excess": 9.935,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      }
+    ]
+  },
+  {
+    "date": "2025-10-08",
+    "plant": "Kishanganga",
+    "id": "IND0000530",
+    "pos": [
+      74.7514,
+      34.649
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 110,
+        "start": "2025-10-08T04:50",
+        "returned": "2025-10-12T23:59",
+        "hours": 115.16,
+        "cause": "Rotor"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-10-08",
+    "note": "U1 · 110 MW · Rotor · 04:50 IST · 115.16 h. CEA Annex 5.1, printed p. 140. Concurrent Chamera I planned maintenance.",
+    "windows": [
+      {
+        "through": "2025-10-09",
+        "stock": 1.44,
+        "index": 0.542,
+        "excess": 0.898,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-10-15",
+        "stock": 1.873,
+        "index": 1.108,
+        "excess": 0.765,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-11-07",
+        "stock": -4.635,
+        "index": 1.781,
+        "excess": -6.416,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-10-22",
+    "plant": "Parbati III",
+    "id": "IND0000326",
+    "pos": [
+      77.2576,
+      31.7398
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 130,
+        "start": "2025-10-22T18:30",
+        "returned": "2025-10-24T18:52",
+        "hours": 48.37,
+        "cause": "Inlet valve"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-10-21",
+    "note": "U3 · 130 MW · Inlet valve · 18:30 IST · 48.37 h. CEA Annex 5.1, printed p. 140.",
+    "windows": [
+      {
+        "through": "2025-10-23",
+        "stock": -0.614,
+        "index": 0.088,
+        "excess": -0.702,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-10-29",
+        "stock": 0.695,
+        "index": 0.716,
+        "excess": -0.021,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-11-20",
+        "stock": -7.215,
+        "index": 1.251,
+        "excess": -8.466,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-11-14",
+    "plant": "Parbati III",
+    "id": "IND0000326",
+    "pos": [
+      77.2576,
+      31.7398
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 1,
+        "mw": 130,
+        "start": "2025-11-14T06:30",
+        "returned": "2025-11-15T10:00",
+        "hours": 27.5,
+        "cause": "Inlet valve"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-11-14",
+    "note": "U1 · 130 MW · Inlet valve · 06:30 IST · 27.5 h. CEA Annex 5.1, printed p. 140.",
+    "windows": [
+      {
+        "through": "2025-11-17",
+        "stock": 1.183,
+        "index": 0.399,
+        "excess": 0.784,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-11-21",
+        "stock": -1.843,
+        "index": 0.61,
+        "excess": -2.453,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-12-12",
+        "stock": -3.948,
+        "index": 0.528,
+        "excess": -4.476,
+        "verified": true,
+        "exDividend": false,
+        "overlap": true
+      }
+    ]
+  },
+  {
+    "date": "2025-11-22",
+    "plant": "Kishanganga",
+    "id": "IND0000530",
+    "pos": [
+      74.7514,
+      34.649
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 110,
+        "start": "2025-11-22T17:37",
+        "returned": "2025-11-23T18:25",
+        "hours": 24.81,
+        "cause": "Needle"
+      }
+    ],
+    "siteSource": "https://github.com/wri/global-power-plant-database",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-11-21",
+    "note": "U3 · 110 MW · Needle · 17:37 IST · 24.81 h. CEA Annex 5.1, printed p. 140.",
+    "windows": [
+      {
+        "through": "2025-11-24",
+        "stock": -2.36,
+        "index": -0.417,
+        "excess": -1.943,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-11-28",
+        "stock": -2.639,
+        "index": 0.517,
+        "excess": -3.156,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2025-12-19",
+        "stock": -2.804,
+        "index": -0.39,
+        "excess": -2.414,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      }
+    ]
+  },
+  {
+    "date": "2025-12-30",
+    "plant": "Parbati II",
+    "id": "GEM:Parbati-II",
+    "pos": [
+      77.3275,
+      31.7835
+    ],
+    "issuer": "NHPC",
+    "type": "Forced",
+    "units": [
+      {
+        "unit": 3,
+        "mw": 200,
+        "start": "2025-12-30T17:30",
+        "returned": "2025-12-31T17:42",
+        "hours": 24.2,
+        "cause": "Deflector"
+      }
+    ],
+    "siteSource": "https://www.gem.wiki/Parbati-II_hydroelectric_plant",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "page": 140,
+    "base": "2025-12-30",
+    "note": "U3 · 200 MW · Deflector · 17:30 IST · 24.2 h. CEA Annex 5.1, printed p. 140.",
+    "windows": [
+      {
+        "through": "2025-12-31",
+        "stock": 0.814,
+        "index": 0.735,
+        "excess": 0.079,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2026-01-06",
+        "stock": 6.299,
+        "index": 0.925,
+        "excess": 5.375,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      },
+      {
+        "through": "2026-01-29",
+        "stock": 0.764,
+        "index": -2.005,
+        "excess": 2.768,
+        "verified": true,
+        "exDividend": false,
+        "overlap": false
+      }
+    ]
+  }
+]

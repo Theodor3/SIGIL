@@ -20,3 +20,9 @@
 @media(max-width:760px){.at-grid{display:block}.atlas aside>div{max-height:158px}.atlas .at-rline{font-size:12px;padding:8px 4px}.atlas .at-tools button{padding:6px 9px;font-size:13px}}
 .atlas article button{margin-left:12px;color:var(--mx-up);font-size:13px}
 .atlas.replay{scroll-margin-top:80px}
+.at-study{margin:16px 0}
+.at-study aside .at-diverge{display:grid;grid-template-columns:35px 1fr 62px;align-items:center;gap:6px;margin:20px 0;font-size:13px}
+.at-diverge span:nth-child(2){position:relative;height:14px;background:linear-gradient(to right,#243340 49%,#98b6ce 49% 51%,#243340 51%)}
+.at-diverge i{position:absolute;top:1px;height:12px}
+.atlas button:disabled{opacity:.4}
+.at-diverge b{text-align:right}

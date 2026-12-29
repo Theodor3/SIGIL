@@ -12,6 +12,7 @@ from api.config.settings import settings
 from api.db import engine, async_session
 from api.db.models import Base
 from api.routes.agent import router as agent_router
+from api.routes import atlas
 from api.routes.auth import router as auth_router
 from api.routes.dashboard import router as dashboard_router
 from api.routes.data import router as data_router
@@ -334,8 +335,10 @@ async def lifespan(app: FastAPI):
     directional_task = asyncio.create_task(
         _directional_feed.loop(settings.alpaca_api_key, settings.alpaca_secret_key))
     try:
+        atlas_task = asyncio.create_task(atlas.warm())
         yield
     finally:
+        atlas_task.cancel()
         paper_task.cancel()
         directional_task.cancel()
         if _scheduler_task:
@@ -361,6 +364,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(atlas.router)
 app.include_router(agent_router)
 app.include_router(dashboard_router)
 app.include_router(pipeline_router)
@@ -394,6 +398,7 @@ async def health():
     signals = get_registry()
     return {
         "status": "healthy",
+        "atlas_feeds": atlas.status(),
         "version": "0.1.0",
         "signals_loaded": len(signals),
         "signal_names": list(signals.keys()),
