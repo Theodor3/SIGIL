@@ -14,7 +14,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import JSONResponse
 
 router = APIRouter()
-TTL = {"ships": 120, "flows": 21600, "jets": 90, "heat": 1800, "connections": 600}
+TTL = {"world": 600, "ships": 120, "flows": 21600, "jets": 90, "heat": 1800, "connections": 600}
 REGIONS = ((40,-74),(41,-87),(26,-80),(32,-97),(33,-84),(34,-118),(25,55),(1,104))
 TYPES = set("CL30 CL35 CL60 GL5T GL7T GLEX GLF4 GLF5 GLF6 GLF7 FA50 F900 FA7X FA8X F2TH C25A C25B C25C C510 C525 C550 C560 C56X C650 C680 C68A C700 C750 E50P E55P E545 E550 E35L LJ31 LJ35 LJ40 LJ45 LJ60 LJ75 PC24 H25B BE40 HDJT".split())
 FIRE = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/MODIS_C6_1_Global_24h.csv"
@@ -149,6 +149,9 @@ def connections(raw,extra,plants):
 async def collect(key):
     global _inventory
     async with httpx.AsyncClient(timeout=12,follow_redirects=True,headers={"User-Agent":"SigilResearch/1.0"}) as client:
+        if key=="world":
+            raw=await read(client,"https://www.ndbc.noaa.gov/data/realtime2/ship_obs.txt")
+            return await asyncio.to_thread(ship_reports,raw)
         if key=="ships":
             client.headers.update({"Digitraffic-User":"Sigil/1.0","Accept-Encoding":"gzip"})
             src="https://meri.digitraffic.fi/api/ais/v1/"
@@ -179,7 +182,7 @@ async def refresh(key):
             return
         try:
             result=await asyncio.wait_for(collect(key),timeout=40)
-            if not -300000<=ms()-result["at"]<={"ships":600000,"flows":2592000000,"jets":300000,"heat":172800000,"connections":7200000}[key]:
+            if not -300000<=ms()-result["at"]<={"world":7200000,"ships":600000,"flows":2592000000,"jets":300000,"heat":172800000,"connections":7200000}[key]:
                 raise ValueError("source timestamp")
             if result["at"]<CACHE.get(key,{}).get("at",0):
                 raise ValueError("older revision")
@@ -264,3 +267,30 @@ def chokepoints(daily,coords):
                  tankers=sum(v[1] for v in series[:7]),containers=sum(v[2] for v in series[:7]))
     return dict(rows=sorted(sites.values(),key=lambda s:-s["current"]),end=last.isoformat(),
                 at=int(datetime.fromisoformat(last.isoformat()).replace(tzinfo=timezone.utc).timestamp()*1000))
+
+
+def ship_reports(raw):
+    """NOAA SHIP meteorological reports, not unique vessels or AIS."""
+    records=[]
+    cutoff=ms()
+    for line in raw.decode("ascii",errors="replace").splitlines():
+        row=line.split()
+        if len(row)<7 or row[0]!="SHIP":
+            continue
+        try:
+            t=int(datetime(*map(int,row[1:5]),tzinfo=timezone.utc).timestamp()*1000)
+            y,x=map(float,row[5:7])
+        except (ValueError,OverflowError):
+            continue
+        if t<=cutoff and point(x,y):
+            records.append((t,min(179.5,math.floor(x)+.5),min(89.5,math.floor(y)+.5)))
+    latest=max(row[0] for row in records)
+    bins={}
+    for t,x,y in records:
+        if latest-t>=10800000:
+            continue
+        cell=bins.setdefault((x,y),dict(x=x,y=y,n=0,time=t))
+        cell["time"]=max(cell["time"],t)
+        cell["n"]+=1
+    cells=sorted(bins.values(),key=lambda c:(-c["n"],-c["time"],c["x"],c["y"]))
+    return dict(at=latest,reports=sum(c["n"] for c in cells),cells=cells)

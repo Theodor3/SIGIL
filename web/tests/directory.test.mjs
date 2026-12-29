@@ -41,7 +41,10 @@ test("format, status, search, votes and stable ordering work together",()=>{
   assert.deepEqual(find({votes:"mine"},votes).map(i=>i.key),[items[4].key]);
   const transit=items.find(i=>i.url==="/experiments/replay/transit");
   assert.equal(find({q:"weather",sort:"votes"},new Set([transit.key]))[0].key,transit.key);
-  assert.equal(find({kind:"Map"}).length,5);
+  const maps=find({kind:"Map"});
+  assert.equal(maps.filter(item=>item.url.startsWith("/markets?")).length,9);
+  assert.equal(maps.filter(item=>item.url.startsWith("/experiments/")).length,5);
+  assert.equal(maps.length,14);
   assert.equal(find({kind:"Study"}).length,registry.length);
   assert.equal(find({q:"fed decisions"},votes)[0].url,"/experiments/replay/fed");
   assert.equal(find({status:"__proto__"}).length,0);

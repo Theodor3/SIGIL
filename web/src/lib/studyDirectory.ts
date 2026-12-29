@@ -28,6 +28,15 @@ export const destinations: Item[] = [
   tool("Tool","Market relationships","Check which ticker moved first, compare later results and explore a rolling covariance matrix.","relationships","lead lag lead-lag correlation covariance heatmap matrix stocks risk","Historical"),
   tool("Replay","Catalyst replay","Follow a gas producer to earnings. Compare cash, shares and a covered call on a fictional stock.","catalyst","options cost stock volatility NOAA EIA natural gas storage EQT CRK SM CRC earnings timeline event contracts","4 producers · Synthetic prices"),
   tool("Replay","Fed decisions","Track the dollar and SPY across 32 rate decisions.","replay/fed","federal reserve fomc monetary policy interest rates cut hike FX","32 meetings"),
+  tool("Map","Global ship reports","Explore recent NOAA marine weather reports by area and time.","/markets?view=exposure&layer=Ships","atlas Ships"),
+  tool("Map","Ship positions","Select a region to check nearby AIS vessels. Personal use only.","/markets?view=exposure&layer=Ships&mode=Local+AIS","atlas Ships"),
+  tool("Map","World ports","Search IMF PortWatch by port, country code or industry.","/markets?view=exposure&layer=Ships&mode=Ports","atlas Ships"),
+  tool("Map","Baltic AIS","Filter regional ship observations by vessel type.","/markets?view=exposure&layer=Baltic+AIS","atlas Baltic AIS"),
+  tool("Map","Shipping chokepoints","Trace commodity routes to public companies and replay traffic disruptions versus SPY.","/markets?view=exposure&layer=Chokepoints","atlas Chokepoints"),
+  tool("Map","Business jets","Explore sampled flights and nearby airfields.","/markets?view=exposure&layer=Jets","atlas Jets"),
+  tool("Map","Satellite heat map","Inspect NASA FIRMS thermal detections by grid cell.","/markets?view=exposure&layer=Heat+map","atlas Heat map"),
+  tool("Map","Night lights","Explore NASA Black Marble satellite imagery.","/markets?view=exposure&layer=Night+lights","atlas Night lights"),
+  tool("Map","Facility connections","Check power plants near hazards, listed operators and outage returns.","/markets?view=exposure&layer=Connections","atlas Connections"),
   tool("Map","NYC subway map","Explore station traffic and compare wet days with the calendar baseline.","replay/transit","new york city transit ridership MTA stations NOAA rainfall weather","19 stations · Apr 2026"),
   tool("Map","Natural gas map","Compare cold forecasts, heating demand, gas deliveries, storage surprises and producer earnings.","natural-gas","NOAA EIA temperature weather HDD heating degree days withdrawal gas inventory EQT CRK SM CRC energy cold winter producers","Jan 2025 · 48 states"),
   tool("Map","Weather outlooks","Compare NOAA temperature and precipitation forecasts for two time windows.","weather-map","CPC climate rain heat drought predictors","NOAA · Jul 2023"),
@@ -59,11 +68,11 @@ export const destinations: Item[] = [
   tool("Report","Diversified proposal review","Why missing allocation, cash and fee rules blocked this proposal.","?desk=proposal","assets","Rejected"),
 ];
 
-// The private HTML embeds the growth report and has no routes for these three tools.
+// The private HTML embeds the growth report and has no routes for these tools or the online Atlas.
 // Preserve the original keys so switching editions never changes vote identities.
 const onlineOnly = new Set(["/experiments/weather-map","/experiments/corn-chain","/experiments/research-signals"]);
 export function directory(studies: Study[], offline=false): Item[] {
-  const tools = offline ? destinations.filter(item=>!onlineOnly.has(item.url)).map(item=>
+  const tools = offline ? destinations.filter(item=>!item.url.startsWith("/markets?")&&!onlineOnly.has(item.url)).map(item=>
     item.url==="/research/company-growth/index.html" ? {...item,url:"/experiments/company-growth",external:false} : item
   ) : destinations;
   return [...tools, ...studies.map((record):Item=>({

@@ -1,3 +1,5 @@
+import {Shipping} from "./Shipping";
+import {Geography} from "./Geography";
 import RoutesMap from "./RoutesMap";
 import {useRef,useState} from "react";
 import {useAtlas} from "./useAtlas";
@@ -11,7 +13,7 @@ import "./atlas.css";
 const stamp=(ms:number)=>new Date(ms).toISOString().slice(0,16).replace("T"," ");
 const signed=(n:number)=>(n>0?"+":"")+n.toFixed(2);
 
-const menu=[["Facilities","Connections"],["Transport","Ships","Chokepoints","Jets"],["Satellite","Heat map","Night lights"]] as const;
+export const menu=[["Facilities","Connections"],["Transport","Ships","Baltic AIS","Chokepoints","Jets"],["Satellite","Heat map","Night lights"]] as const;
 
 const ranges=[1,5,20];
 const official="https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140";
@@ -42,11 +44,11 @@ export function Reactions(){
  </section>;
 }
 
-export default function Atlas({changeLayer,showIssuer,ids,event,events,onEvent,data,auto}:{changeLayer:(s:string)=>void;showIssuer:(ticker:string)=>void;auto:boolean;data:Pick<typeof archive,"events"|"hits">;ids:string[];event?:string;events:string[];onEvent:(id:string)=>void}){
- const [layer,setLayer]=useState<string>("Connections");
+export default function Atlas({layer,changeLayer,showIssuer,ids,event,events,onEvent,data,auto}:{layer:string;changeLayer:(s:string)=>void;showIssuer:(ticker:string)=>void;auto:boolean;data:Pick<typeof archive,"events"|"hits">;ids:string[];event?:string;events:string[];onEvent:(id:string)=>void}){
+
  const [selected,select]=useState("");
  const [jet,setJet]=useState(0),[cell,setCell]=useState(0);
- const [view,move]=useState([0,0,1]);
+ const [view,move]=useState(layer==="Jets"?[-96,36,4]:[0,0,1]);
  const drag=useRef<number[]|null>(null);
  const [cx,cy,z]=view;
  const heat=layer==="Heat map",flying=layer==="Jets";
@@ -73,8 +75,8 @@ export default function Atlas({changeLayer,showIssuer,ids,event,events,onEvent,d
    hits.map((h,i)=>({i,text:h.name,value:h.distance.toFixed(1)+" km",show:true}));
  const list=items.filter(a=>a.show);
  return <section className="atlas">
- <div className="at-menu">{menu.map(([name,...buttons])=><div key={name}><small>{name}</small>{buttons.map(l=><button key={l} aria-pressed={layer===l} onClick={()=>{changeLayer(l);setLayer(l);move(l==="Jets"?[-96,36,4]:[0,0,1]);}}>{l}</button>)}</div>)}</div>
- {["Ships","Night lights","Chokepoints"].includes(layer)?<RoutesMap key={layer} auto={auto} layer={layer}/>:<>
+ <div className="at-menu">{menu.map(([name,...buttons])=><div key={name}><small>{name}</small>{buttons.map(l=><button key={l} aria-pressed={layer===l} onClick={()=>{changeLayer(l);move(l==="Jets"?[-96,36,4]:[0,0,1]);}}>{l}</button>)}</div>)}</div>
+ {layer==="Ships"?<Shipping auto={auto}/>:["Baltic AIS","Night lights","Chokepoints"].includes(layer)?<RoutesMap key={layer} auto={auto} layer={layer}/>:<>
  {(heat||flying)&&<p role="status">{heat?fires.status:flights.status}</p>}
  <div className="at-grid">
  <div className="at-map">
@@ -85,7 +87,7 @@ export default function Atlas({changeLayer,showIssuer,ids,event,events,onEvent,d
  move([Math.max(-180,Math.min(180,a+(x-e.clientX)*s)),Math.max(-90,Math.min(90,b+(e.clientY-y)*s)),z]);}}>
  <g pointerEvents="none">
  {Array.from({length:13},(_,i)=><path key={i} d={'M'+(i*300-1800)+' -900v1800M-1800 '+(i*150-900)+'h3600'} stroke="#1b3143" strokeWidth={k*2}/>)}
- <path d={thermal.land} fill="#214054" stroke="#477087" strokeWidth={k*2} fillRule="evenodd"/>
+ <Geography x={cx} y={cy} z={z} avoid={flying?planes:[]}/>
  </g>
  {heat?overlay.cells.map(([x,y,n],i)=><circle key={i} cx={x*10} cy={-y*10} r={Math.min(48,5+Math.sqrt(n)*4)*Math.sqrt(k)} fill={n>=50?"#fff29a":n>=10?"#ff9b43":"#ff4d47"} opacity={n>=10?.85:.55} onClick={()=>choose(i)}><title>{n} detections</title></circle>):
  flying?planes.map((a,i)=><g key={i} transform={point(a.x,a.y)} onClick={()=>choose(i)}><title>{a.type} near {a.airport}</title><circle r="46" fill="transparent"/><path transform={'rotate('+(a.track??0)+')'} fill={i===jet?"#ffe597":"#63eedb"} d="M0 -39L7 -12L35 8V16L6 8L5 26L15 34V38L0 35L-15 38V34L-5 26L-6 8L-35 16V8L-7 -12Z"/></g>):
@@ -105,6 +107,6 @@ export default function Atlas({changeLayer,showIssuer,ids,event,events,onEvent,d
  {!list.length&&<p>No records in view.</p>}</div></aside>
  </div>
  <article>{heat?<><b>{c[2]} MODIS detections · {c[1]}° latitude, {c[0]}° longitude</b><p>NASA FIRMS · 2° bins · largest 60 visible cells listed. Repeated passes and industrial heat can contribute. No facility damage inferred.</p></>:flying&&!j?<p>No qualifying jets in the sampled regions.</p>:flying?<><b>{j.type} → {j.field} · {j.distance} km</b><p>Nearest medium or large airfield only. No destination, owner or corporate relationship inferred. ADS-B sample, incomplete coverage.</p></>:plant&&owner?<><b>{origin?.title} → {plant.name} → {owner[0]} → {owner[1]}</b><p>{owner[2]} · {plant.distance.toFixed(1)} km from the event point · Outage unconfirmed</p><a href={owner[3]} target="_blank" rel="noreferrer">Ownership evidence ↗</a>{(owner[1]==="NSE · NHPC"||plant.id.startsWith("USA"))&&<button onClick={()=>showIssuer(plant.id.startsWith("USA")?owner[1]:"NHPC")}>{plant.id.startsWith("USA")?owner[1]:"NHPC"} returns ↓</button>}</>:<p>No verified issuer link for this selection. See the outage registry below.</p>}</article>
- <details><summary>Map sources and coverage</summary><p>Natural Earth 1:110m coastline, simplified. Geographic context only. <a href={thermal.source}>NASA FIRMS MODIS</a> · <a href="https://adsb.lol/">ADSB.lol</a> positions under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, filtered and rounded · OurAirports. Jet types can have other uses. Polling while visible · jets 90 seconds, heat 30 minutes, hazards 10 minutes.</p></details></>}
+ <details><summary>Map sources and coverage</summary><p>Natural Earth 1:50m coastline, simplified. Geographic context only. <a href={thermal.source}>NASA FIRMS MODIS</a> · <a href="https://adsb.lol/">ADSB.lol</a> positions under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, filtered and rounded · OurAirports. Jet types can have other uses. Polling while visible · jets 90 seconds, heat 30 minutes, hazards 10 minutes.</p></details></>}
  </section>;
 }
