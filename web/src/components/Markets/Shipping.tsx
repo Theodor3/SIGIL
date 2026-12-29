@@ -94,6 +94,9 @@ export function Shipping({auto}:{auto:boolean}){
 }
 
 const links:Record<string,typeof sources.chokepoint1>=sources;
+const replayRoutes=new Set(replay.results.flatMap(r=>r.routes));
+const flaggedRoutes=new Set(replay.episodes.map(e=>e.route)).size;
+const flaggedDates=new Set(replay.episodes.map(e=>e.date)).size;
 export function RouteLines({id,z}:{id:string;z:number}){
  return <g pointerEvents="none">{lanes.map(l=>l.ids.includes(+id.slice(10))&&<polyline key={l.name} points={l.points.map(([x,y])=>x*10+","+(-y*10)).join(" ")} strokeWidth={5/z} strokeDasharray={21/z+" "+9/z} stroke="#ffda92" fill="none"/>)}</g>;
 }
@@ -105,21 +108,22 @@ export function TradeStudy({id,name}:{id:string;name:string}){
  const selected=candidates.find(r=>r.ticker===asset)??candidates[0];
  const routes=lanes.filter(l=>l.ids.includes(+id.slice(10)));
  const episodes=replay.episodes.filter(e=>e.route===name);
- const covered=replay.results.some(r=>r.routes.includes(name));
+ const covered=replayRoutes.has(name);
  const fmt=(n:number|null)=>n===null?"—":(n>0?"+":"")+n.toFixed(2);
  return <section className="shipping-review">
  <h3>{name} · trade connections</h3>
  <p>{routes.length?"Illustrative sea lanes · "+routes.map(l=>l.name).join(" / ")+". Dashed paths use Eurostat’s route network.":"No modeled passage here."} Vessel counts do not identify cargo, destinations or current company traffic.</p>
  <div className="trade-cards">{links[id]?.map(l=><article key={l.ticker+l.commodity}><small>{l.commodity} · {l.asOf}</small><b>{l.ticker} · {l.company}</b><p>{l.link}</p><a href={l.source} target="_blank" rel="noreferrer">Evidence ↗</a></article>)??<p>No verified issuer link yet.</p>}</div>
  <h3>Disruption replay · {covered?`${episodes.length} flagged week${episodes.length===1?"":"s"} here`:"Outside replay coverage"}</h3>
- <p>2022–26 · The replay covers 14 passages with assigned proxies. It flagged 29 route-weeks across eight passages. Weekly transits fell at least 30% below the preceding eight-week median. A drop alone cannot confirm a closure.</p>
+ <p>2022–26 · The replay covers {replayRoutes.size} of 28 passages. It flagged {replay.episodes.length} route-weeks on {flaggedDates} dates across {flaggedRoutes} passages. Weekly transits fell at least 30% below the preceding eight-week median. A drop alone cannot confirm a closure.</p>
  {episodes.length>0&&<div className="trade-flags">{episodes.map(e=><span key={e.date}>{e.date} <b>−{e.dropPct.toFixed(1)}%</b></span>)}</div>}
  <div className="at-tools"><button aria-pressed={all} onClick={()=>toggle(!all)}>{all?"Show related proxies":"All 11 proxies"}</button>{([5,20] as const).map(n=><button key={n} aria-pressed={n===h} onClick={()=>period(n)}>{n} sessions</button>)}</div>
- <p>Each proxy pools all of its assigned routes. Results are percentage points above SPY. Matched results subtract the same proxy’s spread after a comparable normal week. These are research hypotheses, separate from the sourced links above.</p>
- <div className="at-rline at-head"><span>Proxy</span><span>Events</span><span>vs SPY</span><span>Matched</span></div>
- {candidates.map(r=><button key={r.ticker} className="at-rline" aria-pressed={selected===r} onClick={()=>pick(r.ticker)}><span>{r.ticker}</span><span>{r[`n${h}`]}</span><span>{fmt(r[`mean${h}`])}</span><span>{fmt(r[`adjusted${h}`])}</span></button>)}
+ <h3>Proxy returns across all assigned passages</h3>
+ <p>Each row pools events across the proxy’s routes. Returns show percentage points relative to SPY. The matched column subtracts the same proxy’s excess return after a comparable quiet week. Select a row to see the routes and exclusions.</p>
+ <div className="at-rline at-head"><span>Proxy</span><span>Pooled n</span><span>vs SPY</span><span>Matched</span></div>
+ {candidates.map(r=><button key={r.ticker} className="at-rline" aria-pressed={selected===r} onClick={()=>pick(r.ticker)}><span>{r.ticker}</span><span>{r[`n${h}`]}</span><span>{fmt(r[`mean${h}`])}</span><span>{fmt(r[`adjusted${h}`])}<br/><small>n = {r[`nMatched${h}`]}</small></span></button>)}
  {selected?<article><b>{selected.label} · {selected[`nMatched${h}`]} matched</b><p>{selected.routes.join(" · ")}</p>
  <details><summary>Inspect event returns and exclusions</summary>{selected.events.map(e=><p key={e.date}>{e.date} · {e.routes.join(", ")} · {e.entry??"pending"} → {e[`exit${h}`]??"—"} · {e[`status${h}`]} · {fmt(e[`excess${h}`])} pp · matched {fmt(e[`adjusted${h}`])} pp</p>)}</details></article>:<p>No preassigned proxy for this passage.</p>}
- <p>Assumed 14-day release delay, then next US close. Historical publication times unverified. Excludes overlapping windows per proxy, trading costs and slippage. Small samples and revised data limit inference. <a href="https://portwatch.imf.org/">IMF PortWatch</a> · Yahoo Finance adjusted closes.</p>
+ <p>Exploratory only. The replay uses revised data and assumes a 14-day release delay followed by the next US close. Original publication times are unverified. Windows can overlap across proxies. Costs and slippage are excluded. No trading edge established. <a href="https://portwatch.imf.org/">IMF PortWatch</a> · Yahoo Finance adjusted closes.</p>
  </section>;
 }
