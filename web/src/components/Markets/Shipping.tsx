@@ -29,7 +29,7 @@ export function Shipping({auto}:{auto:boolean}){
  const time=dataset.at;
  const inside=(a:number,b:number)=>Math.abs(a-x)*z<=180&&Math.abs(b-y)*z<=90;
  useEffect(()=>{
-  if(!area||!auto||!live)return;
+  if(!area||!auto||!live){update([]);note("");return;}
   const [u,v]=area;
   const controller=new AbortController();
   let busy=false;
@@ -51,8 +51,15 @@ export function Shipping({auto}:{auto:boolean}){
    }catch{if(!controller.signal.aborted){update([]);note("Provider unavailable or rate limited. No live positions shown.");}}
    finally{busy=false;}
   }
-  void refresh();const timer=setInterval(refresh,120000);
-  return ()=>{clearInterval(timer);controller.abort();};
+  function resume(){
+   update([]);
+   note("Checking area.");
+   if(!document.hidden)void refresh();
+  }
+  document.addEventListener("visibilitychange",resume);
+  resume();
+  const timer=setInterval(refresh,120000);
+  return ()=>{document.removeEventListener("visibilitychange",resume);clearInterval(timer);controller.abort();};
  },[area,auto,live]);
  const entries=isPorts?ports.filter(p=>(p.name+" "+p.country+" "+p.sector).toLowerCase().includes(query.toLowerCase())).map(p=>({x:p.x,y:p.y,label:p.name+" · "+p.country,n:p.calls,detail:p.sector+" · "+p.calls.toLocaleString("en-US")+" annual calls"})):
  live?(auto?ships:[]).map((s,i)=>({x:s.x,y:s.y,label:"Position "+(i+1),n:1,detail:stamp(s.t)+" UTC · "+(s.speed??"—")+" kn · "+(s.course??"—")+"° · "+s.source})):
@@ -98,13 +105,14 @@ export function TradeStudy({id,name}:{id:string;name:string}){
  const selected=candidates.find(r=>r.ticker===asset)??candidates[0];
  const routes=lanes.filter(l=>l.ids.includes(+id.slice(10)));
  const episodes=replay.episodes.filter(e=>e.route===name);
+ const covered=replay.results.some(r=>r.routes.includes(name));
  const fmt=(n:number|null)=>n===null?"—":(n>0?"+":"")+n.toFixed(2);
  return <section className="shipping-review">
  <h3>{name} · trade connections</h3>
  <p>{routes.length?"Illustrative sea lanes · "+routes.map(l=>l.name).join(" / ")+". Dashed paths use Eurostat’s route network.":"No modeled passage here."} Vessel counts do not identify cargo, destinations or current company traffic.</p>
  <div className="trade-cards">{links[id]?.map(l=><article key={l.ticker+l.commodity}><small>{l.commodity} · {l.asOf}</small><b>{l.ticker} · {l.company}</b><p>{l.link}</p><a href={l.source} target="_blank" rel="noreferrer">Evidence ↗</a></article>)??<p>No verified issuer link yet.</p>}</div>
- <h3>Disruption replay · {episodes.length} flagged weeks here</h3>
- <p>2022–26 · 29 route-weeks across eight passages. Weekly transits fell at least 30% below the preceding eight-week median. These are potential disruptions, not confirmed closures.</p>
+ <h3>Disruption replay · {covered?`${episodes.length} flagged week${episodes.length===1?"":"s"} here`:"Outside replay coverage"}</h3>
+ <p>2022–26 · The replay covers 14 passages with assigned proxies. It flagged 29 route-weeks across eight passages. Weekly transits fell at least 30% below the preceding eight-week median. A drop alone cannot confirm a closure.</p>
  {episodes.length>0&&<div className="trade-flags">{episodes.map(e=><span key={e.date}>{e.date} <b>−{e.dropPct.toFixed(1)}%</b></span>)}</div>}
  <div className="at-tools"><button aria-pressed={all} onClick={()=>toggle(!all)}>{all?"Show related proxies":"All 11 proxies"}</button>{([5,20] as const).map(n=><button key={n} aria-pressed={n===h} onClick={()=>period(n)}>{n} sessions</button>)}</div>
  <p>Each proxy pools all of its assigned routes. Results are percentage points above SPY. Matched results subtract the same proxy’s spread after a comparable normal week. These are research hypotheses, separate from the sourced links above.</p>
