@@ -17,7 +17,7 @@
 .mx-header .mx-label {color:var(--mx-up)}
 .mx-header h1 {font-size:clamp(34px,4vw,46px);letter-spacing:-.055em;line-height:1.13;font-weight:660;margin-top:5px}
 .mx-stamp {font-weight:400;letter-spacing:.035em;padding:0 0 5px}
-.mx-tabs {display:flex;align-items:stretch;gap:28px;margin-bottom:22px;border-bottom:1px solid var(--mx-line)}
+.mx-tabs {display:flex;flex-wrap:wrap;align-items:stretch;gap:0 clamp(12px,2vw,28px);margin-bottom:22px;border-bottom:1px solid var(--mx-line)}
 .mx-tabs a {padding:9px 1px 12px;color:var(--mx-muted);font-weight:550;border-bottom:2px solid transparent}
 .mx-tabs a:hover {color:white}
 .mx-tabs a[aria-current] {color:var(--mx-up);border-color:currentColor}
@@ -60,6 +60,8 @@ button.mx-rank:hover {background:#1e293d}
 .mx-expand {color:var(--mx-blue);width:100%;padding:10px 0 2px;margin-top:7px;font-size:13px}
 .mx-side {display:grid;gap:16px}
 .mx-detail h2 {font-size:25px}
+.mx-detail .mx-quant-link {display:inline-block;color:var(--mx-blue);font-size:13px;margin:6px 0}
+.mx-detail .mx-quant-link:hover {text-decoration:underline}
 .mx-value {text-align:right}
 .mx-value b {display:block;font-size:24px;letter-spacing:-.035em;font-weight:600}
 .mx-history {position:relative;height:clamp(155px,15vw,225px);margin:19px 8px 12px 57px;cursor:crosshair}

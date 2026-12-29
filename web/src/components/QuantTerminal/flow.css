@@ -1,0 +1,40 @@
+.qt-flow {
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+.qt-flow-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:16px clamp(18px,2.4cqw,32px);
+  margin:15px 0 10px;
+}
+.qt-flow-grid strong {font:600 16px/1.3 var(--mono);color:var(--up)}
+.qt-flow-curve {
+  position:relative;
+  height:106px;
+  margin:15px 5px 30px 39px;
+  border-block:1px solid var(--line);
+  background:#0c131e;
+  color:var(--muted);
+  font:11px/1.3 var(--mono);
+}
+.qt-flow-curve>span {position:absolute;right:calc(100% + 6px);white-space:nowrap;transform:translateY(-50%)}
+.qt-flow-curve>div {position:absolute;top:calc(100% + 5px);width:100%;display:flex;justify-content:space-between}
+.qt-flow-curve svg {display:block;width:100%;height:100%}
+.qt-flow-curve svg>* {fill:none;vector-effect:non-scaling-stroke}
+.qt-flow-curve i {
+  position:absolute;
+  width:9px;height:9px;
+  border:2px solid #0c131e;
+  border-radius:50%;
+  background:white;
+  transform:translate(-50%,-50%);
+}
+.qt-flow-scores {margin:7px 0}
+.qt-flow-scores>div {display:flex;flex-wrap:wrap;gap:2px 12px;padding:6px 0}
+.qt-flow-scores>div:last-child {border-top:1px solid var(--line)}
+.qt-flow-scores dt {color:var(--muted)}
+.qt-flow-scores dd {margin:0 0 0 auto;font:600 13px/1.5 var(--mono)}
+.qt-flow details {margin-top:12px}

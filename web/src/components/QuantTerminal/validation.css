@@ -1,0 +1,62 @@
+.qt .qv {
+  container-type: inline-size;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.qt .qv strong, .qt .qv b:not(.qt-up,.qt-down) { color: var(--ink); }
+.qt .qv strong { font-size: 14px; }
+.qt .qv label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; }
+.qt .qv select { max-width: 100%; }
+.qt .qv-notice { color: var(--gold); margin-top: 8px; }
+.qt .qv-caption { margin-top: 5px; }
+.qt .qv-grid {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px;
+}
+.qt .qv table {
+  width: 100%;
+  margin: 8px 0;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.qt .qv td, .qt .qv th {
+  text-align: right;
+  padding: 6px 0;
+  font-weight: 400;
+  border-bottom: 1px solid var(--line);
+}
+.qt .qv th:first-child { text-align: left; }
+.qt .qv td { color: var(--ink); font-family: var(--mono); }
+.qt .qv-vol { margin-top: 12px; }
+.qt .qv-outcomes > .qt-row:first-child { margin-bottom: 5px; }
+.qt .qv-choice { display: flex; flex-wrap: wrap; gap: 4px; }
+.qt .qv-choice button { padding: 5px 8px; }
+.qt .qv-solid, .qt .qv-dashed { display: inline-block; width: 15px; margin-left: 6px; vertical-align: middle; }
+.qt .qv-solid { border-top: 2px solid var(--blue); }
+.qt .qv-dashed { border-top: 2px dashed var(--gold); }
+.qt .qv-band, .qt .qv-dot { display: inline-block; margin: 0 2px 0 6px; }
+.qt .qv-band { width: 4px; height: 10px; background: var(--blue); vertical-align: middle; }
+.qt .qv-dot { width: 6px; height: 6px; background: var(--ink); border-radius: 50%; }
+.qt .qv-plot { display: flex; margin-top: 6px; height: 114px; gap: 6px; }
+.qt .qv-plot > div { display: flex; flex-direction: column; justify-content: space-between; text-align: right; }
+.qt .qv-plot > svg { flex: 1; width: 0; height: 100%; cursor: crosshair; }
+.qt .qv-plot > div, .qt .qv-axis { font: 11px var(--mono); }
+.qt .qv-axis { margin-left: 46px; }
+.qt .qv-scrub { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
+.qt .qv-scrub input { width: 0; min-width: 0; flex: 1; accent-color: var(--blue); }
+.qt .qv-scrub button { width: 32px; padding: 0; min-height: 28px; font-size: 18px; }
+.qt .qv-inspect { margin-top: 7px; }
+.qt .qv details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+.qt .qv summary { color: var(--blue); cursor: pointer; }
+.qt .qv details p { margin: 6px 0 0; max-width: 95ch; }
+@container (max-width: 690px) {
+  .qt .qv-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .qt .qv-outcomes { border-top: 1px solid var(--line); padding-top: 10px; }
+}

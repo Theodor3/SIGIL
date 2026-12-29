@@ -7,9 +7,10 @@ const Exposure = lazy(() => import("../components/Markets/Exposure"));
 const Odds = lazy(() => import("../components/Markets/Odds"));
 const FedBars = lazy(() => import("../components/Markets/FedBars"));
 const Books = lazy(() => import("../components/Markets/Books"));
+const QuantTerminal = lazy(() => import("../components/QuantTerminal"));
 const { instruments, asof } = snapshot;
 type Asset = typeof instruments[number];
-const views = {overview:"Overview", fed:"Fed decisions", odds:"Kalshi", exposure:"Exposure", books:"Paper strategies"};
+const views = {overview:"Overview", quant:"Quant terminal", fed:"Fed decisions", odds:"Kalshi", exposure:"Exposure", books:"Paper strategies"};
 const horizons = [1,5,21,63];
 const groups = ["Equities","FX","Commodities","Rates"];
 const anchors = ["SPY","EUR/USD","GLD","US 10Y"].map(t=>instruments.find(a=>a.ticker===t)!);
@@ -62,6 +63,7 @@ function Detail({a,i}:{a:Asset;i:number}){
       <div><span className="mx-label">{a.name}</span><h2>{a.ticker}</h2></div>
       <div className="mx-value"><b className={tone(delta)}>{signed(delta,rate)}</b><small>{formatDate(a.dates[at],true)}{rate?" · "+v[at].toFixed(2)+"% yield":""}</small></div>
     </div>
+    {!rate&&<Link className="mx-quant-link" to={"/markets?view=quant&instrument="+encodeURIComponent("index-"+a.ticker)}>Simulate {a.ticker} in Quant terminal →</Link>}
     <div className="mx-history" onPointerMove={e=>{if(e.pointerType==="mouse")inspect(e.currentTarget,e.clientX)}}
       onClick={e=>inspect(e.currentTarget,e.clientX)} onPointerLeave={e=>{if(e.pointerType==="mouse")setAt(63)}}>
       {[high,(high+low)/2,low].filter((_,j)=>high!==low||j===0).map(n=>
@@ -184,16 +186,16 @@ export default function Markets(){
   const key=params.get("view")??"overview";
   const view=Object.hasOwnProperty.call(views,key)?key:"overview";
   return <div className="mx-desk">
-    <header className="mx-flex mx-header">
+    {view!=="quant"&&<header className="mx-flex mx-header">
       <div><span className="mx-label">Sigil &nbsp; / &nbsp; Paper research</span><h1>Markets</h1></div>
       <span className="mx-stamp">{view==="overview"?"Archived close · "+formatDate(asof,true):"Historical study · Paper only"}</span>
-    </header>
+    </header>}
     <nav className="mx-tabs" aria-label="Market studies">
       {Object.entries(views).map(([id,label])=><Link key={id} aria-current={view===id?"page":undefined}
         to={id==="overview"?"/markets":"/markets?view="+id}>{label}</Link>)}
     </nav>
     <Suspense fallback={<p role="status">Loading the study…</p>}>
-      {view==="exposure"?<Exposure/>:view==="fed"?<FedBars/>:view==="odds"?<Odds/>:view==="books"?<Books/>:<Overview/>}
+      {view==="quant"?<QuantTerminal key={params.get("instrument")} initialId={params.get("instrument")??undefined}/>:view==="exposure"?<Exposure/>:view==="fed"?<FedBars/>:view==="odds"?<Odds/>:view==="books"?<Books/>:<Overview/>}
     </Suspense>
     <footer className="mx-flex"><span>Historical observations · No broker orders</span><Link to="/paper-league">Paper league ↗</Link></footer>
   </div>;

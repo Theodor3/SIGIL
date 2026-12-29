@@ -9,6 +9,13 @@ const registry=read("../public/research/experiments.json").experiments;
 const items=directory(registry);
 const find=(params,votes=new Set())=>filterDirectory(items,new URLSearchParams(params),votes);
 
+test("quant terminal is discoverable by research topic and excluded from the legacy offline router",()=>{
+  for (const q of ["stochastic dynamics", "quantitative microstructure", "Monte Carlo Heston"]) {
+    assert.equal(find({kind:"Tool",q})[0].url,"/markets?view=quant");
+  }
+  assert.equal(directory(registry,true).some(i=>i.url==="/markets?view=quant"),false);
+});
+
 test("the index includes every published ID and each unique destination once",()=>{
   assert.equal(items.length,registry.length+destinations.length);
   assert.equal(new Set(items.map(i=>i.key)).size,items.length);

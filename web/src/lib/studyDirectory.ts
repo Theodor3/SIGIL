@@ -25,6 +25,7 @@ export const ideas = [
   tool("Idea","Did the business improve or did accounting change?", "Compare cash growth before and after adjusting equipment spending. Start with the ServiceNow study.", "NOW-CASH?question=cash","earnings cash flow sensitivity","Proposed"),
 ];
 export const destinations: Item[] = [
+  tool("Tool","Quant terminal","Compare volatility across 150 stocks, replay order flow and test price paths, rankings and strategy mixes.","/markets?view=quant","quantitative microstructure stochastic dynamics Monte Carlo GBM OU Heston Merton jumps EQT order book volatility VWAP QLIKE HAR","Paper only"),
   tool("Tool","Market relationships","Check which ticker moved first, compare later results and explore a rolling covariance matrix.","relationships","lead lag lead-lag correlation covariance heatmap matrix stocks risk","Historical"),
   tool("Replay","Catalyst replay","Follow a gas producer to earnings. Compare cash, shares and a covered call on a fictional stock.","catalyst","options cost stock volatility NOAA EIA natural gas storage EQT CRK SM CRC earnings timeline event contracts","4 producers · Synthetic prices"),
   tool("Replay","Fed decisions","Track the dollar and SPY across 32 rate decisions.","replay/fed","federal reserve fomc monetary policy interest rates cut hike FX","32 meetings"),

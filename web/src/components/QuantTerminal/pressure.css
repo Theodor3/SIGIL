@@ -1,0 +1,110 @@
+.qt-pressure-study {
+  grid-column:1 / -1;
+  overflow-wrap:anywhere;
+}
+.qt-pressure-study .qt-study-tools {
+  justify-content:flex-start;
+  gap:8px 14px;
+  margin:14px 0 10px;
+}
+.qt-pressure-study .qt-study-tools>button {margin-left:auto}
+.qt-pressure-study .qt-study-scrub {
+  display:grid;
+  grid-template-columns:auto minmax(90px,1fr) auto;
+  padding:10px 12px;
+  color:var(--muted);
+  font:12px/1.5 var(--mono);
+  background:#0c131e;
+  border-radius:6px;
+}
+.qt-pressure-study .qt-research-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:clamp(18px,2.4cqw,32px);
+  margin-block:18px;
+}
+.qt-pressure-study .qt-binchart {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  text-align:center;
+  margin:12px 0;
+}
+.qt-binchart>div {
+  display:grid;
+  grid-template-rows:1fr 132px auto auto;
+  gap:4px;
+  font:12px/1.4 var(--mono);
+}
+.qt-binchart b {align-self:end;font-size:13px}
+.qt-binchart span {font:12px/1.4 "Segoe UI",system-ui,sans-serif}
+.qt-binchart small {font-size:11px}
+.qt-binstem,.qt-diverge {position:relative;background:#0c131e}
+.qt-binstem::before,.qt-diverge::before {
+  content:"";
+  position:absolute;
+  background:#53647c;
+  width:100%;
+  height:1px;
+  top:50%;
+  left:0;
+}
+.qt-binstem i,.qt-diverge i {
+  position:absolute;
+  display:block;
+  background:currentColor;
+  border-radius:2px;
+}
+.qt-binstem i {width:58%;left:21%;height:var(--qt-fill)}
+.qt-binstem i.qt-up {bottom:50%}
+.qt-binstem i.qt-down {top:50%}
+.qt-signal-cost {padding-left:clamp(16px,2cqw,24px);border-left:1px solid var(--line)}
+.qt-cost-line {
+  display:grid;
+  grid-template-columns:100px minmax(0,1fr) minmax(82px,auto);
+  align-items:center;
+  gap:8px;
+  margin-block:13px;
+  font-size:13px;
+}
+.qt-cost-line b {font:600 12px/1.5 var(--mono);text-align:right}
+.qt-cost-line:nth-last-child(2) {padding-top:12px;border-top:1px solid var(--line);font-weight:600}
+.qt-diverge {height:28px}
+.qt-diverge::before {width:1px;height:100%;top:0;left:50%}
+.qt-diverge i {height:14px;top:7px}
+.qt-pressure-study details {padding-top:12px;border-top:1px solid var(--line)}
+.qt-pressure-study details p {max-width:105ch}
+
+@container terminal (max-width:900px) {
+  .qt-pressure-study .qt-research-grid {grid-template-columns:100%}
+  .qt-signal-cost {padding-left:0;padding-top:14px;border-left:0;border-top:1px solid var(--line)}
+}
+@container terminal (max-width:680px) {
+  .qt-pressure-study .qt-study-tools>button {margin-left:0}
+  .qt-pressure-study .qt-study-scrub {grid-template-columns:1fr 1fr}
+  .qt-study-scrub input {grid-column:1 / -1;grid-row:2}
+  .qt-study-scrub span:last-child {text-align:right}
+}
+@container terminal (max-width:490px) {
+  .qt-pressure-study .qt-switch {width:100%;align-items:stretch}
+  .qt-pressure-study .qt-switch button {flex:1;padding:6px 2px}
+  .qt-pressure-study .qt-study-scrub {font-size:11px;padding:8px}
+  /* Narrow screens keep the zero axis and give each pressure group one row. */
+  .qt-pressure-study .qt-binchart {grid-template-columns:100%;gap:10px}
+  .qt-binchart>div {
+    grid-template-columns:auto auto 1fr;
+    grid-template-rows:auto 20px;
+    align-items:center;
+    gap:4px 8px;
+  }
+  .qt-binchart span {grid-column:1;grid-row:1;text-align:left}
+  .qt-binchart small {grid-column:2;grid-row:1}
+  .qt-binchart b {grid-column:3;grid-row:1;text-align:right;font-size:12px}
+  .qt-binstem {grid-column:1 / -1;height:100%}
+  .qt-binstem::before {width:1px;height:100%;top:0;left:50%}
+  .qt-binstem i {height:12px;width:var(--qt-fill)}
+  .qt-binstem i.qt-up {bottom:4px;left:50%}
+  .qt-binstem i.qt-down {top:4px;left:auto;right:50%}
+  .qt-cost-line {grid-template-columns:auto 1fr;gap:4px 6px}
+  .qt-cost-line b {grid-column:2;grid-row:1}
+  .qt-diverge {grid-column:1 / -1}
+}

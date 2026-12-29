@@ -1,0 +1,15 @@
+.qt-entry {overflow-wrap:anywhere}
+.qt-entry>summary {font-weight:600}
+.qt-entry .qe-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;background:#0b1320;border-radius:6px;padding:10px}
+.qe-metrics b {font:600 16px var(--mono)}
+.qt-entry .qe-dates details {margin:0;padding:5px 0}
+.qt-entry .qe-dates summary {display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;font:12px var(--mono)}
+.qe-dates summary b {text-align:right}
+.qe-dates summary span::before {content:"› "}
+@container (max-width:470px) {
+  .qt-entry .qe-metrics {grid-template-columns:1fr}
+  .qt-entry .qe-metrics div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px}
+  .qt-entry .qe-dates summary {grid-template-columns:1fr 1fr}
+  .qt-entry .qe-dates summary span {grid-column:1/-1}
+  .qt-entry .qe-dates summary b:nth-child(2) {text-align:left}
+}
