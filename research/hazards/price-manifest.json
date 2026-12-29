@@ -1,0 +1,107 @@
+{
+  "SPY": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=5y",
+    "sha256": "ff5ced60afc285d8210fb8268c5f739c9e8db623205082a04674457c833ab7be",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "XLU": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?interval=1d&range=5y",
+    "sha256": "1c31125d250763cf568a8dfbcd35e86eced993c9f5f09a64bd526eda87cc7803",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "CEG": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/CEG?interval=1d&range=5y",
+    "sha256": "856b12714e7944bc87cb365ffcf38e7d2d7a9a6337fe6f753542fcf4a5d88d9f",
+    "first": "2022-01-19",
+    "last": "2026-12-28",
+    "count": 1240
+  },
+  "SO": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SO?interval=1d&range=5y",
+    "sha256": "cab8edffcc1c1ff7e868bb34f3c958d549bad19813089b8c7c4f94376e00911a",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "DUK": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/DUK?interval=1d&range=5y",
+    "sha256": "6df3ff56b46bfa17265f56634683666127b0ab4c0db7edcc6a1d3ce764155221",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "PEG": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/PEG?interval=1d&range=5y",
+    "sha256": "044e60f11659b509f2e6d2b349cfa9f7c832e85a55d831fcc61ea7251ab27b9c",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "NEE": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/NEE?interval=1d&range=5y",
+    "sha256": "db1f0b1831ef7ac6ef6bf84a9a3a1232dd73ba3991a563c5e3138c8d7b7c7219",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "ETR": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETR?interval=1d&range=5y",
+    "sha256": "c2b372dba48f09b432163343e5e1c714129e1eb0501dfdfc0caa73ce67a95197",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "D": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/D?interval=1d&range=5y",
+    "sha256": "33b20da6722482041b59a4bfc17c7bd57d87f0725e21482d8ad5b6dc984b477b",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "PNW": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/PNW?interval=1d&range=5y",
+    "sha256": "224403a9dd7aa5ca6f5891aa25b055b8a37dc227e4bcdd6dacc974bf11974972",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "XEL": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XEL?interval=1d&range=5y",
+    "sha256": "5495b8b2b17e3e1d045fb27d4a8866c5a4d5620c542a42061340c681287a9a8d",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "AEP": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AEP?interval=1d&range=5y",
+    "sha256": "1e9d7a6caafb3dd3c1d6787d8ef75948970ba2a6c3ae327a46b863c50912967a",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "DTE": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/DTE?interval=1d&range=5y",
+    "sha256": "464e2430ba07b882bca8846f317fff8ebb60637e9cf7c6b93f92d4de0db177e7",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "AEE": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AEE?interval=1d&range=5y",
+    "sha256": "574ce2dbd01140b8bd52cb7dc2d7bcbe61978eea9dee0e89010c35175b258677",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  },
+  "PCG": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/PCG?interval=1d&range=5y",
+    "sha256": "1adcf4c252100d5388f25ee5d0b1b8393a6d0e83de2cdeea97f726e1d69f04c1",
+    "first": "2022-01-03",
+    "last": "2026-12-28",
+    "count": 1251
+  }
+}

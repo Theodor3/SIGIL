@@ -3,12 +3,13 @@ import { Link, useSearchParams } from "react-router-dom";
 import snapshot from "../components/Markets/markets.json";
 import "../components/Markets/markets.css";
 
+const Exposure = lazy(() => import("../components/Markets/Exposure"));
 const Odds = lazy(() => import("../components/Markets/Odds"));
 const FedBars = lazy(() => import("../components/Markets/FedBars"));
 const Books = lazy(() => import("../components/Markets/Books"));
 const { instruments, asof } = snapshot;
 type Asset = typeof instruments[number];
-const views = {overview:"Overview", fed:"Fed decisions", odds:"Kalshi", books:"Paper strategies"};
+const views = {overview:"Overview", fed:"Fed decisions", odds:"Kalshi", exposure:"Exposure", books:"Paper strategies"};
 const horizons = [1,5,21,63];
 const groups = ["Equities","FX","Commodities","Rates"];
 const anchors = ["SPY","EUR/USD","GLD","US 10Y"].map(t=>instruments.find(a=>a.ticker===t)!);
@@ -192,7 +193,7 @@ export default function Markets(){
         to={id==="overview"?"/markets":"/markets?view="+id}>{label}</Link>)}
     </nav>
     <Suspense fallback={<p role="status">Loading the study…</p>}>
-      {view==="fed"?<FedBars/>:view==="odds"?<Odds/>:view==="books"?<Books/>:<Overview/>}
+      {view==="exposure"?<Exposure/>:view==="fed"?<FedBars/>:view==="odds"?<Odds/>:view==="books"?<Books/>:<Overview/>}
     </Suspense>
     <footer className="mx-flex"><span>Historical observations · No broker orders</span><Link to="/paper-league">Paper league ↗</Link></footer>
   </div>;
