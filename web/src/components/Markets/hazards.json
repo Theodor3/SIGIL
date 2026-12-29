@@ -1,0 +1,637 @@
+{
+  "end": 1798516319000,
+  "latest": 1798178400000,
+  "inputs": {
+    "quake.json": {
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",
+      "sha256": "ba3119aa55aaf407952077057a525faac7f38658190421e11f63f731fbaff344"
+    },
+    "nasa.json": {
+      "url": "https://eonet.gsfc.nasa.gov/api/v3/events?status=open",
+      "sha256": "7906ad358f8bfac209a454dde1996bee060c8c70aeeb414f564344a35dc12402"
+    },
+    "plants.csv": {
+      "url": "https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv",
+      "sha256": "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc"
+    }
+  },
+  "assets": 34936,
+  "events": [
+    {
+      "id": "us7000u928",
+      "title": "M5.3 · 86 km SSW of Acajutla, El Salvador",
+      "time": 1798487294766,
+      "pos": [
+        -90.1782,
+        12.8949
+      ],
+      "kind": "quake",
+      "updated": 1798494805755
+    },
+    {
+      "id": "us7000u91t",
+      "title": "M5.1 · 61 km WSW of Ternate, Indonesia",
+      "time": 1798483533494,
+      "pos": [
+        126.9013,
+        0.5208
+      ],
+      "kind": "quake",
+      "updated": 1798486244729
+    },
+    {
+      "id": "us7000u8zz",
+      "title": "M5 · 29 km W of Fry, Greece",
+      "time": 1798457192865,
+      "pos": [
+        26.6019,
+        35.4687
+      ],
+      "kind": "quake",
+      "updated": 1798458228040
+    },
+    {
+      "id": "us7000u8zv",
+      "title": "M5 · 37 km WNW of Fry, Greece",
+      "time": 1798453634919,
+      "pos": [
+        26.5551,
+        35.572
+      ],
+      "kind": "quake",
+      "updated": 1798458097473
+    },
+    {
+      "id": "us7000u8z1",
+      "title": "M5.6 · 295 km E of Levuka, Fiji",
+      "time": 1798441724591,
+      "pos": [
+        -177.8961,
+        -17.9939
+      ],
+      "kind": "quake",
+      "updated": 1798449245698
+    },
+    {
+      "id": "us7000u8wt",
+      "title": "M5 · 31 km SW of Ashkāsham, Afghanistan",
+      "time": 1798409498834,
+      "pos": [
+        71.2612,
+        36.5095
+      ],
+      "kind": "quake",
+      "updated": 1798420649000
+    },
+    {
+      "id": "us7000u8wr",
+      "title": "M5.3 · 43 km NW of Fry, Greece",
+      "time": 1798409046382,
+      "pos": [
+        26.53,
+        35.644
+      ],
+      "kind": "quake",
+      "updated": 1798438429182
+    },
+    {
+      "id": "us7000u8wl",
+      "title": "M5.7 · 234 km WSW of Kavieng, Papua New Guinea",
+      "time": 1798407813640,
+      "pos": [
+        148.8987,
+        -3.5039
+      ],
+      "kind": "quake",
+      "updated": 1798494683855
+    },
+    {
+      "id": "us7000u8wk",
+      "title": "M5.1 · 133 km SW of Merizo Village, Guam",
+      "time": 1798407607858,
+      "pos": [
+        143.6892,
+        12.5296
+      ],
+      "kind": "quake",
+      "updated": 1798494621651
+    },
+    {
+      "id": "us7000u8wj",
+      "title": "M5.8 · 216 km SE of Lorengau, Papua New Guinea",
+      "time": 1798406959461,
+      "pos": [
+        148.7332,
+        -3.3242
+      ],
+      "kind": "quake",
+      "updated": 1798493746636
+    },
+    {
+      "id": "us7000u8tj",
+      "title": "M5 · Reykjanes Ridge",
+      "time": 1798372042498,
+      "pos": [
+        -32.7721,
+        57.7208
+      ],
+      "kind": "quake",
+      "updated": 1798373246040
+    },
+    {
+      "id": "us7000u8sg",
+      "title": "M5 · South Sandwich Islands region",
+      "time": 1798360890972,
+      "pos": [
+        -27.9694,
+        -60.0381
+      ],
+      "kind": "quake",
+      "updated": 1798362063040
+    },
+    {
+      "id": "us7000u8rs",
+      "title": "M5.4 · 124 km WNW of Ambon, Indonesia",
+      "time": 1798344188377,
+      "pos": [
+        127.2231,
+        -3.1129
+      ],
+      "kind": "quake",
+      "updated": 1798431083909
+    },
+    {
+      "id": "us7000u8ra",
+      "title": "M5.1 · 115 km E of Sarangani, Philippines",
+      "time": 1798338634799,
+      "pos": [
+        126.5033,
+        5.326
+      ],
+      "kind": "quake",
+      "updated": 1798342601718
+    },
+    {
+      "id": "us7000u8pv",
+      "title": "M5.3 · South Sandwich Islands region",
+      "time": 1798320560884,
+      "pos": [
+        -25.5328,
+        -58.7072
+      ],
+      "kind": "quake",
+      "updated": 1798321232040
+    },
+    {
+      "id": "us7000u8pf",
+      "title": "M5.5 · 190 km SSE of Baubau, Indonesia",
+      "time": 1798319317510,
+      "pos": [
+        123.4662,
+        -6.9537
+      ],
+      "kind": "quake",
+      "updated": 1798406235784
+    },
+    {
+      "id": "us7000u8nl",
+      "title": "M5 · 77 km WNW of Diego de Almagro, Chile",
+      "time": 1798297052650,
+      "pos": [
+        -70.8028,
+        -26.248
+      ],
+      "kind": "quake",
+      "updated": 1798300510757
+    },
+    {
+      "id": "us7000u8mq",
+      "title": "M5.1 · 0 km WNW of Yunjin, China",
+      "time": 1798275487116,
+      "pos": [
+        105.6369,
+        29.0843
+      ],
+      "kind": "quake",
+      "updated": 1798292062047
+    },
+    {
+      "id": "us7000u8jv",
+      "title": "M5.5 · 199 km N of Palu, Indonesia",
+      "time": 1798235543612,
+      "pos": [
+        119.93,
+        0.8933
+      ],
+      "kind": "quake",
+      "updated": 1798364426040
+    },
+    {
+      "id": "us7000u8gw",
+      "title": "M5 · South Sandwich Islands region",
+      "time": 1798199156417,
+      "pos": [
+        -27.7758,
+        -56.0527
+      ],
+      "kind": "quake",
+      "updated": 1798200329040
+    },
+    {
+      "id": "us7000u8fv",
+      "title": "M5.1 · 173 km ESE of Gizo, Solomon Islands",
+      "time": 1798190196739,
+      "pos": [
+        158.1527,
+        -8.9773
+      ],
+      "kind": "quake",
+      "updated": 1798191196040
+    },
+    {
+      "id": "us7000u8cg",
+      "title": "M5 · Southwest Indian Ridge",
+      "time": 1798133711036,
+      "pos": [
+        58.4175,
+        -31.2808
+      ],
+      "kind": "quake",
+      "updated": 1798135246040
+    },
+    {
+      "id": "us7000u8cb",
+      "title": "M5.1 · 130 km S of Kokopo, Papua New Guinea",
+      "time": 1798131597192,
+      "pos": [
+        152.1982,
+        -5.5214
+      ],
+      "kind": "quake",
+      "updated": 1798132755040
+    },
+    {
+      "id": "us7000u8c3",
+      "title": "M5 · 17 km NNE of Dharamsala, India",
+      "time": 1798129433844,
+      "pos": [
+        76.39,
+        32.3667
+      ],
+      "kind": "quake",
+      "updated": 1798176048320
+    },
+    {
+      "id": "us7000u8bk",
+      "title": "M5.3 · 76 km SSE of Pondaguitan, Philippines",
+      "time": 1798123032397,
+      "pos": [
+        126.344,
+        5.6923
+      ],
+      "kind": "quake",
+      "updated": 1798346898100
+    },
+    {
+      "id": "us7000u8bi",
+      "title": "M5.2 · 78 km WSW of Tuapejat, Indonesia",
+      "time": 1798122159831,
+      "pos": [
+        98.8987,
+        -2.1893
+      ],
+      "kind": "quake",
+      "updated": 1798125423860
+    },
+    {
+      "id": "us7000u8b6",
+      "title": "M5 · south of the Fiji Islands",
+      "time": 1798116457365,
+      "pos": [
+        179.2782,
+        -25.8638
+      ],
+      "kind": "quake",
+      "updated": 1798117645040
+    },
+    {
+      "id": "us7000u89z",
+      "title": "M5.4 · Pacific-Antarctic Ridge",
+      "time": 1798091715373,
+      "pos": [
+        -141.7883,
+        -56.6385
+      ],
+      "kind": "quake",
+      "updated": 1798178503069
+    },
+    {
+      "id": "us7000u89g",
+      "title": "M5.1 · 88 km SE of Shinmachi, Japan",
+      "time": 1798085189632,
+      "pos": [
+        141.0788,
+        34.6553
+      ],
+      "kind": "quake",
+      "updated": 1798153649609
+    },
+    {
+      "id": "us7000u87h",
+      "title": "M5 · 31 km N of Port-Olry, Vanuatu",
+      "time": 1798064450416,
+      "pos": [
+        167.0599,
+        -14.7592
+      ],
+      "kind": "quake",
+      "updated": 1798076716040
+    },
+    {
+      "id": "us7000u85u",
+      "title": "M5.1 · 128 km S of Kokopo, Papua New Guinea",
+      "time": 1798056737681,
+      "pos": [
+        152.221,
+        -5.5014
+      ],
+      "kind": "quake",
+      "updated": 1798476821040
+    },
+    {
+      "id": "us7000u83r",
+      "title": "M5.3 · South Sandwich Islands region",
+      "time": 1798042915041,
+      "pos": [
+        -25.2217,
+        -57.7781
+      ],
+      "kind": "quake",
+      "updated": 1798044138040
+    },
+    {
+      "id": "us7000u837",
+      "title": "M5 · Southwest Indian Ridge",
+      "time": 1798036702906,
+      "pos": [
+        58.4561,
+        -31.2604
+      ],
+      "kind": "quake",
+      "updated": 1798037894040
+    },
+    {
+      "id": "us7000u82u",
+      "title": "M5 · north of Svalbard",
+      "time": 1798031214991,
+      "pos": [
+        29.3635,
+        86.0119
+      ],
+      "kind": "quake",
+      "updated": 1798032083040
+    },
+    {
+      "id": "us7000u7y7",
+      "title": "M5.2 · 229 km SE of Hihifo, Tonga",
+      "time": 1797970868767,
+      "pos": [
+        -172.1082,
+        -17.2391
+      ],
+      "kind": "quake",
+      "updated": 1797972121040
+    },
+    {
+      "id": "us7000u7xj",
+      "title": "M5.4 · 120 km S of Akureyri, Iceland",
+      "time": 1797961411332,
+      "pos": [
+        -17.7905,
+        64.6137
+      ],
+      "kind": "quake",
+      "updated": 1798048298816
+    },
+    {
+      "id": "us7000u7v7",
+      "title": "M5 · 111 km SW of Bandar Lampung, Indonesia",
+      "time": 1797931813456,
+      "pos": [
+        104.4741,
+        -6.0516
+      ],
+      "kind": "quake",
+      "updated": 1797933469040
+    },
+    {
+      "id": "EONET_27376",
+      "title": "Tropical Cyclone 08P",
+      "time": 1798178400000,
+      "pos": [
+        -148.9,
+        -15.3
+      ],
+      "kind": "nasa",
+      "updated": null
+    }
+  ],
+  "hits": [
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000075",
+      "name": "CHAMERA-III",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 12.748678105789999,
+      "pos": [
+        76.44,
+        32.4733
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000070",
+      "name": "BUDHIL",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 16.78254944405358,
+      "pos": [
+        76.532,
+        32.4584
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000073",
+      "name": "CHAMERA II",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 17.345364921226807,
+      "pos": [
+        76.2552,
+        32.4734
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000119",
+      "name": "GAJ",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 17.395796434131462,
+      "pos": [
+        76.2787,
+        32.2417
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8mq",
+      "id": "WRI1075589",
+      "name": "Chongqing Lee & Man Paper power station",
+      "country": "CHN",
+      "fuel": "Coal",
+      "distance": 21.860143277666765,
+      "pos": [
+        105.855,
+        29.0363
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000028",
+      "name": "BANER",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 23.26139296915751,
+      "pos": [
+        76.4695,
+        32.1686
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8mq",
+      "id": "WRI1070092",
+      "name": "Yongchuan Songgai power station",
+      "country": "CHN",
+      "fuel": "Coal",
+      "distance": 24.266125437343625,
+      "pos": [
+        105.8844,
+        29.0555
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000060",
+      "name": "BINWA",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 37.63743521841965,
+      "pos": [
+        76.6537,
+        32.1121
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000515",
+      "name": "CHANJU-I",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 43.271092844849996,
+      "pos": [
+        76.2477,
+        32.7369
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8zz",
+      "id": "WRI1026624",
+      "name": "Chonos",
+      "country": "GRC",
+      "fuel": "Wind",
+      "distance": 44.34604127004556,
+      "pos": [
+        26.2265,
+        35.2132
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000074",
+      "name": "CHAMERA-I",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 45.73485047062511,
+      "pos": [
+        75.9857,
+        32.5966
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8mq",
+      "id": "WRI1070792",
+      "name": "Luzhou Chuannan power station",
+      "country": "CHN",
+      "fuel": "Coal",
+      "distance": 48.56468191334612,
+      "pos": [
+        105.284,
+        28.7755
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8c3",
+      "id": "IND0000454",
+      "name": "THIROT",
+      "country": "IND",
+      "fuel": "Hydro",
+      "distance": 49.044756149296106,
+      "pos": [
+        76.7817,
+        32.659
+      ],
+      "outage": null,
+      "tradable": false
+    },
+    {
+      "event": "us7000u8zv",
+      "id": "WRI1026624",
+      "name": "Chonos",
+      "country": "GRC",
+      "fuel": "Wind",
+      "distance": 49.7892725075457,
+      "pos": [
+        26.2265,
+        35.2132
+      ],
+      "outage": null,
+      "tradable": false
+    }
+  ]
+}

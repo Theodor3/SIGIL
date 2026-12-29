@@ -1,0 +1,238 @@
+[
+  {
+    "date": "2012-08-20",
+    "base": "2012-08-17",
+    "plant": "Chamera II + III",
+    "type": "Forced",
+    "note": "Grouped multi-unit outages, including spillway work. Another unit went offline Aug 17. Aug 31 ex-dividend in 20-session window.",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/c59af474-c485-41e1-8d86-b2860956221c#page=131",
+    "windows": [
+      {
+        "through": "2012-08-21",
+        "stock": 0.27,
+        "index": 1.019,
+        "excess": -0.749,
+        "verified": true
+      },
+      {
+        "through": "2012-08-27",
+        "stock": -2.162,
+        "index": -0.299,
+        "excess": -1.863,
+        "verified": true
+      },
+      {
+        "through": "2012-09-17",
+        "stock": -2.703,
+        "index": 4.541,
+        "excess": -7.244,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "date": "2012-10-03",
+    "base": "2012-10-03",
+    "plant": "Chamera III",
+    "type": "Forced",
+    "note": "77 MW unit 1 governor system fault. Intraday start unknown. Back Oct 8.",
+    "source": "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/c59af474-c485-41e1-8d86-b2860956221c#page=131",
+    "windows": [
+      {
+        "through": "2012-10-04",
+        "stock": 0.748,
+        "index": 0.983,
+        "excess": -0.235,
+        "verified": true
+      },
+      {
+        "through": "2012-10-10",
+        "stock": 3.99,
+        "index": -1.38,
+        "excess": 5.37,
+        "verified": true
+      },
+      {
+        "through": "2012-11-01",
+        "stock": 8.229,
+        "index": -1.504,
+        "excess": 9.733,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "date": "2019-01-06",
+    "base": "2019-01-04",
+    "plant": "Chamera III",
+    "type": "Repair",
+    "note": "231 MW shutdown for switchgear repairs. NSE notice Jan 7, one day after start. Jan 14 was a target only.",
+    "source": "https://nsearchives.nseindia.com/corporate/NHPC_07012019141654_Shutdown_Chamera_III_NHPC_090.pdf",
+    "windows": [
+      {
+        "through": "2019-01-07",
+        "stock": 1.566,
+        "index": 0.414,
+        "excess": 1.151,
+        "verified": true
+      },
+      {
+        "through": "2019-01-11",
+        "stock": -0.196,
+        "index": 0.63,
+        "excess": -0.826,
+        "verified": true
+      },
+      {
+        "through": "2019-02-01",
+        "stock": -0.587,
+        "index": 1.55,
+        "excess": -2.137,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "date": "2025-08-26",
+    "base": "2025-08-26",
+    "plant": "Chamera I",
+    "type": "Forced",
+    "note": "180 MW unit 1 flooded at 18:37 IST. Back Aug 27 at 22:03 before trading resumed. Unit 2 planned work and other outages overlap.",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140",
+    "windows": [
+      {
+        "through": "2025-08-28",
+        "stock": -1.879,
+        "index": -0.854,
+        "excess": -1.024,
+        "verified": true
+      },
+      {
+        "through": "2025-09-03",
+        "stock": -0.576,
+        "index": 0.012,
+        "excess": -0.588,
+        "verified": true
+      },
+      {
+        "through": "2025-09-24",
+        "stock": 8.079,
+        "index": 1.395,
+        "excess": 6.683,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "date": "2025-10-08",
+    "base": "2025-10-08",
+    "plant": "Chamera I",
+    "type": "Planned",
+    "note": "180 MW unit 3 annual maintenance until Dec 2. Chamera III maintenance overlaps.",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=127",
+    "windows": [
+      {
+        "through": "2025-10-09",
+        "stock": 1.44,
+        "index": 0.542,
+        "excess": 0.898,
+        "verified": true
+      },
+      {
+        "through": "2025-10-15",
+        "stock": 1.873,
+        "index": 1.108,
+        "excess": 0.765,
+        "verified": true
+      },
+      {
+        "through": "2025-11-07",
+        "stock": -4.635,
+        "index": 1.781,
+        "excess": -6.416,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "date": "2025-12-22",
+    "base": "2025-12-22",
+    "plant": "Chamera I",
+    "type": "Planned",
+    "note": "180 MW unit 2 annual maintenance until Jan 9. Other units entered maintenance in January.",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=127",
+    "windows": [
+      {
+        "through": "2025-12-23",
+        "stock": 0.721,
+        "index": 0.018,
+        "excess": 0.703,
+        "verified": true
+      },
+      {
+        "through": "2025-12-30",
+        "stock": 1.172,
+        "index": -0.892,
+        "excess": 2.064,
+        "verified": true
+      },
+      {
+        "through": "2026-01-21",
+        "stock": -1.996,
+        "index": -3.878,
+        "excess": 1.882,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "date": "2026-01-20",
+    "base": "2026-01-20",
+    "plant": "Chamera III",
+    "type": "Planned",
+    "note": "77 MW unit 3 butterfly valve work until Feb 4. Feb 10 ex-dividend in 20-session window.",
+    "source": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=127",
+    "windows": [
+      {
+        "through": "2026-01-21",
+        "stock": -1.869,
+        "index": -0.297,
+        "excess": -1.572,
+        "verified": true
+      },
+      {
+        "through": "2026-01-28",
+        "stock": 1.702,
+        "index": 0.437,
+        "excess": 1.265,
+        "verified": true
+      },
+      {
+        "through": "2026-02-17",
+        "stock": -1.109,
+        "index": 1.953,
+        "excess": -3.062,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "base": "2026-12-24",
+    "plant": "Chamera cluster",
+    "type": "Quake only",
+    "note": "USGS 16:23 UTC, after close. No confirmed outage. Latest NHPC close lacks second-source verification.",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8c3",
+    "windows": [
+      {
+        "through": "2026-12-28",
+        "stock": 1.02,
+        "index": 0.436,
+        "excess": 0.584,
+        "verified": false
+      },
+      null,
+      null
+    ]
+  }
+]
