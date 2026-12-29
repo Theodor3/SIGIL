@@ -10,6 +10,7 @@ const date=(t:number)=>new Date(t).toISOString().slice(0,16).replace("T"," ");
 const url=(e:EventRow)=>(e.kind==="quake"?"https://earthquake.usgs.gov/earthquakes/eventpage/":"https://eonet.gsfc.nasa.gov/api/v3/events/")+encodeURIComponent(e.id);
 
 export default function Exposure(){
+  const [layer,changeLayer]=useState("Connections");
   const [issuer,link]=useState({symbol:"US",version:0});
   const [auto,toggle]=useState(true);
   const feed=useAtlas("connections",auto);
@@ -24,11 +25,11 @@ export default function Exposure(){
   const active=groups.find(g=>g.id===focus)??groups[0];
   const lag=latest===null?null:Math.floor((end-latest)/3600000);
   return <section className="hz">
-    <span className="mx-label">Power infrastructure / 7 days</span>
-    <h2>Infrastructure atlas</h2>
-    <button aria-pressed={auto} onClick={()=>toggle(!auto)}>{auto?"Use archive":"Resume updates"}</button> <span role="status">{feed.status}</span><p>Week ending {date(end)} UTC · {assets.toLocaleString("en-US")} WRI records</p>
-    <Atlas showIssuer={s=>{link({symbol:s,version:issuer.version+1});document.getElementById("expanded-outages")?.scrollIntoView();}} auto={auto} data={data} events={groups.map(g=>g.id)} onEvent={setFocus} event={active?.id} ids={active?.rows.map(r=>r.id)??[]}/>
-    <h3>Plants near hazards</h3>
+    <span className="mx-label">Research / Geography</span>
+    <h2>Market atlas</h2>
+    <button aria-pressed={auto} onClick={()=>toggle(!auto)}>{auto?"Use archive":"Resume updates"}</button> {layer==="Connections"&&<><span role="status">{feed.status}</span><p>Week ending {date(end)} UTC · {assets.toLocaleString("en-US")} WRI records</p></>}
+    <Atlas changeLayer={changeLayer} showIssuer={s=>{link({symbol:s,version:issuer.version+1});document.getElementById("expanded-outages")?.scrollIntoView();}} auto={auto} data={data} events={groups.map(g=>g.id)} onEvent={setFocus} event={active?.id} ids={active?.rows.map(r=>r.id)??[]}/>
+    {layer==="Connections"&&<><h3>Plants near hazards</h3>
     <div className="hz-controls">
       <label>Radius <b>{radius} km</b><input aria-label="Radius" type="range" min="5" max="50" step="5" value={radius} onChange={e=>setRadius(+e.target.value)}/></label>
       <label>Fuel <select value={fuel} onChange={e=>setFuel(e.target.value)}>
@@ -61,7 +62,7 @@ export default function Exposure(){
         </div>)}
       </div>
     </div>}
-    <Outages key={issuer.version} initial={issuer.symbol}/>
+    </>}<Outages key={issuer.version} initial={issuer.symbol}/>
     <details><summary>Original Chamera comparisons · overlaps the expanded sample</summary><Reactions/></details>
     <details><summary>Coverage and sources</summary>
       <p>USGS earthquakes M5+ and the latest point for each open NASA EONET wildfire, severe storm or volcano within the window. Surface distance excludes depth, shaking and storm footprint. Repeated plants count once in the total. This snapshot cannot establish historical availability or operating status.</p>

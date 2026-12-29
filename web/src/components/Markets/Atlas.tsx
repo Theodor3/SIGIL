@@ -1,3 +1,4 @@
+import RoutesMap from "./RoutesMap";
 import {useRef,useState} from "react";
 import {useAtlas} from "./useAtlas";
 import thermal from "./thermal.json";
@@ -10,7 +11,7 @@ import "./atlas.css";
 const stamp=(ms:number)=>new Date(ms).toISOString().slice(0,16).replace("T"," ");
 const signed=(n:number)=>(n>0?"+":"")+n.toFixed(2);
 
-const layers=["Connections","Jets","Heat map"] as const;
+const menu=[["Facilities","Connections"],["Transport","Ships","Chokepoints","Jets"],["Satellite","Heat map","Night lights"]] as const;
 
 const ranges=[1,5,20];
 const official="https://www.cea.nic.in/api/dashboardReports/view-pdf/en/ee36c5ac-8397-47be-a997-914c121fbfc4#page=140";
@@ -41,8 +42,8 @@ export function Reactions(){
  </section>;
 }
 
-export default function Atlas({showIssuer,ids,event,events,onEvent,data,auto}:{showIssuer:(ticker:string)=>void;auto:boolean;data:Pick<typeof archive,"events"|"hits">;ids:string[];event?:string;events:string[];onEvent:(id:string)=>void}){
- const [layer,setLayer]=useState<typeof layers[number]>("Connections");
+export default function Atlas({changeLayer,showIssuer,ids,event,events,onEvent,data,auto}:{changeLayer:(s:string)=>void;showIssuer:(ticker:string)=>void;auto:boolean;data:Pick<typeof archive,"events"|"hits">;ids:string[];event?:string;events:string[];onEvent:(id:string)=>void}){
+ const [layer,setLayer]=useState<string>("Connections");
  const [selected,select]=useState("");
  const [jet,setJet]=useState(0),[cell,setCell]=useState(0);
  const [view,move]=useState([0,0,1]);
@@ -72,7 +73,8 @@ export default function Atlas({showIssuer,ids,event,events,onEvent,data,auto}:{s
    hits.map((h,i)=>({i,text:h.name,value:h.distance.toFixed(1)+" km",show:true}));
  const list=items.filter(a=>a.show);
  return <section className="atlas">
- <div className="at-tools">{layers.map(l=><button key={l} aria-pressed={layer===l} onClick={()=>{setLayer(l);move(l==="Jets"?[-96,36,4]:[0,0,1]);}}>{l}</button>)}</div>
+ <div className="at-menu">{menu.map(([name,...buttons])=><div key={name}><small>{name}</small>{buttons.map(l=><button key={l} aria-pressed={layer===l} onClick={()=>{changeLayer(l);setLayer(l);move(l==="Jets"?[-96,36,4]:[0,0,1]);}}>{l}</button>)}</div>)}</div>
+ {["Ships","Night lights","Chokepoints"].includes(layer)?<RoutesMap key={layer} auto={auto} layer={layer}/>:<>
  {(heat||flying)&&<p role="status">{heat?fires.status:flights.status}</p>}
  <div className="at-grid">
  <div className="at-map">
@@ -103,6 +105,6 @@ export default function Atlas({showIssuer,ids,event,events,onEvent,data,auto}:{s
  {!list.length&&<p>No records in view.</p>}</div></aside>
  </div>
  <article>{heat?<><b>{c[2]} MODIS detections · {c[1]}° latitude, {c[0]}° longitude</b><p>NASA FIRMS · 2° bins · largest 60 visible cells listed. Repeated passes and industrial heat can contribute. No facility damage inferred.</p></>:flying&&!j?<p>No qualifying jets in the sampled regions.</p>:flying?<><b>{j.type} → {j.field} · {j.distance} km</b><p>Nearest medium or large airfield only. No destination, owner or corporate relationship inferred. ADS-B sample, incomplete coverage.</p></>:plant&&owner?<><b>{origin?.title} → {plant.name} → {owner[0]} → {owner[1]}</b><p>{owner[2]} · {plant.distance.toFixed(1)} km from the event point · Outage unconfirmed</p><a href={owner[3]} target="_blank" rel="noreferrer">Ownership evidence ↗</a>{(owner[1]==="NSE · NHPC"||plant.id.startsWith("USA"))&&<button onClick={()=>showIssuer(plant.id.startsWith("USA")?owner[1]:"NHPC")}>{plant.id.startsWith("USA")?owner[1]:"NHPC"} returns ↓</button>}</>:<p>No verified issuer link for this selection. See the outage registry below.</p>}</article>
- <details><summary>Map sources and coverage</summary><p>Natural Earth 1:110m coastline, simplified. Geographic context only. <a href={thermal.source}>NASA FIRMS MODIS</a> · <a href="https://adsb.lol/">ADSB.lol</a> positions under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, filtered and rounded · OurAirports. Jet types can have other uses. Polling while visible · jets 90 seconds, heat 30 minutes, hazards 10 minutes.</p></details>
+ <details><summary>Map sources and coverage</summary><p>Natural Earth 1:110m coastline, simplified. Geographic context only. <a href={thermal.source}>NASA FIRMS MODIS</a> · <a href="https://adsb.lol/">ADSB.lol</a> positions under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, filtered and rounded · OurAirports. Jet types can have other uses. Polling while visible · jets 90 seconds, heat 30 minutes, hazards 10 minutes.</p></details></>}
  </section>;
 }

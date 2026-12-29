@@ -26,3 +26,7 @@
 .at-diverge i{position:absolute;top:1px;height:12px}
 .atlas button:disabled{opacity:.4}
 .at-diverge b{text-align:right}
+.at-menu{display:flex;gap:14px 24px;flex-wrap:wrap;margin:14px 0 18px}
+.at-menu small{text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.at-menu button{padding:7px 10px;margin:0 4px 4px 0}
+@media(max-width:600px){.at-menu{gap:6px 12px}.at-menu button{font-size:13px;padding:7px 9px}}

@@ -14,7 +14,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import JSONResponse
 
 router = APIRouter()
-TTL = {"jets": 90, "heat": 1800, "connections": 600}
+TTL = {"ships": 120, "flows": 21600, "jets": 90, "heat": 1800, "connections": 600}
 REGIONS = ((40,-74),(41,-87),(26,-80),(32,-97),(33,-84),(34,-118),(25,55),(1,104))
 TYPES = set("CL30 CL35 CL60 GL5T GL7T GLEX GLF4 GLF5 GLF6 GLF7 FA50 F900 FA7X FA8X F2TH C25A C25B C25C C510 C525 C550 C560 C56X C650 C680 C68A C700 C750 E50P E55P E545 E550 E35L LJ31 LJ35 LJ40 LJ45 LJ60 LJ75 PC24 H25B BE40 HDJT".split())
 FIRE = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/MODIS_C6_1_Global_24h.csv"
@@ -149,6 +149,15 @@ def connections(raw,extra,plants):
 async def collect(key):
     global _inventory
     async with httpx.AsyncClient(timeout=12,follow_redirects=True,headers={"User-Agent":"SigilResearch/1.0"}) as client:
+        if key=="ships":
+            client.headers.update({"Digitraffic-User":"Sigil/1.0","Accept-Encoding":"gzip"})
+            src="https://meri.digitraffic.fi/api/ais/v1/"
+            data=await asyncio.gather(read(client,src+"locations"),read(client,src+"vessels"))
+            return await asyncio.to_thread(marine,*data)
+        if key=="flows":
+            url="https://hub.arcgis.com/api/v3/datasets/{}_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1"
+            data=await asyncio.gather(*(read(client,url.format(i),24000000) for i in ("3da2b9ca97684916b75c4013f95d18ab","fa9a5800b0ee4855af8b2944ab1e07af")))
+            return await asyncio.to_thread(chokepoints,*data)
         if key=="heat":
             return await asyncio.to_thread(heat,await read(client,FIRE))
         if key=="jets":
@@ -170,7 +179,7 @@ async def refresh(key):
             return
         try:
             result=await asyncio.wait_for(collect(key),timeout=40)
-            if not -300000<=ms()-result["at"]<={"jets":300000,"heat":172800000,"connections":7200000}[key]:
+            if not -300000<=ms()-result["at"]<={"ships":600000,"flows":2592000000,"jets":300000,"heat":172800000,"connections":7200000}[key]:
                 raise ValueError("source timestamp")
             if result["at"]<CACHE.get(key,{}).get("at",0):
                 raise ValueError("older revision")
@@ -200,3 +209,58 @@ async def atlas(key:str):
     if key not in CACHE:
         raise HTTPException(503,"Source unavailable")
     return JSONResponse(CACHE[key],headers={"Cache-Control":"private, no-store"})
+
+
+def marine(locations,vessels):
+    import json
+    data=json.loads(locations)
+    at=int(datetime.fromisoformat(data["dataUpdatedTime"]).timestamp()*1000)
+    classes={60:"Passenger",70:"Cargo",80:"Tanker"}
+    types={v["mmsi"]:classes.get(v.get("shipType")) for v in json.loads(vessels)}
+    selected={}
+    for f in data["features"]:
+        a=f["properties"]
+        key=a["mmsi"]
+        x,y=f["geometry"]["coordinates"][:2]
+        t=a.get("timestampExternal")
+        if not types.get(key) or not point(x,y) or not (15<=x<=33 and 54<=y<=67):
+            continue
+        if not t or not 0<=at-t<=900000 or t<=selected.get(key,{}).get("time",0):
+            continue
+        s,b=a.get("sog"),a.get("cog")
+        selected[key]=dict(x=round(x,3),y=round(y,3),time=t,type=types[key],
+                           speed=s if s is not None and 0<=s<102.3 else None,
+                           track=b if b is not None and 0<=b<360 else None)
+    if not selected:
+        raise ValueError("no positions")
+    return dict(at=at,ships=sorted(selected.values(),key=lambda a:-a["time"]))
+
+
+def chokepoints(daily,coords):
+    from datetime import timedelta
+    def rows(raw):
+        return csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+    sites={r["portid"]:dict(id=r["portid"],name=r["portname"],x=float(r["X"]),y=float(r["Y"])) for r in rows(coords)}
+    if len(sites)!=28 or not all(point(s["x"],s["y"]) for s in sites.values()):
+        raise ValueError("changed panel")
+    today=datetime.now(timezone.utc).date()
+    panel={}
+    for r in rows(daily):
+        d=datetime.strptime(r["date"],"%Y/%m/%d").date()
+        if d>today:
+            continue
+        key=(r["portid"],d)
+        if key in panel:
+            raise ValueError("duplicate")
+        panel[key]=(r["n_total"],r["n_tanker"],r["n_container"])
+    last=max(k[1] for k in panel)
+    for ident,s in sites.items():
+        series=[list(map(int,panel[ident,last-timedelta(days=i)])) for i in range(14)]
+        if any(min(n,t,c)<0 or t+c>n for n,t,c in series):
+            raise ValueError("inconsistent counts")
+        current=sum(v[0] for v in series[:7])
+        prior=sum(v[0] for v in series[7:])
+        s.update(current=current,prior=prior,changePct=round(100*(current/prior-1),2) if prior else None,
+                 tankers=sum(v[1] for v in series[:7]),containers=sum(v[2] for v in series[:7]))
+    return dict(rows=sorted(sites.values(),key=lambda s:-s["current"]),end=last.isoformat(),
+                at=int(datetime.fromisoformat(last.isoformat()).replace(tzinfo=timezone.utc).timestamp()*1000))

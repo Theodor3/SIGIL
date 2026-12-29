@@ -1,16 +1,20 @@
+import type ships from "./ships.json";
+import type flows from "./flows.json";
 import {useEffect,useState} from "react";
 import type archive from "./hazards.json";
 import type aircraft from "./aviation.json";
 import type heat from "./thermal.json";
 type Feed={
+  ships:{ships:typeof ships.ships};
+  flows:{rows:typeof flows.rows;end:string};
   connections:Omit<typeof archive,"inputs"|"latest">&{latest:number|null};
   jets:{jets:typeof aircraft.jets;coverage:number};
   heat:Pick<typeof heat,"dates"|"cells">;
 };
 type Channel=keyof Feed;
 type Info={at:number;checked:number;failed:boolean};
-const intervals={connections:600,jets:90,heat:1800};
-const expiry={connections:7200,jets:300,heat:172800};
+const intervals={ships:120,flows:21600,connections:600,jets:90,heat:1800};
+const expiry={ships:600,flows:2592000,connections:7200,jets:300,heat:172800};
 export function useAtlas<K extends Channel>(channel:K,enabled:boolean){
  const [value,set]=useState<Feed[K]&Info>();
  const [error,fail]=useState(false);
@@ -27,7 +31,7 @@ export function useAtlas<K extends Channel>(channel:K,enabled:boolean){
        if(!response.ok)throw Error("unavailable");
        const next=await response.json();
        if(!Number.isFinite(next.at)||!Number.isFinite(next.checked)||
-         (channel==="heat"&&!next.cells?.length)||(channel==="connections"&&(!Array.isArray(next.hits)||!Array.isArray(next.events)))||
+         (channel==="ships"&&!next.ships?.length)||(channel==="flows"&&!next.rows?.length)||(channel==="heat"&&!next.cells?.length)||(channel==="connections"&&(!Array.isArray(next.hits)||!Array.isArray(next.events)))||
          (channel==="jets"&&!Array.isArray(next.jets)))throw Error("invalid");
        if(!cancelled){set(next);fail(next.failed);}
      }catch{if(!cancelled)fail(true);}
